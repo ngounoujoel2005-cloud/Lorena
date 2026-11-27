@@ -1,0 +1,5 @@
+import { OperationListPage } from '../shared/adminPages';
+
+export function CatalogueModerationPage() {
+  return <OperationListPage config={{ title: 'Modération du catalogue', subtitle: 'Contrôlez les informations, les médias, les prix et la conformité des fiches avant publication.', storageKey: 'lorena-demo-advisor-catalogue', addLabel: 'Ajouter une fiche test', statuses: ['À examiner', 'Corrections demandées', 'Approuvé', 'Refusé'], metricLabel: 'Fiches en modération', rows: [{ id: 'pr1', title: 'Smartphone Infinix Note 40 Pro · Douala Tech', reference: 'CAT-084', status: 'À examiner', amount: 189900, note: 'Vérifier la garantie et les photos' }, { id: 'pr2', title: 'Panneau solaire 400 W · Énergie Plus', reference: 'CAT-083', status: 'Corrections demandées', amount: 158000, note: 'Référence technique incomplète' }, { id: 'pr3', title: 'Congélateur Innova 250 L', reference: 'CAT-081', status: 'Approuvé', amount: 245000, note: 'Fiche contrôlée' }, { id: 'pr4', title: 'Mixeur plongeant Moulinex', reference: 'CAT-080', status: 'À examiner', amount: 39500, note: 'Visuels à vérifier' }] }} />;
+}

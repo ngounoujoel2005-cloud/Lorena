@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#e5eeff","surface-variant":"#d3e4fe","on-tertiary":"#ffffff","text-muted":"#64748B","surface":"#f8f9ff","on-primary-fixed":"#251a00","on-background":"#0b1c30","tertiary-fixed-dim":"#c2c1ff","outline":"#817662","surface-container-highest":"#d3e4fe","tertiary-container":"#c1c0ff","error":"#ba1a1a","surface-tint":"#785900","secondary-fixed-dim":"#d0bcff","on-error-container":"#93000a","surface-bright":"#f8f9ff","on-tertiary-fixed":"#110e57","secondary":"#684dad","border-subtle":"#E2E8F0","primary":"#785900","on-secondary":"#ffffff","on-error":"#ffffff","on-secondary-container":"#462989","surface-container-high":"#dce9ff","on-primary-fixed-variant":"#5b4300","text-primary":"#111827","on-tertiary-container":"#4a4a90","warning":"#F59E0B","on-primary-container":"#694e00","success":"#10B981","primary-fixed-dim":"#f5bf39","outline-variant":"#d3c5ae","error-container":"#ffdad6","background":"#f8f9ff","tertiary-fixed":"#e2dfff","primary-container":"#f4be38","primary-fixed":"#ffdf9d","secondary-container":"#b498fe","on-surface":"#0b1c30","on-secondary-fixed-variant":"#503493","inverse-primary":"#f5bf39","on-tertiary-fixed-variant":"#3f3f84","secondary-fixed":"#e9ddff","tertiary":"#57579e","inverse-on-surface":"#eaf1ff","surface-card":"#FFFFFF","on-secondary-fixed":"#23005c","on-surface-variant":"#4f4634","surface-dim":"#cbdbf5","surface-container-lowest":"#ffffff","surface-page":"#F8F9FD","surface-container-low":"#eff4ff","on-primary":"#ffffff","danger":"#EF4444","inverse-surface":"#213145"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem",margin:"2rem",gutter:"1.25rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem","gutter-mobile":"0.75rem","margin-mobile":"1rem"},fontFamily:{"headline-sm":["Inter"],"label-sm":["Inter"],display:["Inter"],"label-lg":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"metric-val":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"]},fontSize:{"headline-sm":["16px",{lineHeight:"24px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"600"}],display:["36px",{lineHeight:"44px",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["22px",{lineHeight:"28px",fontWeight:"700"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"metric-val":["24px",{lineHeight:"32px",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-card z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-surface shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><span class="material-symbols-outlined text-[20px]">shopping_bag</span></div><div class="flex flex-col"><span class="font-label-lg text-label-lg text-on-surface tracking-tight leading-none uppercase">LORENA</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider leading-none mt-1">BACK-OFFICE</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Navigation Principale</div><nav class="flex flex-col gap-1 mt-1" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="tableau-de-bord-conseiller" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Tableau de bord</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="moderation-catalogue" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>ModÃ©ration Catalogue</span></div><span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed-dim text-on-primary-container">8</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="tickets-support-client" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">support_agent</span><span>Tickets &amp; Support</span></div><span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">5</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="prise-de-commande-assistee" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span>Commande AssistÃ©e</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="promotions-bannieres-pub" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">campaign</span><span>Promotions &amp; BanniÃ¨res</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="retours-reclamations-sav" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">assignment_return</span><span>Retours &amp; SAV</span></div></a></nav></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Outils Terrain</div><div class="flex flex-col gap-1 mt-1"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="whatsapp-business-direct" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-success">chat</span><span>WhatsApp Direct</span></div><span class="w-2 h-2 rounded-full bg-success"></span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="detection-anomalies-prix" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-warning">price_change</span><span>Anomalies Prix</span></div><span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-warning/20 text-on-surface">Alerte</span></a></div></div></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-card shadow-[0_1px_3px_rgba(17,24,39,0.04)] mb-space-sm"><div class="flex items-center gap-space-xs text-text-muted font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">call</span><span>Hotline Interne Support</span></div><div class="font-label-md text-label-md text-on-surface mt-0.5 font-bold tracking-tight">+237 670 00 23 44</div></div><div class="flex items-center justify-between px-space-xs"><a class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="parametres-systeme" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>ParamÃ¨tres</span></a><a class="flex items-center gap-1 text-danger hover:opacity-80 font-label-md text-label-md transition-opacity" data-path="deconnexion" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Quitter</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-card/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface hidden xl:inline">CONSEILLER &amp; CATALOGUE</span><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-success"></span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hub Douala â€¢ En ligne</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-tertiary-container" placeholder="Rechercher ticket, client, produit, commande..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 bg-surface-container-low px-2 py-1 rounded-lg"><span class="font-label-md text-label-md font-bold text-on-surface">FR</span><span class="text-text-muted text-label-sm">/</span><span class="font-label-md text-label-md text-text-muted hover:text-on-surface cursor-pointer">EN</span><span class="w-px h-3 bg-outline-variant mx-1"></span><span class="font-label-sm text-label-sm font-bold text-on-surface">FCFA</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-card"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-md text-label-md text-on-surface leading-tight font-bold">AÃ¯cha Bello</span><span class="font-label-sm text-label-sm text-text-muted leading-tight">ConseillÃ¨re &amp; ModÃ©ratrice</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-pointer">arrow_drop_down</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-lg py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- En-tÃªte de page -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1 min-w-0">
+<nav aria-label="Fil d'Ariane" class="flex items-center gap-2 font-label-sm text-label-sm text-text-muted">
+<span class="hover:text-on-surface cursor-pointer transition-colors">Administration E-Commerce</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer transition-colors">Promotions &amp; BanniÃ¨res</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-bold">Nouvelle Campagne</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight truncate">
+        CrÃ©er une BanniÃ¨re ou un Code Promo
+      </h1>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="h-10 px-4 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" type="button">
+        Annuler
+      </button>
+<button class="h-10 px-4 rounded-lg bg-surface-card text-on-surface shadow-sm hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+        Enregistrer brouillon
+      </button>
+<button class="h-10 px-5 rounded-lg bg-primary-container text-text-primary hover:bg-primary-fixed-dim shadow-sm font-label-lg text-label-lg flex items-center gap-2 transition-all" id="publish-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span>Publier la campagne</span>
+</button>
+</div>
+</div>
+<!-- SÃ©lecteur d'onglets -->
+<div class="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-surface-container-low w-fit">
+<button class="tab-btn px-4 py-2 rounded-lg bg-surface-card text-on-surface shadow-sm font-label-lg text-label-lg flex items-center gap-2 transition-all" data-tab="bo07" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">view_carousel</span>
+<span>BanniÃ¨re Vitrine (BO-07)</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-card/60 font-label-md text-label-md flex items-center gap-2 transition-all" data-tab="pro03" type="button">
+<span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+<span>Code Promo &amp; Bon d'Achat (PRO-03)</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-card/60 font-label-md text-label-md flex items-center gap-2 transition-all" data-tab="pro02" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Vente Flash (PRO-02)</span>
+</button>
+</div>
+<!-- Grille principale 2 colonnes (2/3 gauche, 1/3 droite) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Colonne de gauche (2/3) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- 1. Carte Informations GÃ©nÃ©rales & Emplacement -->
+<section class="bg-surface-card rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm bg-surface-card">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Informations GÃ©nÃ©rales &amp; Emplacement</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+            Ã‰tape 1 / 3
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="campaign-name">Nom interne de la campagne</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-text-muted focus:outline-none focus:bg-surface-container transition-colors" id="campaign-name" placeholder="ex. MÃ©ga Soldes Ã‰lectro Mai 2024" type="text" value="MÃ©ga Soldes Ã‰lectro Mai 2024"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="slot-select">Emplacement vitrine cible</label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container appearance-none cursor-pointer transition-colors" id="slot-select">
+<option selected="" value="slot1">Slot 1 â€¢ Hero Slider Principal (1920Ã—600)</option>
+<option value="slot2">Slot 2 â€¢ Interstitiel Rubrique (1200Ã—300)</option>
+<option value="slot3">Slot 3 â€¢ CarrÃ© PWA (600Ã—600)</option>
+<option value="slot4">Slot 4 â€¢ Ruban Top Alert</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-muted pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="redirect-url">Lien de redirection (URL ou catÃ©gorie)</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">link</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-text-muted focus:outline-none focus:bg-surface-container transition-colors" id="redirect-url" placeholder="/categories/electromenager" type="text" value="/categories/electromenager"/>
+</div>
+</div>
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="priority-range">PrioritÃ© d'affichage (1 Ã  10)</label>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold" id="priority-badge">PrioritÃ© : 8 / 10</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-text-muted">1 (Basse)</span>
+<input class="w-full accent-tertiary cursor-pointer" id="priority-range" max="10" min="1" type="range" value="8"/>
+<span class="font-label-sm text-label-sm text-text-muted">10 (Maximale)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Carte Visuels & Contenu (Desktop & Mobile) -->
+<section class="bg-surface-card rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">image</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Visuels &amp; Contenu (Desktop &amp; Mobile)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">JPG, WEBP â€¢ Max 2 Mo</span>
+</div>
+<!-- Deux zones de tÃ©lÃ©versement cÃ´te Ã  cÃ´te -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Visuel Desktop -->
+<div class="flex flex-col gap-2 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Visuel Desktop</span>
+<span class="font-label-sm text-label-sm text-text-muted">1920Ã—600 px, JPG/WEBP</span>
+</div>
+<div class="relative w-full h-32 rounded-lg overflow-hidden bg-surface-container group">
+<img class="w-full h-full object-cover" data-alt="BanniÃ¨re promotionnelle e-commerce moderne pour appareils Ã©lectromÃ©nagers, tÃ©lÃ©viseur OLED 4K et rÃ©frigÃ©rateur en acier inoxydable sur un fond studio lumineux avec des accents jaune solaire et violet tech, Ã©clairage doux et professionnel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCloYyQ42Ec79DG0gozuKjJHH6pMpkWTAsdYJ07-CKwLPc5tJ15vf0cCEDaRs8hs5t9ON_J6g1BVWzVBHMC3RaQINSN-6QaLkVcAEXbAgNhrgqb2WVhYiGtLe39cRijuJ8KfdYDzZH5CBscPl6-XE3s6qZUTyvAzfoD_Ytopm421QoUIc9t6ex7Fe25KU-RnxQcinFnXThYln71KVqF3LEGVfEz4JMjDMV2uMS11HJc"/>
+<div class="absolute inset-0 bg-on-surface/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="px-3 py-1.5 rounded-lg bg-surface-card text-on-surface font-label-md text-label-md shadow-md flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Remplacer</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-text-muted truncate">banner-electro-1920.webp</span>
+<button class="font-label-md text-label-md text-tertiary hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">upload</span>
+<span>Remplacer</span>
+</button>
+</div>
+</div>
+<!-- Visuel Mobile / PWA -->
+<div class="flex flex-col gap-2 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Visuel Mobile / PWA</span>
+<span class="font-label-sm text-label-sm text-text-muted">600Ã—600 px</span>
+</div>
+<div class="w-full h-32 rounded-lg bg-surface-card/70 hover:bg-surface-card transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer p-4 text-center">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Glisser-dÃ©poser l'image ici</span>
+<span class="font-body-sm text-body-sm text-text-muted">ou <span class="text-tertiary font-bold">parcourir les fichiers</span></span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-text-muted">Aucun fichier sÃ©lectionnÃ©</span>
+<span class="font-label-sm text-label-sm text-warning">RecommandÃ©</span>
+</div>
+</div>
+</div>
+<!-- Champs texte de la banniÃ¨re -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="banner-title">Titre principal affichÃ© sur la banniÃ¨re</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-text-muted focus:outline-none focus:bg-surface-container transition-colors" id="banner-title" placeholder="ex. MÃ©ga Soldes Ã‰lectro" type="text" value="MÃ©ga Soldes Ã‰lectro"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="banner-subtitle">Sous-titre / Offre</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-text-muted focus:outline-none focus:bg-surface-container transition-colors" id="banner-subtitle" placeholder="ex. Jusqu'Ã  -35% sur TV &amp; RÃ©frigÃ©rateurs" type="text" value="Jusqu'Ã  -35% sur TV &amp; RÃ©frigÃ©rateurs"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="banner-cta">Texte du bouton CTA</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-text-muted focus:outline-none focus:bg-surface-container transition-colors" id="banner-cta" placeholder="ex. DÃ©couvrir les offres" type="text" value="DÃ©couvrir les offres"/>
+</div>
+</div>
+</section>
+<!-- 3. Carte RÃ¨gles du Code Promo AssociÃ© -->
+<section class="bg-surface-card rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">sell</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">RÃ¨gles du Code Promo AssociÃ© (Optionnel - PRO-03)</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+            PRO-03
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Code promotionnel -->
+<div class="md:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="promo-code">Code promotionnel</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-lg text-label-lg uppercase tracking-wider placeholder:text-text-muted focus:outline-none focus:bg-surface-container transition-colors" id="promo-code" placeholder="LORENA2024" type="text" value="LORENA2024"/>
+<button class="h-10 px-4 rounded-lg bg-tertiary text-on-tertiary hover:opacity-90 font-label-md text-label-md flex items-center gap-1.5 transition-opacity shrink-0" id="generate-code-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+<span>GÃ©nÃ©rer</span>
+</button>
+</div>
+</div>
+<!-- Type de remise -->
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="discount-type">Type de remise</label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container appearance-none cursor-pointer transition-colors" id="discount-type">
+<option selected="" value="percent">Pourcentage (%)</option>
+<option value="fixed">Montant fixe en FCFA</option>
+<option value="shipping">Livraison Gratuite</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-muted pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Valeur -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="discount-value">Valeur</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-lg text-label-lg focus:outline-none focus:bg-surface-container transition-colors" id="discount-value" placeholder="15 % ou 5 000 FCFA" type="text" value="15 %"/>
+</div>
+<!-- Montant minimum d'achat -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="min-purchase">Montant minimum d'achat</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 pl-3 pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="min-purchase" type="text" value="50 000"/>
+<span class="absolute right-3 font-label-sm text-label-sm text-text-muted">FCFA</span>
+</div>
+</div>
+<!-- Plafond de remise max -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="max-discount">Plafond de remise max</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 pl-3 pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="max-discount" type="text" value="25 000"/>
+<span class="absolute right-3 font-label-sm text-label-sm text-text-muted">FCFA</span>
+</div>
+</div>
+<!-- Quota d'utilisations total -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="total-quota">Quota d'utilisations total</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="total-quota" type="text" value="1 000"/>
+</div>
+<!-- Limite par client -->
+<div class="md:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="client-limit">Limite par client</label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container appearance-none cursor-pointer transition-colors" id="client-limit">
+<option selected="" value="1_phone">1 utilisation par numÃ©ro de tÃ©lÃ©phone</option>
+<option value="1_account">1 utilisation par compte client</option>
+<option value="unlimited">IllimitÃ© pendant la campagne</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-muted pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Colonne de droite (1/3) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- 1. Carte Planification & Diffusion (PRO-01) -->
+<section class="bg-surface-card rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_month</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Planification &amp; Diffusion</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-text-muted font-label-sm text-label-sm">PRO-01</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="start-date">Date et heure de dÃ©but</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">event</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="start-date" type="text" value="10/05/2024 08:00"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="end-date">Date et heure de fin</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">event_busy</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="end-date" type="text" value="20/05/2024 23:59"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<span class="font-label-md text-label-md text-on-surface">Statut Ã  la publication</span>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input checked="" class="w-4 h-4 accent-tertiary cursor-pointer" name="publish-status" type="radio" value="now"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Publier immÃ©diatement</span>
+<span class="font-body-sm text-body-sm text-text-muted">Visible dÃ¨s validation</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input class="w-4 h-4 accent-tertiary cursor-pointer" name="publish-status" type="radio" value="schedule"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Planifier</span>
+<span class="font-body-sm text-body-sm text-text-muted">Selon les dates dÃ©finies</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input class="w-4 h-4 accent-tertiary cursor-pointer" name="publish-status" type="radio" value="draft"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Brouillon</span>
+<span class="font-body-sm text-body-sm text-text-muted">Non visible sur la vitrine</span>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- 2. Carte Ciblage GÃ©ographique & Paiement -->
+<section class="bg-surface-card rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">public</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ciblage GÃ©ographique &amp; Paiement</h2>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface">Zones desservies</span>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Tout le Cameroun</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Douala (Akwa, Bonanjo, Bassa)</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">YaoundÃ© (Bastos, Mvan)</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer">
+<input class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Villes secondaires (Bafoussam, Garoua, Kribi)</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2">
+<span class="font-label-md text-label-md text-on-surface">Moyens de paiement Ã©ligibles</span>
+<div class="flex flex-col gap-2">
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">MTN Mobile Money</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container text-text-primary font-label-sm text-label-sm font-bold">MoMo</span>
+</label>
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">Orange Money</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-warning/20 text-on-surface font-label-sm text-label-sm font-bold">OM</span>
+</label>
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded accent-tertiary cursor-pointer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">Paiement Ã  la livraison (COD)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-success">payments</span>
+</label>
+</div>
+</div>
+</section>
+<!-- 3. Carte AperÃ§u en Direct (Lorena.cm) -->
+<section class="bg-surface-card rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-tertiary">visibility</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">AperÃ§u en Direct (Lorena.cm)</h2>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+</div>
+<!-- PrÃ©visualisation compacte de la banniÃ¨re -->
+<div class="relative w-full rounded-xl overflow-hidden shadow-md bg-inverse-surface text-inverse-on-surface p-space-md flex flex-col justify-between min-h-[210px]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-35" data-alt="AperÃ§u miniature de la banniÃ¨re e-commerce Lorena avec un fond sombre Ã©lÃ©gant mettant en valeur des appareils Ã©lectromÃ©nagers modernes et un Ã©clairage d'ambiance chaud" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7cHS6B1N3xngWr9yOLboxwHM8pawLQKE4Kt45fCkBQtwJTaQ40FEKJCrYu-896FA2_mTlj1icF2YsN4uJgRKlR9AQhi_m8PcK8YraABSEW3csZBKzny6D0ouPJcIQ95ppGhQgp7rwc7oJng4q51hYMrxJQc-QtQYdK8278AHYHMJyRAHfqKnNoqauRcevE-xWIuSepieeRXBab4vB-2bDtybA86rts1-NYXliifmR"/>
+<div class="relative z-10 flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-text-primary font-label-sm text-label-sm font-bold uppercase tracking-wider">
+              Offre SpÃ©ciale
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold tracking-wider" id="preview-code-badge">
+              CODE : LORENA2024
+            </span>
+</div>
+<div class="relative z-10 flex flex-col gap-1 my-3">
+<h3 class="font-headline-md text-headline-md text-on-primary leading-tight" id="preview-title">
+              MÃ©ga Soldes Ã‰lectro
+            </h3>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/90" id="preview-subtitle">
+              Jusqu'Ã  -35% sur TV &amp; RÃ©frigÃ©rateurs
+            </p>
+</div>
+<div class="relative z-10 flex items-center justify-between pt-1">
+<button class="px-4 py-2 rounded-lg bg-primary-container text-text-primary font-label-md text-label-md font-bold shadow-sm" id="preview-cta" type="button">
+              DÃ©couvrir les offres
+            </button>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/75">Lorena.cm</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Gestion des onglets
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => {
+          b.classList.remove('bg-surface-card', 'text-on-surface', 'shadow-sm', 'font-label-lg', 'text-label-lg');
+          b.classList.add('text-on-surface-variant', 'font-label-md', 'text-label-md');
+        });
+        btn.classList.add('bg-surface-card', 'text-on-surface', 'shadow-sm', 'font-label-lg', 'text-label-lg');
+        btn.classList.remove('text-on-surface-variant', 'font-label-md', 'text-label-md');
+      });
+    });
+
+    // PrioritÃ© slider
+    const priorityRange = document.getElementById('priority-range');
+    const priorityBadge = document.getElementById('priority-badge');
+    if (priorityRange && priorityBadge) {
+      priorityRange.addEventListener('input', (e) => {
+        priorityBadge.textContent = `PrioritÃ© : ${e.target.value} / 10`;
+      });
+    }
+
+    // AperÃ§u en direct
+    const titleInput = document.getElementById('banner-title');
+    const subtitleInput = document.getElementById('banner-subtitle');
+    const ctaInput = document.getElementById('banner-cta');
+    const promoInput = document.getElementById('promo-code');
+
+    const previewTitle = document.getElementById('preview-title');
+    const previewSubtitle = document.getElementById('preview-subtitle');
+    const previewCta = document.getElementById('preview-cta');
+    const previewCode = document.getElementById('preview-code-badge');
+
+    if (titleInput && previewTitle) {
+      titleInput.addEventListener('input', (e) => {
+        previewTitle.textContent = e.target.value || 'Titre de la banniÃ¨re';
+      });
+    }
+    if (subtitleInput && previewSubtitle) {
+      subtitleInput.addEventListener('input', (e) => {
+        previewSubtitle.textContent = e.target.value || 'Sous-titre de l\'offre';
+      });
+    }
+    if (ctaInput && previewCta) {
+      ctaInput.addEventListener('input', (e) => {
+        previewCta.textContent = e.target.value || 'DÃ©couvrir';
+      });
+    }
+    if (promoInput && previewCode) {
+      promoInput.addEventListener('input', (e) => {
+        const val = e.target.value.toUpperCase();
+        previewCode.textContent = val ? `CODE : ${val}` : 'SANS CODE';
+      });
+    }
+
+    // GÃ©nÃ©rateur de code promo
+    const generateBtn = document.getElementById('generate-code-btn');
+    if (generateBtn && promoInput && previewCode) {
+      generateBtn.addEventListener('click', () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'LORENA';
+        for (let i = 0; i < 4; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        promoInput.value = code;
+        previewCode.textContent = `CODE : ${code}`;
+      });
+    }
+  })();
+</script></main></div></body></html>
+

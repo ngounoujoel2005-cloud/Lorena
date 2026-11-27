@@ -1,0 +1,8 @@
+import { DashboardHome } from '../shared/adminPages';
+import type { WorkRow } from '../shared/adminTypes';
+
+const sellerActivity: WorkRow[] = [{ id: 'v1', title: 'Commande · Écouteurs TWS Pro', reference: 'SC-1048', status: 'À préparer', amount: 32900, note: '1 unité · livraison Douala' }, { id: 'v2', title: 'Commande · Smart TV 43 pouces', reference: 'SC-1047', status: 'Expédiée', amount: 214900, note: 'Livreur assigné' }, { id: 'v3', title: 'Alerte stock · Câble USB-C 65 W', reference: 'STK-031', status: 'Stock bas', note: '2 unités disponibles' }];
+
+export function SellerDashboard({ onNavigate }: { onNavigate: (id: string) => void }) {
+  return <DashboardHome title="Espace vendeur" subtitle="Suivez vos ventes, vos sous-commandes, les stocks de votre boutique et vos relevés." metrics={[{ label: 'Ventes cette semaine', value: '24', note: 'Exemple de démonstration' }, { label: 'Commandes à préparer', value: '05', note: 'Exemple de démonstration', tone: 'text-indigo-700' }, { label: 'Produits publiés', value: '38', note: 'Catalogue vendeur' }, { label: 'Alertes de stock', value: '02', note: 'Réassort recommandé', tone: 'text-rose-700' }]} quickLinks={[{ label: 'Gérer mes produits', pageId: 'seller-products', description: 'Modifier les fiches de ma boutique' }, { label: 'Ajouter un article', pageId: 'seller-create', description: 'Préparer une nouvelle fiche produit' }, { label: 'Voir mes commandes', pageId: 'seller-orders', description: 'Suivre les commandes qui me concernent' }, { label: 'Relevés & reversements', pageId: 'seller-statements', description: 'Consulter mes mouvements de règlement' }]} rows={sellerActivity} onNavigate={onNavigate} />;
+}

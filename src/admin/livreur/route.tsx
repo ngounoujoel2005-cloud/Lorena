@@ -1,0 +1,5 @@
+import { OperationListPage } from '../shared/adminPages';
+
+export function CourierRoutePage() {
+  return <OperationListPage config={{ title: 'Ma tournée', subtitle: 'Consultez l’ordre des arrêts, les contacts et les consignes utiles à chaque remise.', storageKey: 'lorena-demo-courier-route', addLabel: 'Ajouter une note de tournée', statuses: ['À livrer', 'En route', 'Livré', 'Échec signalé'], metricLabel: 'Missions du jour', rows: [{ id: 'cr1', title: 'Paul M. · Smartphone Infinix', reference: 'LIV-2408', status: 'À livrer', amount: 189900, note: 'Akwa · paiement à la livraison · appeler à l’arrivée' }, { id: 'cr2', title: 'Dr Henriette E. · Réfrigérateur', reference: 'LIV-2407', status: 'En route', amount: 325000, note: 'Bonanjo · remise avec code reçu par SMS' }, { id: 'cr3', title: 'Cabinet Me Noah · Accessoires', reference: 'LIV-2406', status: 'À livrer', amount: 0, note: 'Deido · paiement confirmé en ligne' }, { id: 'cr4', title: 'Sandra T. · Mixeur Moulinex', reference: 'LIV-2405', status: 'Livré', amount: 39500, note: 'Deido · remise confirmée' }] }} />;
+}

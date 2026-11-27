@@ -1,0 +1,660 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#93000a","surface-page":"#F8F9FD","text-muted":"#64748B","secondary-fixed-dim":"#d0bcff","success":"#10B981","on-primary-container":"#694e00","primary-fixed":"#ffdf9d","surface-container-lowest":"#ffffff","surface-dim":"#cbdbf5","on-tertiary-fixed":"#110e57","surface-card":"#FFFFFF","tertiary-fixed":"#e2dfff","on-tertiary-container":"#4a4a90","surface-variant":"#d3e4fe","surface-container-highest":"#d3e4fe","on-error":"#ffffff","surface-container":"#e5eeff","tertiary-fixed-dim":"#c2c1ff","text-primary":"#111827","inverse-on-surface":"#eaf1ff","surface-bright":"#f8f9ff","surface":"#f8f9ff","on-secondary-fixed":"#23005c","background":"#f8f9ff","on-primary-fixed-variant":"#5b4300","on-surface-variant":"#4f4634","on-background":"#0b1c30","error":"#ba1a1a","outline":"#817662","on-surface":"#0b1c30","surface-container-high":"#dce9ff","on-secondary-container":"#462989","on-secondary":"#ffffff","inverse-surface":"#213145","secondary":"#684dad","danger":"#EF4444","on-tertiary-fixed-variant":"#3f3f84","primary":"#785900","outline-variant":"#d3c5ae","error-container":"#ffdad6","border-subtle":"#E2E8F0","surface-container-low":"#eff4ff","surface-tint":"#785900","on-secondary-fixed-variant":"#503493","on-primary-fixed":"#251a00","primary-fixed-dim":"#f5bf39","on-primary":"#ffffff","warning":"#F59E0B","tertiary":"#57579e","inverse-primary":"#f5bf39","primary-container":"#f4be38","secondary-container":"#b498fe","secondary-fixed":"#e9ddff","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.25rem","margin":"2rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-xl":"2rem"},"fontFamily":{"label-sm":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"label-lg":["Inter"],"headline-lg-mobile":["Inter"],"headline-sm":["Inter"],"metric-val":["Inter"],"display":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"metric-val":["24px",{"lineHeight":"32px","fontWeight":"700"}],"display":["36px",{"lineHeight":"44px","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto px-4 py-6"><div class="px-3 pb-6 flex flex-col gap-1"><div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold">L</span><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">LORENA</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Admin &amp; Finance</span></div></div><div class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary-fixed px-2.5 py-1 text-on-secondary-fixed"><span class="material-symbols-outlined text-[14px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold truncate">Direction &amp; TrÃ©sorerie</span></div></div><div class="my-2 h-[1px] bg-border-subtle"></div><div class="flex flex-col gap-6 pt-2"><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Pilotage GÃ©nÃ©ral</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a aria-current="page" class="flex items-center gap-3 px-3 py-2 transition-all bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="dashboard-superadmin" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Vue d'ensemble</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="statistiques-revenus" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-label-lg text-label-lg">Statistiques &amp; Revenus</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="utilisateurs-rbac" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-label-lg text-label-lg">Utilisateurs &amp; RBAC</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Finance &amp; TrÃ©sorerie</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rapprochement-passerelles" href="#"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span class="font-label-lg text-label-lg">Rapprochement Passerelles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reversements-vendeurs" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-label-lg text-label-lg">Reversements Vendeurs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="encaissements-cod-caisses" href="#"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span class="font-label-lg text-label-lg">Encaissements COD &amp; Caisses</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="grand-livre-commissions" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Grand Livre &amp; Commissions</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">SystÃ¨me &amp; ConformitÃ©</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-securite" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span class="font-label-lg text-label-lg">Journal d'Audit &amp; Logs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="parametres-plateforme" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">ParamÃ¨tres GÃ©nÃ©raux</span></a></nav></div></div></div><div class="p-4 bg-surface-container-low flex flex-col gap-3"><div class="flex items-center gap-2 text-text-muted"><span class="material-symbols-outlined text-[16px] text-success">lock</span><span class="font-label-sm text-label-sm">Sauvegarde auto chiffrÃ©e</span></div><div class="flex items-center justify-between text-text-muted pt-1"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span><span class="font-label-sm text-label-sm font-semibold">Hotline TrÃ©sorerie</span></div><span class="font-label-sm text-label-sm font-bold text-text-primary">#6900</span></div><a class="mt-1 flex items-center justify-center gap-2 rounded-lg bg-surface-card py-2 px-3 text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="connexion-securisee" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md font-semibold">DÃ©connexion sÃ©curisÃ©e</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-20 w-full px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="flex items-center gap-2 rounded-full bg-surface-container-low px-3 py-1.5"><span class="flex h-2.5 w-2.5 rounded-full bg-success animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold text-text-primary">Passerelles MoMo / OM / UBA / Afriland :</span><span class="font-label-sm text-label-sm font-bold text-success">OpÃ©rationnel 99.98%</span></div><div class="hidden xl:flex items-center gap-2 rounded-lg bg-surface-container px-3 py-1.5 text-text-primary"><span class="material-symbols-outlined text-[18px] text-secondary">event_repeat</span><span class="font-label-sm text-label-sm font-semibold">Exercice Fiscal 2024 - Mai (ClÃ´ture J-15)</span></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-1.5 rounded-lg bg-surface-page px-3 py-1.5"><span class="font-label-sm text-label-sm font-semibold text-text-muted">Devise :</span><span class="font-label-md text-label-md font-bold text-text-primary">FCFA (XAF)</span></div><a class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-securite" href="#" title="Audit Log en direct"><span class="material-symbols-outlined text-[20px]">verified</span></a><button class="relative flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg font-bold text-text-primary leading-tight">Dr. Marc EwandÃ©</span><div class="flex items-center justify-end gap-1"><span class="font-label-sm text-label-sm text-text-muted">Directeur GÃ©nÃ©ral</span><span class="rounded bg-primary-container px-1.5 py-0.2 text-[10px] font-bold text-on-primary-container uppercase">SuperAdmin</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-20 w-full min-h-screen bg-surface-page px-8 py-8"><div class="flex flex-col w-full">
+<div class="flex flex-col gap-8 pb-12">
+<!-- 1. BanniÃ¨re SupÃ©rieure de Pilotage Financier -->
+<div class="relative overflow-hidden rounded-xl bg-surface-card p-6 lg:p-8 shadow-sm">
+<div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 h-48 w-48 rounded-full bg-primary-container/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
+<div class="flex flex-col gap-2 max-w-4xl">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-on-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+              TrÃ©sorerie Centrale CEMAC
+            </span>
+<span class="font-label-sm text-label-sm text-text-muted">ArrÃªtÃ© au 24 Mai 2024 Â· 17:42 GMT+1 (Douala)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
+            Supervision TrÃ©sorerie &amp; Pilotage GÃ©nÃ©ral de la Plateforme
+          </h1>
+<p class="font-body-md text-body-md text-text-muted leading-relaxed">
+            Consolidation comptable en temps rÃ©el des transactions e-commerce (FCFA), flux passerelles Mobile Money, comptes sÃ©questres marchands et encaissements espÃ¨ces COD (Cameroun).
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 rounded-lg bg-surface-container-high px-4 py-2.5 text-on-surface hover:bg-surface-variant font-label-lg text-label-lg transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+            Audit Rapprochement
+          </button>
+<button class="inline-flex items-center gap-2 rounded-lg bg-surface-container-high px-4 py-2.5 text-on-surface hover:bg-surface-variant font-label-lg text-label-lg transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+            Grand Livre (Excel/PDF)
+          </button>
+<button class="inline-flex items-center gap-2 rounded-lg bg-primary-container text-on-primary-container px-5 py-2.5 font-label-lg text-label-lg font-bold hover:brightness-95 transition-all shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">lock_clock</span>
+            ClÃ´ture Comptable JournaliÃ¨re
+          </button>
+</div>
+</div>
+</div>
+<!-- 2. Cartes KPIs MaÃ®tresses (Chiffres financiers rÃ©els en FCFA) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- KPI 1 -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Volume d'Affaires Brut (GMV)</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Cumul Mensuel Actuel</span>
+</div>
+<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[22px]">trending_up</span>
+</span>
+</div>
+<div class="my-4 flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val font-bold text-text-primary">148 650 000</span>
+<span class="font-label-md text-label-md font-bold text-text-muted">FCFA</span>
+</div>
+<div class="inline-flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[16px]">north_east</span>
+<span class="font-label-sm text-label-sm font-bold">+18.4% vs M-1</span>
+<span class="font-label-sm text-label-sm text-text-muted">(+23.1M FCFA)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2 border-t-0 bg-surface-container-low p-3 rounded-lg">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-text-muted">Mix canaux</span>
+<span class="font-bold text-text-primary">Mobile Money dominant</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="h-full bg-secondary" style="width: 62%" title="Mobile Money (62%)"></div>
+<div class="h-full bg-primary-container" style="width: 26%" title="Cash on Delivery (26%)"></div>
+<div class="h-full bg-tertiary" style="width: 12%" title="Cartes &amp; Virements (12%)"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label-sm text-text-muted">
+<span class="flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>MoMo/OM 62%</span>
+<span class="flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-primary-container"></span>COD 26%</span>
+<span class="flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>CB 12%</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Commissions Nettes Lorena</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Marge Brute OpÃ©rationnelle</span>
+</div>
+<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-fixed text-on-primary-container">
+<span class="material-symbols-outlined text-[22px]">paid</span>
+</span>
+</div>
+<div class="my-4 flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val font-bold text-text-primary">16 351 500</span>
+<span class="font-label-md text-label-md font-bold text-text-muted">FCFA</span>
+</div>
+<div class="inline-flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-label-sm text-label-sm font-bold">11.0% Taux net moyen</span>
+<span class="font-label-sm text-label-sm text-text-muted">(Cible: 10.5%)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-2 bg-surface-container-low p-3 rounded-lg">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-text-muted">Commissions marchands</span>
+<span class="font-bold text-text-primary">13 970 000 FCFA</span>
+</div>
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-text-muted">Frais technologiques passerelles</span>
+<span class="font-bold text-secondary">2 381 500 FCFA</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">TrÃ©sorerie ImmÃ©diate</span>
+<span class="font-label-sm text-label-sm text-success font-semibold">Soldes Disponibles RÃ©conciliÃ©s</span>
+</div>
+<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</span>
+</div>
+<div class="my-4 flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val font-bold text-text-primary">42 180 000</span>
+<span class="font-label-md text-label-md font-bold text-text-muted">FCFA</span>
+</div>
+<div class="inline-flex items-center gap-1 text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-success">check_circle</span>
+<span class="font-label-sm text-label-sm font-medium">4 comptes actifs certifiÃ©s</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[11px] font-label-sm bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="text-text-muted">MTN MoMo :</span>
+<span class="font-bold text-text-primary">18.20M FCFA</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">Orange Mo :</span>
+<span class="font-bold text-text-primary">14.50M FCFA</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">UBA Cam :</span>
+<span class="font-bold text-text-primary">6.10M FCFA</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">Caisses Hub :</span>
+<span class="font-bold text-text-primary">3.38M FCFA</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Fonds SÃ©questres Vendeurs</span>
+<span class="font-label-sm text-label-sm text-warning font-semibold">En Attente de Versement</span>
+</div>
+<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container text-warning">
+<span class="material-symbols-outlined text-[22px]">hourglass_top</span>
+</span>
+</div>
+<div class="my-4 flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val font-bold text-text-primary">28 410 000</span>
+<span class="font-label-md text-label-md font-bold text-text-muted">FCFA</span>
+</div>
+<div class="inline-flex items-center gap-1 text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-secondary">storefront</span>
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">48 boutiques</span>
+<span class="font-label-sm text-label-sm">Ã©ligibles au cycle hebdo</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 bg-surface-container-low p-3 rounded-lg">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">RÃ©tention garantie :</span>
+<span class="font-bold text-text-primary">7 jours (D+7)</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Ã‰chÃ©ance suivante :</span>
+<span class="font-bold text-secondary">Jeudi 10:00 (J-2)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Section 1 (Deux colonnes : Rapprochement vs Alertes TrÃ©sorerie) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Colonne Gauche (60% -> lg:col-span-7) -->
+<div class="lg:col-span-7 flex flex-col rounded-xl bg-surface-card p-6 shadow-sm gap-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary font-bold">
+              Flux &amp; Rapprochement des Passerelles en Temps RÃ©el
+            </h2>
+<p class="font-body-sm text-body-sm text-text-muted">Supervision instantanÃ©e des encaissements journaliers et commissions interbancaires</p>
+</div>
+<div class="inline-flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1 font-label-sm text-label-sm text-text-primary">
+<span class="material-symbols-outlined text-[16px] text-success">sync</span>
+            Webhooks Actifs (Sync 30s)
+          </div>
+</div>
+<!-- SynthÃ¨se Passerelles -->
+<div class="flex flex-col gap-3">
+<!-- MTN Mobile Money -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all gap-4">
+<div class="flex items-center gap-3.5">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container font-headline-sm font-bold">
+                M
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-text-primary font-bold">MTN Mobile Money Cameroun</span>
+<span class="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 font-label-sm text-label-sm text-success font-bold">
+<span class="h-1.5 w-1.5 rounded-full bg-success"></span> Ã‰quilibrÃ©
+                  </span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">240 transactions Â· Concordance API 100% (SHA-256 ValidÃ©e)</span>
+</div>
+</div>
+<div class="flex items-center md:items-end flex-col gap-0.5">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">14 250 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-text-muted">Frais opÃ©rateur 1.5% (-213 750 FCFA)</span>
+</div>
+</div>
+<!-- Orange Money Cameroun -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all gap-4">
+<div class="flex items-center gap-3.5">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-on-primary-fixed-variant text-surface-card font-headline-sm font-bold">
+                OM
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-text-primary font-bold">Orange Money Cameroun</span>
+<span class="inline-flex items-center gap-1 rounded-full bg-warning/20 px-2 py-0.5 font-label-sm text-label-sm text-warning font-bold">
+<span class="h-1.5 w-1.5 rounded-full bg-warning animate-pulse"></span> En attente
+                  </span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">165 transactions Â· Concordance API 99.8% (1 en attente 45 000 FCFA)</span>
+</div>
+</div>
+<div class="flex items-center md:items-end flex-col gap-0.5">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">9 840 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-text-muted">Frais opÃ©rateur 1.5% (-147 600 FCFA)</span>
+</div>
+</div>
+<!-- Cash on Delivery (COD) -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all gap-4">
+<div class="flex items-center gap-3.5">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-container-high text-secondary font-headline-sm font-bold">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-text-primary font-bold">EspÃ¨ces Ã  la Livraison (COD Hubs)</span>
+<span class="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 font-label-sm text-label-sm text-success font-bold">
+                    ValidÃ© Caissier
+                  </span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">88 colis livrÃ©s Â· Hubs Douala Bassa &amp; YaoundÃ© Odza Â· Ã‰cart : 0 FCFA</span>
+</div>
+</div>
+<div class="flex items-center md:items-end flex-col gap-0.5">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">4 850 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-success font-semibold">100% collectÃ© et sÃ©curisÃ©</span>
+</div>
+</div>
+<!-- Passerelle Carte Bancaire -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all gap-4">
+<div class="flex items-center gap-3.5">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-on-secondary font-headline-sm font-bold">
+<span class="material-symbols-outlined text-[24px]">credit_card</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-text-primary font-bold">Passerelle Cartes (UBA Cameroun / Visa / MC)</span>
+<span class="inline-flex items-center gap-1 rounded-full bg-secondary-fixed px-2 py-0.5 font-label-sm text-label-sm text-on-secondary-fixed font-bold">
+                    TransfÃ©rÃ© compte courant
+                  </span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">12 transactions e-commerce Â· 3D Secure v2 certifiÃ©</span>
+</div>
+</div>
+<div class="flex items-center md:items-end flex-col gap-0.5">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">1 820 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-text-muted">Frais bancaires 2.5% (-45 500 FCFA)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 text-text-muted font-label-sm text-label-sm">
+<span>Total collectÃ© aujourd'hui : <strong class="text-text-primary font-bold">30 760 000 FCFA</strong></span>
+<a class="inline-flex items-center gap-1 text-secondary font-semibold hover:underline" href="#">
+            Voir l'ensemble des 517 Ã©critures journaliÃ¨res
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Colonne Droite (40% -> lg:col-span-5) : Alertes & Risques Financiers -->
+<div class="lg:col-span-5 flex flex-col rounded-xl bg-surface-card p-6 shadow-sm gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-danger text-[22px]">warning</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary font-bold">
+              Alertes &amp; Vigilance FinanciÃ¨re
+            </h2>
+</div>
+<span class="rounded-full bg-error-container text-on-error-container px-2.5 py-0.5 font-label-sm text-label-sm font-bold">
+            2 requiÃ¨rent action
+          </span>
+</div>
+<div class="flex flex-col gap-3.5">
+<!-- Alerte 1: Rouge critique -->
+<div class="flex flex-col gap-2.5 rounded-xl bg-error-container/40 p-4 transition-all">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">error</span>
+<span class="font-label-lg text-label-lg font-bold text-on-error-container">Anomalie Rapprochement OM #TX-9842</span>
+</div>
+<span class="font-label-sm text-label-sm text-error font-bold uppercase">Critique</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">
+              Montant client dÃ©bitÃ© de <strong>45 000 FCFA</strong> (Client : CÃ©lestin N.). Callback webhook Orange non acquittÃ© sous le dÃ©lai imparti de 120s.
+            </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-text-muted">Douala Hub Â· Il y a 14 min</span>
+<button class="inline-flex items-center gap-1.5 rounded-lg bg-error text-on-error px-3 py-1.5 font-label-sm text-label-sm font-bold hover:brightness-110 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">sync_problem</span>
+                Forcer vÃ©rification API
+              </button>
+</div>
+</div>
+<!-- Alerte 2: Orange modÃ©rÃ© -->
+<div class="flex flex-col gap-2.5 rounded-xl bg-primary-container/25 p-4 transition-all">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-[20px]">speed</span>
+<span class="font-label-lg text-label-lg font-bold text-on-primary-fixed-variant">Plafond Marchand MTN MoMo Ã  85%</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase">Seuil BEAC</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">
+              Solde actuel : <strong>18 200 000 FCFA</strong>. Seuil rÃ©glementaire journalier de conformitÃ© COBAC : 20 000 000 FCFA. Risque de rejet de paiement client imminent.
+            </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-text-muted">Compte Corporate #678401</span>
+<button class="inline-flex items-center gap-1.5 rounded-lg bg-surface-card text-primary px-3 py-1.5 font-label-sm text-label-sm font-bold hover:bg-surface-container-high transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">move_up</span>
+                Basculer vers compte UBA
+              </button>
+</div>
+</div>
+<!-- Alerte 3: Info violet -->
+<div class="flex flex-col gap-2.5 rounded-xl bg-secondary-fixed/40 p-4 transition-all">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">approval_delegation</span>
+<span class="font-label-lg text-label-lg font-bold text-on-secondary-fixed">Reversements PrÃªts pour Signature</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase">Cycle D+7</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">
+              Lot de <strong>34 vendeurs certifiÃ©s</strong> pour un montant consolidÃ© de <strong>12 450 000 FCFA</strong>. ClÃ´ture de l'Ã©chÃ©ance programmÃ©e pour demain 10h00.
+            </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-text-muted">Signature double requise</span>
+<button class="inline-flex items-center gap-1.5 rounded-lg bg-secondary text-on-secondary px-3 py-1.5 font-label-sm text-label-sm font-bold hover:brightness-110 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">draw</span>
+                PrÃ©parer le bordereau
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Section 2 : Grand Livre & DerniÃ¨res OpÃ©rations FinanciÃ¨res en Direct -->
+<div class="flex flex-col rounded-xl bg-surface-card p-6 shadow-sm gap-5">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">receipt_long</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary font-bold">
+              DerniÃ¨res OpÃ©rations FinanciÃ¨res &amp; Reversements Vendeurs
+            </h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Ã‰critures comptables en direct, conciliations et transferts marchands en temps rÃ©el</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span>
+<input class="h-10 w-64 rounded-lg bg-surface-page pl-9 pr-3 font-body-sm text-body-sm text-text-primary outline-none focus:bg-surface-card focus:shadow-sm transition-all" placeholder="Rechercher rÃ©f, vendeur, commande..." type="text"/>
+</div>
+<button class="flex h-10 items-center gap-1.5 rounded-lg bg-surface-container-high px-3.5 text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+            Filtrer
+          </button>
+</div>
+</div>
+<!-- Table Grand Livre -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-text-muted font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-4 rounded-l-lg">Date &amp; Heure</th>
+<th class="py-3 px-4">RÃ©fÃ©rence Txn</th>
+<th class="py-3 px-4">Type d'OpÃ©ration</th>
+<th class="py-3 px-4">BÃ©nÃ©ficiaire / Partenaire</th>
+<th class="py-3 px-4 text-right">Montant Brut</th>
+<th class="py-3 px-4 text-right">Com. Lorena</th>
+<th class="py-3 px-4 text-right">Montant Net</th>
+<th class="py-3 px-4 text-center">Statut Comptable</th>
+<th class="py-3 px-4 rounded-r-lg text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-text-primary font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-label-sm text-label-sm">
+<div class="font-bold text-text-primary">Aujourd'hui, 17:38</div>
+<div class="text-text-muted">24 Mai 2024</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-mono font-bold text-secondary text-[12px]">TX-2024-88412</span>
+<div class="text-[11px] text-text-muted">Cmd #LOR-7910</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-secondary-fixed/50 px-2.5 py-1 text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">shopping_bag</span>
+                  Paiement Commande
+                </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-bold text-text-primary">Douala Tech Akwa</div>
+<div class="text-[11px] text-text-muted">Via MTN Mobile Money</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-text-primary">
+                350 000 FCFA
+              </td>
+<td class="py-3.5 px-4 text-right font-bold text-secondary">
+                -38 500 FCFA <span class="text-[10px] text-text-muted font-normal">(11%)</span>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-success">
+                +311 500 FCFA
+              </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 font-label-sm text-label-sm font-bold text-success">
+<span class="h-1.5 w-1.5 rounded-full bg-success"></span> LettrÃ© (SÃ©questre)
+                </span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" title="Voir Ã©criture" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" title="TÃ©lÃ©charger reÃ§u" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-label-sm text-label-sm">
+<div class="font-bold text-text-primary">Aujourd'hui, 16:55</div>
+<div class="text-text-muted">24 Mai 2024</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-mono font-bold text-secondary text-[12px]">PAY-BATCH-4019</span>
+<div class="text-[11px] text-text-muted">Cycle SÃ©questre D+7</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-primary-container/40 px-2.5 py-1 text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">send_money</span>
+                  Reversement Vendeur
+                </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-bold text-text-primary">YaoundÃ© Ã‰lectro Mvan</div>
+<div class="text-[11px] text-text-muted">Virement UBA Business</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-text-muted">
+                1 850 000 FCFA
+              </td>
+<td class="py-3.5 px-4 text-right text-text-muted font-label-sm text-label-sm">
+                0 FCFA (DÃ©jÃ  imputÃ©)
+              </td>
+<td class="py-3.5 px-4 text-right font-bold text-danger">
+                -1 665 000 FCFA
+              </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 font-label-sm text-label-sm font-bold text-success">
+<span class="h-1.5 w-1.5 rounded-full bg-success"></span> ExÃ©cutÃ© UBA
+                </span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-label-sm text-label-sm">
+<div class="font-bold text-text-primary">Aujourd'hui, 15:20</div>
+<div class="text-text-muted">24 Mai 2024</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-mono font-bold text-secondary text-[12px]">COD-HUB-BAS-88</span>
+<div class="text-[11px] text-text-muted">TournÃ©e Akwa-Bonanjo</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-surface-container-high px-2.5 py-1 text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">point_of_sale</span>
+                  Encaissement COD Livreur
+                </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-bold text-text-primary">Alain Mbarga (Livreur #14)</div>
+<div class="text-[11px] text-text-muted">Hub Bassa Douala Â· 14 colis</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-text-primary">
+                680 000 FCFA
+              </td>
+<td class="py-3.5 px-4 text-right font-bold text-secondary">
+                -74 800 FCFA
+              </td>
+<td class="py-3.5 px-4 text-right font-bold text-success">
+                +605 200 FCFA
+              </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 font-label-sm text-label-sm font-bold text-success">
+<span class="h-1.5 w-1.5 rounded-full bg-success"></span> EspÃ¨ces en Coffre
+                </span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-label-sm text-label-sm">
+<div class="font-bold text-text-primary">Aujourd'hui, 14:12</div>
+<div class="text-text-muted">24 Mai 2024</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-mono font-bold text-secondary text-[12px]">TX-2024-88390</span>
+<div class="text-[11px] text-text-muted">Cmd #LOR-7895</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-secondary-fixed/50 px-2.5 py-1 text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">shopping_bag</span>
+                  Paiement Commande
+                </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-bold text-text-primary">Kribi BeautÃ© Glam</div>
+<div class="text-[11px] text-text-muted">Via Orange Money Cameroun</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-text-primary">
+                125 000 FCFA
+              </td>
+<td class="py-3.5 px-4 text-right font-bold text-secondary">
+                -13 750 FCFA <span class="text-[10px] text-text-muted font-normal">(11%)</span>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-success">
+                +111 250 FCFA
+              </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 font-label-sm text-label-sm font-bold text-success">
+<span class="h-1.5 w-1.5 rounded-full bg-success"></span> LettrÃ© (SÃ©questre)
+                </span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="h-8 w-8 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination table -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+<span class="font-body-sm text-body-sm text-text-muted">
+          Affichage de <strong>4</strong> sur <strong>517</strong> transactions enregistrÃ©es ce jour
+        </span>
+<div class="flex items-center gap-1.5">
+<button class="h-8 px-3 rounded-lg bg-surface-container font-label-sm text-label-sm text-text-muted hover:bg-surface-variant disabled:opacity-50" disabled="" type="button">
+            PrÃ©cÃ©dent
+          </button>
+<button class="h-8 w-8 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm font-bold" type="button">
+            1
+          </button>
+<button class="h-8 w-8 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-variant" type="button">
+            2
+          </button>
+<button class="h-8 w-8 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-variant" type="button">
+            3
+          </button>
+<span class="text-text-muted px-1">...</span>
+<button class="h-8 px-3 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface hover:bg-surface-variant" type="button">
+            Suivant
+          </button>
+</div>
+</div>
+</div>
+<!-- 5. Barre InfÃ©rieure d'Ã‰tat de SantÃ© du SystÃ¨me Comptable & SÃ©curitÃ© -->
+<div class="rounded-xl bg-surface-card p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="flex flex-wrap items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="flex h-2.5 w-2.5 rounded-full bg-success"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-text-primary">ConformitÃ© Bancaire COBAC / BEAC</span>
+<span class="text-[11px] text-text-muted">RÃ©glementation CEMAC R-2020/04 validÃ©e</span>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-px bg-border-subtle"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">sync_saved_locally</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-text-primary">Connecteur ERP Sage &amp; Odoo</span>
+<span class="text-[11px] text-text-muted">Dernier export synchrone Ã  17:30</span>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-px bg-border-subtle"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-success text-[20px]">enhanced_encryption</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-text-primary">IntÃ©gritÃ© Grand Livre (SHA-256)</span>
+<span class="text-[11px] text-text-muted">ChaÃ®ne de blocs immuable 100% vÃ©rifiÃ©e</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-text-muted">
+<span class="font-label-sm text-label-sm">Superviseur en session : <strong class="text-text-primary font-bold">Dr. Marc EwandÃ©</strong></span>
+<span class="inline-flex rounded bg-primary-container px-1.5 py-0.5 text-[10px] font-bold text-on-primary-container">ROOT ADMIN</span>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
+

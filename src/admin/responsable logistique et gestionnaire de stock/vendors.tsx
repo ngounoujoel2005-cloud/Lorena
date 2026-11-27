@@ -1,0 +1,5 @@
+import { OperationListPage } from '../shared/adminPages';
+
+export function PartnerVendorsPage() {
+  return <OperationListPage config={{ title: 'Vendeurs partenaires', subtitle: 'Suivez les dossiers des vendeurs, leur statut et les alertes liées à leurs références.', storageKey: 'lorena-demo-logistics-vendors', addLabel: 'Ajouter un vendeur test', statuses: ['Dossier à vérifier', 'Actif', 'En pause', 'Suspendu'], metricLabel: 'Vendeurs partenaires', rows: [{ id: 'ven1', title: 'Douala Tech · Akwa', reference: 'VEN-014', status: 'Actif', note: '38 produits · 2 alertes de stock' }, { id: 'ven2', title: 'Maison & Confort · Bonamoussadi', reference: 'VEN-013', status: 'Actif', note: '21 produits · aucun dossier ouvert' }, { id: 'ven3', title: 'Énergie Plus · Yaoundé', reference: 'VEN-015', status: 'Dossier à vérifier', note: 'Pièce commerciale à contrôler' }, { id: 'ven4', title: 'Mobile Center · Yaoundé', reference: 'VEN-012', status: 'En pause', note: 'Réassort vendeur attendu' }] }} />;
+}

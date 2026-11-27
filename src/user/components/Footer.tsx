@@ -85,8 +85,8 @@ export function Footer({ locale, onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="no-print max-w-[1360px] mx-auto px-3 sm:px-4 pb-6 mt-12">
-      <div className="ice-obsidian rounded-[28px] sm:rounded-[32px] overflow-hidden text-white">
+    <footer className="no-print w-full min-w-0 pb-0 mt-12">
+      <div className="ice-obsidian w-full rounded-none overflow-hidden text-white">
         {/* Top Email Newsletter & WhatsApp / SMS Alerts Block */}
         <div className="px-4 sm:px-8 pt-8 sm:pt-10 pb-8 border-b border-white/15 text-center">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">

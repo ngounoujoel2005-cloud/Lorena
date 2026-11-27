@@ -1,0 +1,5 @@
+import { OperationListPage } from '../shared/adminPages';
+
+export function FinancePage() {
+  return <OperationListPage config={{ title: 'Trésorerie & rapprochements', subtitle: 'Suivez les encaissements Mobile Money, les paiements à vérifier et les écarts de caisse.', storageKey: 'lorena-demo-admin-finance', addLabel: 'Ajouter une opération', metricLabel: 'Opérations financières', statuses: ['À vérifier', 'Rapproché', 'Écart signalé'], rows: [{ id: 'p1', title: 'Paiement Orange Money · CMD-2408', reference: 'OM-237-844921', status: 'À vérifier', amount: 89500, note: 'Commande confirmée · Douala' }, { id: 'p2', title: 'Paiement MTN MoMo · CMD-2399', reference: 'MM-237-120579', status: 'Rapproché', amount: 124000, note: 'Rapproché le 14/05 · Yaoundé' }, { id: 'p3', title: 'Encaissement à la livraison', reference: 'COD-0814', status: 'Écart signalé', amount: 46500, note: 'Remise caisse attendue' }, { id: 'p4', title: 'Remboursement client', reference: 'REF-0118', status: 'À vérifier', amount: 32900, note: 'Retour validé · dossier SAV-114' }] }} />;
+}

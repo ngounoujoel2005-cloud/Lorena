@@ -90,7 +90,7 @@ export function ProductCarouselRow({
   );
 
   return (
-    <section className="max-w-[1360px] mx-auto px-3 sm:px-4 space-y-4">
+    <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
       {darkHeaderBar ? (
         <div className="ice-obsidian text-white rounded-3xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 min-w-0">

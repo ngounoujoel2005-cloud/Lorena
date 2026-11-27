@@ -1,0 +1,783 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#93000a","surface-page":"#F8F9FD","text-muted":"#64748B","secondary-fixed-dim":"#d0bcff","success":"#10B981","on-primary-container":"#694e00","primary-fixed":"#ffdf9d","surface-container-lowest":"#ffffff","surface-dim":"#cbdbf5","on-tertiary-fixed":"#110e57","surface-card":"#FFFFFF","tertiary-fixed":"#e2dfff","on-tertiary-container":"#4a4a90","surface-variant":"#d3e4fe","surface-container-highest":"#d3e4fe","on-error":"#ffffff","surface-container":"#e5eeff","tertiary-fixed-dim":"#c2c1ff","text-primary":"#111827","inverse-on-surface":"#eaf1ff","surface-bright":"#f8f9ff","surface":"#f8f9ff","on-secondary-fixed":"#23005c","background":"#f8f9ff","on-primary-fixed-variant":"#5b4300","on-surface-variant":"#4f4634","on-background":"#0b1c30","error":"#ba1a1a","outline":"#817662","on-surface":"#0b1c30","surface-container-high":"#dce9ff","on-secondary-container":"#462989","on-secondary":"#ffffff","inverse-surface":"#213145","secondary":"#684dad","danger":"#EF4444","on-tertiary-fixed-variant":"#3f3f84","primary":"#785900","outline-variant":"#d3c5ae","error-container":"#ffdad6","border-subtle":"#E2E8F0","surface-container-low":"#eff4ff","surface-tint":"#785900","on-secondary-fixed-variant":"#503493","on-primary-fixed":"#251a00","primary-fixed-dim":"#f5bf39","on-primary":"#ffffff","warning":"#F59E0B","tertiary":"#57579e","inverse-primary":"#f5bf39","primary-container":"#f4be38","secondary-container":"#b498fe","secondary-fixed":"#e9ddff","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.25rem","margin":"2rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-xl":"2rem"},"fontFamily":{"label-sm":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"label-lg":["Inter"],"headline-lg-mobile":["Inter"],"headline-sm":["Inter"],"metric-val":["Inter"],"display":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"metric-val":["24px",{"lineHeight":"32px","fontWeight":"700"}],"display":["36px",{"lineHeight":"44px","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto px-4 py-6"><div class="px-3 pb-6 flex flex-col gap-1"><div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold">L</span><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">LORENA</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Admin &amp; Finance</span></div></div><div class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary-fixed px-2.5 py-1 text-on-secondary-fixed"><span class="material-symbols-outlined text-[14px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold truncate">Direction &amp; TrÃ©sorerie</span></div></div><div class="my-2 h-[1px] bg-border-subtle"></div><div class="flex flex-col gap-6 pt-2"><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Pilotage GÃ©nÃ©ral</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard-superadmin" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Vue d'ensemble</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="statistiques-revenus" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-label-lg text-label-lg">Statistiques &amp; Revenus</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="utilisateurs-rbac" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-label-lg text-label-lg">Utilisateurs &amp; RBAC</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Finance &amp; TrÃ©sorerie</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rapprochement-passerelles" href="#"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span class="font-label-lg text-label-lg">Rapprochement Passerelles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reversements-vendeurs" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-label-lg text-label-lg">Reversements Vendeurs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="encaissements-cod-caisses" href="#"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span class="font-label-lg text-label-lg">Encaissements COD &amp; Caisses</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="grand-livre-commissions" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Grand Livre &amp; Commissions</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">SystÃ¨me &amp; ConformitÃ©</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-securite" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span class="font-label-lg text-label-lg">Journal d'Audit &amp; Logs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="parametres-plateforme" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">ParamÃ¨tres GÃ©nÃ©raux</span></a></nav></div></div></div><div class="p-4 bg-surface-container-low flex flex-col gap-3"><div class="flex items-center gap-2 text-text-muted"><span class="material-symbols-outlined text-[16px] text-success">lock</span><span class="font-label-sm text-label-sm">Sauvegarde auto chiffrÃ©e</span></div><div class="flex items-center justify-between text-text-muted pt-1"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span><span class="font-label-sm text-label-sm font-semibold">Hotline TrÃ©sorerie</span></div><span class="font-label-sm text-label-sm font-bold text-text-primary">#6900</span></div><a class="mt-1 flex items-center justify-center gap-2 rounded-lg bg-surface-card py-2 px-3 text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="connexion-securisee" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md font-semibold">DÃ©connexion sÃ©curisÃ©e</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-20 w-full px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="flex items-center gap-2 rounded-full bg-surface-container-low px-3 py-1.5"><span class="flex h-2.5 w-2.5 rounded-full bg-success animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold text-text-primary">Passerelles MoMo / OM / UBA / Afriland :</span><span class="font-label-sm text-label-sm font-bold text-success">OpÃ©rationnel 99.98%</span></div><div class="hidden xl:flex items-center gap-2 rounded-lg bg-surface-container px-3 py-1.5 text-text-primary"><span class="material-symbols-outlined text-[18px] text-secondary">event_repeat</span><span class="font-label-sm text-label-sm font-semibold">Exercice Fiscal 2024 - Mai (ClÃ´ture J-15)</span></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-1.5 rounded-lg bg-surface-page px-3 py-1.5"><span class="font-label-sm text-label-sm font-semibold text-text-muted">Devise :</span><span class="font-label-md text-label-md font-bold text-text-primary">FCFA (XAF)</span></div><a class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-securite" href="#" title="Audit Log en direct"><span class="material-symbols-outlined text-[20px]">verified</span></a><button class="relative flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg font-bold text-text-primary leading-tight">Dr. Marc EwandÃ©</span><div class="flex items-center justify-end gap-1"><span class="font-label-sm text-label-sm text-text-muted">Directeur GÃ©nÃ©ral</span><span class="rounded bg-primary-container px-1.5 py-0.2 text-[10px] font-bold text-on-primary-container uppercase">SuperAdmin</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-20 w-full min-h-screen bg-surface-page px-8 py-8"><div class="flex flex-col w-full">
+<!-- Shell Sidebar Highlighting Script & Tab Filter Interaction -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Highlight "Journal d'Audit & Logs" in the app shell sidebar
+      const navLinks = document.querySelectorAll('aside nav a[data-path="audit-securite"]');
+      navLinks.forEach(link => {
+        link.className = "flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-bold shadow-sm";
+      });
+
+      // Filter tabs interaction demo
+      const tabs = document.querySelectorAll(".audit-tab-trigger");
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => {
+            t.classList.remove("bg-text-primary", "text-surface-card", "font-bold", "shadow-sm");
+            t.classList.add("bg-surface-page", "text-text-muted", "hover:bg-surface-container");
+          });
+          tab.classList.remove("bg-surface-page", "text-text-muted", "hover:bg-surface-container");
+          tab.classList.add("bg-text-primary", "text-surface-card", "font-bold", "shadow-sm");
+        });
+      });
+    });
+
+    function copyHash(hashValue) {
+      navigator.clipboard.writeText(hashValue);
+      const toast = document.getElementById("clipboard-toast");
+      if (toast) {
+        toast.classList.remove("translate-y-12", "opacity-0");
+        setTimeout(() => {
+          toast.classList.add("translate-y-12", "opacity-0");
+        }, 2200);
+      }
+    }
+  </script>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 rounded-xl bg-surface-card px-4 py-3 shadow-xl border-l-4 border-primary" id="clipboard-toast">
+<span class="material-symbols-outlined text-success text-[20px]">verified</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-bold">Empreinte SHA-256 copiÃ©e</span>
+<span class="font-body-sm text-body-sm text-text-muted">Hash cryptographique copiÃ© dans le presse-papiers</span>
+</div>
+</div>
+<!-- Breadcrumbs & Live Chain Sync Status -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-2 text-text-muted">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span class="font-label-sm text-label-sm font-medium">Administration GÃ©nÃ©rale</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-sm text-label-sm font-medium">SystÃ¨me &amp; ConformitÃ©</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-sm text-label-sm font-bold text-secondary">Journaux d'Audit &amp; Logs Cryptographiques SHA-256</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low px-3 py-1 shadow-sm">
+<span class="flex h-2 w-2 rounded-full bg-success animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold text-text-primary">SHA-256 Merkle Ledger : SynchronisÃ©</span>
+</div>
+<div class="inline-flex items-center gap-1.5 rounded-full bg-surface-card px-3 py-1 shadow-sm text-text-muted">
+<span class="material-symbols-outlined text-[15px] text-tertiary">history</span>
+<span class="font-label-sm text-label-sm font-medium">Latence rÃ©seau HSM : 18ms</span>
+</div>
+</div>
+</div>
+<!-- Page Header & Global Compliance Bar -->
+<div class="relative bg-surface-card rounded-xl p-6 shadow-sm mb-6 overflow-hidden">
+<!-- Subtle Violet Security Gradient Background Accent -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gradient-to-br from-secondary/10 via-tertiary-fixed-dim/20 to-transparent blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+<div class="flex flex-col gap-2.5 max-w-3xl">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1 rounded-full bg-secondary-fixed px-3 py-0.5 font-label-sm text-label-sm font-bold text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            ImmutabilitÃ© Active (WORM)
+          </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-surface-container-high px-3 py-0.5 font-label-sm text-label-sm font-bold text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-success">verified</span>
+            ChaÃ®ne de blocs locale vÃ©rifiÃ©e 100%
+          </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-surface-page px-3 py-0.5 font-label-sm text-label-sm font-medium text-text-muted">
+<span class="material-symbols-outlined text-[14px] text-warning">update</span>
+            Dernier scellement : Il y a 4 min
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight">
+          Journaux d'Audit &amp; SÃ©curitÃ© Cryptographique SHA-256
+        </h1>
+<p class="font-body-md text-body-md text-text-muted leading-relaxed">
+          Registre d'audit inaltÃ©rable des connexions, Ã©lÃ©vations de privilÃ¨ges, exports financiers et modifications systÃ¨me, certifiÃ© conforme COBAC / BEAC et RGPD-CEMAC.
+        </p>
+</div>
+<!-- Action Button Group -->
+<div class="flex flex-wrap items-center gap-3 self-start xl:self-center shrink-0">
+<button class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-text-primary font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">fingerprint</span>
+          VÃ©rifier l'intÃ©gritÃ© de la chaÃ®ne
+        </button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface-page hover:bg-surface-container text-text-primary font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-muted">calendar_view_week</span>
+          Filtrer par pÃ©riode / Hub
+        </button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container hover:bg-[#e0ab27] text-on-primary-container font-label-lg text-label-lg font-bold shadow-md transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+          Exporter le registre certifiÃ© (PDF/JSON scellÃ©)
+        </button>
+</div>
+</div>
+</div>
+<!-- 4 Primary KPI Indicator Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<!-- Card 1: Total Logged -->
+<div class="bg-surface-card rounded-xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Ã‰vÃ©nements JournalisÃ©s (Total 30j)</span>
+<span class="font-metric-val text-metric-val text-text-primary font-bold mt-1">142 890</span>
+</div>
+<div class="h-11 w-11 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-between pt-3 bg-surface-page -mx-5 -mb-5 px-5 py-2.5">
+<div class="flex items-center gap-1.5 text-success">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-sm text-label-sm font-bold">+12% vs m-1</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium text-text-muted">0 altÃ©ration dÃ©tectÃ©e</span>
+</div>
+</div>
+<!-- Card 2: Live Active Sessions -->
+<div class="bg-surface-card rounded-xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Sessions Actives en Temps RÃ©el</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-metric-val text-metric-val text-text-primary font-bold">19 sessions</span>
+<span class="flex h-2.5 w-2.5 rounded-full bg-success animate-pulse"></span>
+</div>
+</div>
+<div class="h-11 w-11 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[24px]">sensors</span>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-between pt-3 bg-surface-page -mx-5 -mb-5 px-5 py-2.5">
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">4 hubs connectÃ©s</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-success">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+          100% 2FA ValidÃ©
+        </span>
+</div>
+</div>
+<!-- Card 3: High Sensitivity Operations -->
+<div class="bg-surface-card rounded-xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Actions Ã  Haute SensibilitÃ© (24h)</span>
+<span class="font-metric-val text-metric-val text-text-primary font-bold mt-1">14 critiques</span>
+</div>
+<div class="h-11 w-11 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[24px]">vpn_key_alert</span>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-between pt-3 bg-surface-page -mx-5 -mb-5 px-5 py-2.5">
+<span class="font-label-sm text-label-sm font-medium text-text-muted truncate max-w-[170px]" title="Escrow, Grand Livre, RBAC">Escrow â€¢ Grand Livre â€¢ RBAC</span>
+<span class="font-label-sm text-label-sm font-bold text-primary">Tous tracÃ©s</span>
+</div>
+</div>
+<!-- Card 4: Blocked Incidents / Geo Alerts -->
+<div class="bg-surface-card rounded-xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-text-muted">Alertes / Tentatives BloquÃ©es</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-metric-val text-metric-val text-error font-bold">2 maÃ®trisÃ©es</span>
+</div>
+</div>
+<div class="h-11 w-11 rounded-xl bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[24px]">gpp_maybe</span>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-between pt-3 bg-surface-page -mx-5 -mb-5 px-5 py-2.5">
+<span class="font-label-sm text-label-sm font-medium text-text-muted">1 Geofencing IP â€¢ 1 Brute-force</span>
+<span class="font-label-sm text-label-sm font-bold text-success">EndiguÃ©</span>
+</div>
+</div>
+</div>
+<!-- Advanced Filters & Filter Chips Section -->
+<div class="bg-surface-card rounded-xl p-5 shadow-sm mb-6 flex flex-col gap-4">
+<!-- Category Tabs Filter with counts -->
+<div class="flex flex-wrap items-center gap-2 pb-2">
+<button class="audit-tab-trigger inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-text-primary text-surface-card font-label-md text-label-md font-bold transition-all shadow-sm" type="button">
+<span>Tous les journaux</span>
+<span class="rounded bg-primary-container px-1.5 py-0.5 text-[11px] font-bold text-on-primary-container">142 890</span>
+</button>
+<button class="audit-tab-trigger inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-page text-text-muted hover:bg-surface-container font-label-md text-label-md font-medium transition-all" type="button">
+<span>Connexions &amp; 2FA</span>
+<span class="rounded bg-surface-container-high px-1.5 py-0.5 text-[11px] font-semibold text-text-primary">84 210</span>
+</button>
+<button class="audit-tab-trigger inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-page text-text-muted hover:bg-surface-container font-label-md text-label-md font-medium transition-all" type="button">
+<span>OpÃ©rations FinanciÃ¨res &amp; Escrow</span>
+<span class="rounded bg-surface-container-high px-1.5 py-0.5 text-[11px] font-semibold text-text-primary">18 450</span>
+</button>
+<button class="audit-tab-trigger inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-page text-text-muted hover:bg-surface-container font-label-md text-label-md font-medium transition-all" type="button">
+<span>Gouvernance RBAC &amp; Droits</span>
+<span class="rounded bg-surface-container-high px-1.5 py-0.5 text-[11px] font-semibold text-text-primary">1 240</span>
+</button>
+<button class="audit-tab-trigger inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-page text-text-muted hover:bg-surface-container font-label-md text-label-md font-medium transition-all" type="button">
+<span>Anomalies &amp; Blocages IP</span>
+<span class="rounded bg-error-container px-1.5 py-0.5 text-[11px] font-bold text-on-error-container">38</span>
+</button>
+</div>
+<!-- Live Search & Select Filters Controls -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="md:col-span-5 relative">
+<span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-page text-text-primary placeholder-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all shadow-inner" placeholder="Rechercher par hash SHA-256, collaborateur, matricule, IP ou action..." type="text"/>
+</div>
+<!-- Action Type Select -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-10 px-3 bg-surface-page rounded-lg text-text-primary font-body-sm text-body-sm appearance-none focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all cursor-pointer">
+<option value="">Type d'action (Tous)</option>
+<option value="connexion">Connexion &amp; 2FA</option>
+<option value="deconnexion">DÃ©connexion</option>
+<option value="export">Export bancaire / Grand Livre</option>
+<option value="escrow">DÃ©blocage fonds Escrow</option>
+<option value="role">RÃ´le modifiÃ© (RBAC)</option>
+<option value="revocation">RÃ©vocation de clÃ©</option>
+</select>
+<span class="absolute right-3 top-2.5 pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</span>
+</div>
+<!-- Hub Selector -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-10 px-3 bg-surface-page rounded-lg text-text-primary font-body-sm text-body-sm appearance-none focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all cursor-pointer">
+<option value="">Hub (Tous les hubs)</option>
+<option value="douala-akwa">Douala - Akwa HQ</option>
+<option value="douala-bassa">Douala - Bassa Hub</option>
+<option value="yaounde-mvan">YaoundÃ© - Mvan Hub</option>
+<option value="yaounde-odza">YaoundÃ© - Odza Caisses</option>
+<option value="bafoussam">Bafoussam Ouest</option>
+<option value="vpn-lorena">VPN SÃ©curisÃ© LORENA</option>
+</select>
+<span class="absolute right-3 top-2.5 pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</span>
+</div>
+<!-- Criticality Select -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-10 px-3 bg-surface-page rounded-lg text-text-primary font-body-sm text-body-sm appearance-none focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all cursor-pointer">
+<option value="">Niveau de criticitÃ©</option>
+<option value="critique">Critique (P0 - Alerte ImmÃ©diate)</option>
+<option value="eleve">Ã‰levÃ© (P1 - Audit SpÃ©cifique)</option>
+<option value="moyen">Moyen (P2 - OpÃ©rations standard)</option>
+<option value="normal">Normal (P3 - Info &amp; Routines)</option>
+</select>
+<span class="absolute right-3 top-2.5 pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</span>
+</div>
+<!-- Reset / Quick Filter Action -->
+<div class="md:col-span-1 flex items-center justify-end">
+<button class="w-full h-10 flex items-center justify-center rounded-lg bg-surface-container-high hover:bg-surface-container text-text-muted hover:text-text-primary transition-colors" title="RÃ©initialiser filtres" type="button">
+<span class="material-symbols-outlined text-[20px]">filter_alt_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Split Layout: Audit Log Table (Left) + Cryptographic Merkle Block Inspector (Right) -->
+<div class="grid grid-cols-1 2xl:grid-cols-12 gap-6 items-start">
+<!-- Left Audit Table Panel (8 of 12 columns in 2XL) -->
+<div class="2xl:col-span-8 bg-surface-card rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header Bar -->
+<div class="px-6 py-4 bg-surface-card flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">Piste d'Audit ScellÃ©e en Continu</span>
+<span class="rounded-full bg-secondary-fixed px-2.5 py-0.5 font-label-sm text-label-sm font-semibold text-on-secondary-fixed">
+            Live Stream UTC+1
+          </span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted">Affichage 1 - 6 sur 142 890 entrÃ©es</span>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg bg-surface-page text-text-muted hover:bg-surface-container hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Registry Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-page text-text-muted font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-3.5 px-4 font-semibold" scope="col">Horodatage (UTC+1)</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Collaborateur &amp; RÃ´le</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">Action &amp; DÃ©tails</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">IP &amp; Hub</th>
+<th class="py-3.5 px-4 font-semibold" scope="col">CriticitÃ©</th>
+<th class="py-3.5 px-4 font-semibold text-right" scope="col">Empreinte SHA-256</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<!-- Row 1: Escrow Release (CRITICAL) -->
+<tr class="hover:bg-surface-page/70 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="font-label-md text-label-md font-bold text-text-primary block">23 Mai 2024</span>
+<span class="font-body-sm text-body-sm text-text-muted font-mono">14:38:12.482</span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[12px] shrink-0">
+                    ME
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">Dr. Marc EwandÃ©</span>
+<span class="font-label-sm text-label-sm text-text-muted">#ADM-001 â€¢ SuperAdmin</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-text-primary">
+                    DÃ©blocage de sÃ©questre marchand #PAY-2024-W21
+                  </span>
+<span class="font-body-sm text-body-sm text-text-muted">
+                    Montant approuvÃ© : <strong class="text-text-primary">12 450 000 FCFA</strong> vers UBA Commercial Hub. Signature double approbation validÃ©e.
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<div class="flex flex-col">
+<span class="font-mono font-medium text-text-primary text-[12px]">154.72.16.4</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Douala Akwa (VPN CertifiÃ©)</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="h-1.5 w-1.5 rounded-full bg-error"></span>
+                  Critique
+                </span>
+</td>
+<td class="py-4 px-4 align-top text-right whitespace-nowrap">
+<div class="flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-page px-2 py-1 rounded-md font-mono text-[11px] text-text-primary">
+<span>e3b0c442...a54f89b1</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')" title="Copier hash" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span class="font-label-sm text-label-sm font-semibold text-[10px]">ScellÃ© #8942-01</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2: RBAC Custom Role Change (HIGH) -->
+<tr class="hover:bg-surface-page/70 transition-colors bg-surface-container-low/30">
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="font-label-md text-label-md font-bold text-text-primary block">23 Mai 2024</span>
+<span class="font-body-sm text-body-sm text-text-muted font-mono">14:15:02.109</span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-[12px] shrink-0">
+                    SN
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">Solange Ndongo</span>
+<span class="font-label-sm text-label-sm text-text-muted">#ADM-004 â€¢ Resp. ConformitÃ©</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-text-primary">
+                    Modification permissions rÃ´le #ROLE-CUST-04
+                  </span>
+<span class="font-body-sm text-body-sm text-text-muted">
+                    Ã‰lÃ©vation temporaire 'Auditeur Financier': ajout du droit d'export Grand Livre avec filigrane DGI.
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<div class="flex flex-col">
+<span class="font-mono font-medium text-text-primary text-[12px]">41.202.219.10</span>
+<span class="font-label-sm text-label-sm text-text-muted">YaoundÃ© Mvan (Chrome macOS)</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="h-1.5 w-1.5 rounded-full bg-warning"></span>
+                  Ã‰levÃ©
+                </span>
+</td>
+<td class="py-4 px-4 align-top text-right whitespace-nowrap">
+<div class="flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-page px-2 py-1 rounded-md font-mono text-[11px] text-text-primary">
+<span>9f83a21a...c8421d09</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('9f83a21acb8421d09afbc4c8996fb92427ae41e4649b934ca495991b7852ba77')" title="Copier hash" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span class="font-label-sm text-label-sm font-semibold text-[10px]">ScellÃ© #8942-02</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 3: Security Incident - Geofencing Blocked (CRITICAL/ALERT) -->
+<tr class="hover:bg-surface-page/70 transition-colors bg-error-container/20">
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="font-label-md text-label-md font-bold text-error block">23 Mai 2024</span>
+<span class="font-body-sm text-body-sm text-text-muted font-mono">13:58:44.912</span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-bold text-[12px] shrink-0">
+<span class="material-symbols-outlined text-[16px]">block</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-error truncate">Tentative RejetÃ©e</span>
+<span class="font-label-sm text-label-sm text-text-muted">Target: #ADM-002 (Caisse)</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-error">
+                    Tentative de connexion IP suspecte hors-zone
+                  </span>
+<span class="font-body-sm text-body-sm text-text-muted">
+                    Origine: <strong class="text-error">Lagos, NigÃ©ria (AS37148)</strong>. Blocage Geofencing CEMAC immÃ©diat + notification SMS SuperAdmin.
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<div class="flex flex-col">
+<span class="font-mono font-medium text-error text-[12px]">197.210.45.12</span>
+<span class="font-label-sm text-label-sm text-error font-semibold">IP Non AutorisÃ©e (Bannie)</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold animate-pulse">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                  Critique
+                </span>
+</td>
+<td class="py-4 px-4 align-top text-right whitespace-nowrap">
+<div class="flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-page px-2 py-1 rounded-md font-mono text-[11px] text-text-primary">
+<span>1a7b45c2...77fa9130</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('1a7b45c277fa91309afbc4c8996fb92427ae41e4649b934ca495991b7852be22')" title="Copier hash" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[13px]">shield_with_heart</span>
+<span class="font-label-sm text-label-sm font-semibold text-[10px]">Log d'incident scellÃ©</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 4: Encrypted Financial Export (MEDIUM) -->
+<tr class="hover:bg-surface-page/70 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="font-label-md text-label-md font-bold text-text-primary block">23 Mai 2024</span>
+<span class="font-body-sm text-body-sm text-text-muted font-mono">13:12:30.820</span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-[12px] shrink-0">
+                    BK
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">Berthe Kamga</span>
+<span class="font-label-sm text-label-sm text-text-muted">#ADM-009 â€¢ ContrÃ´leuse Caisses</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-text-primary">
+                    Export chiffrÃ© Grand Livre Comptable Mai 2024
+                  </span>
+<span class="font-body-sm text-body-sm text-text-muted">
+                    Format AES-256 GCM scellÃ© pour transmission commissariat aux comptes PwC Douala.
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<div class="flex flex-col">
+<span class="font-mono font-medium text-text-primary text-[12px]">154.72.19.88</span>
+<span class="font-label-sm text-label-sm text-text-muted">Douala Bassa (Poste Fixe #04)</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+                  Moyen
+                </span>
+</td>
+<td class="py-4 px-4 align-top text-right whitespace-nowrap">
+<div class="flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-page px-2 py-1 rounded-md font-mono text-[11px] text-text-primary">
+<span>4d59a8c1...01ef87bc</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('4d59a8c101ef87bc9afbc4c8996fb92427ae41e4649b934ca495991b7852cc54')" title="Copier hash" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span class="font-label-sm text-label-sm font-semibold text-[10px]">ScellÃ© #8942-03</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 5: 2FA Authentication Success (NORMAL) -->
+<tr class="hover:bg-surface-page/70 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="font-label-md text-label-md font-bold text-text-primary block">23 Mai 2024</span>
+<span class="font-body-sm text-body-sm text-text-muted font-mono">12:45:09.114</span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-page text-text-primary flex items-center justify-center font-bold text-[12px] shrink-0">
+                    AY
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">Alain Yomo</span>
+<span class="font-label-sm text-label-sm text-text-muted">#ADM-015 â€¢ Superviseur Hub Ouest</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-text-primary">
+                    Validation 2FA TOTP rÃ©ussie
+                  </span>
+<span class="font-body-sm text-body-sm text-text-muted">
+                    Session ouverte avec clÃ© matÃ©rielle FIDO2 / YubiKey. DurÃ©e de validitÃ© session: 8 heures.
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<div class="flex flex-col">
+<span class="font-mono font-medium text-text-primary text-[12px]">129.0.180.22</span>
+<span class="font-label-sm text-label-sm text-text-muted">Hub Bafoussam (Orange Cam)</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-page text-text-muted font-label-sm text-label-sm font-semibold">
+<span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                  Normal
+                </span>
+</td>
+<td class="py-4 px-4 align-top text-right whitespace-nowrap">
+<div class="flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-page px-2 py-1 rounded-md font-mono text-[11px] text-text-primary">
+<span>bc7139aa...88f4e190</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('bc7139aa88f4e1909afbc4c8996fb92427ae41e4649b934ca495991b7852de91')" title="Copier hash" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span class="font-label-sm text-label-sm font-semibold text-[10px]">ScellÃ© #8942-04</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 6: COD Register Balance Closure (HIGH) -->
+<tr class="hover:bg-surface-page/70 transition-colors">
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="font-label-md text-label-md font-bold text-text-primary block">23 Mai 2024</span>
+<span class="font-body-sm text-body-sm text-text-muted font-mono">11:30:00.003</span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-[12px] shrink-0">
+                    FO
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">FÃ©licitÃ© Ondoua</span>
+<span class="font-label-sm text-label-sm text-text-muted">#CSH-021 â€¢ CaissiÃ¨re Principale</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-text-primary">
+                    ClÃ´ture de caisse COD Hub YaoundÃ© Odza
+                  </span>
+<span class="font-body-sm text-body-sm text-text-muted">
+                    Total physique recomptÃ© : <strong class="text-text-primary">8 720 000 FCFA</strong>. Aucun Ã©cart de caisse constatÃ©. ScellÃ© en sac inviolable #BG-891.
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<div class="flex flex-col">
+<span class="font-mono font-medium text-text-primary text-[12px]">41.202.215.54</span>
+<span class="font-label-sm text-label-sm text-text-muted">YaoundÃ© Odza (Terminal Caisses)</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap align-top">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="h-1.5 w-1.5 rounded-full bg-warning"></span>
+                  Ã‰levÃ©
+                </span>
+</td>
+<td class="py-4 px-4 align-top text-right whitespace-nowrap">
+<div class="flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-page px-2 py-1 rounded-md font-mono text-[11px] text-text-primary">
+<span>81ef90aa...553bc921</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('81ef90aa553bc9219afbc4c8996fb92427ae41e4649b934ca495991b7852ff43')" title="Copier hash" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-success">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span class="font-label-sm text-label-sm font-semibold text-[10px]">ScellÃ© #8942-05</span>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination and Registry Health Indicator -->
+<div class="p-4 bg-surface-page flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-success">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">Arbre de Merkle intÃ¨gre: Aucun bloc orphelin</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="h-8 px-3 rounded-md bg-surface-card text-text-muted hover:text-text-primary font-label-sm text-label-sm font-semibold shadow-sm transition-colors">PrÃ©cÃ©dent</button>
+<button class="h-8 w-8 rounded-md bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-sm">1</button>
+<button class="h-8 w-8 rounded-md bg-surface-card text-text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold shadow-sm transition-colors">2</button>
+<button class="h-8 w-8 rounded-md bg-surface-card text-text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold shadow-sm transition-colors">3</button>
+<span class="px-2 text-text-muted text-[12px]">...</span>
+<button class="h-8 px-2.5 rounded-md bg-surface-card text-text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold shadow-sm transition-colors">11 907</button>
+<button class="h-8 px-3 rounded-md bg-surface-card text-text-muted hover:text-text-primary font-label-sm text-label-sm font-semibold shadow-sm transition-colors">Suivant</button>
+</div>
+</div>
+</div>
+<!-- Right Cryptographic Merkle Block Inspector (4 of 12 columns in 2XL) -->
+<div class="2xl:col-span-4 flex flex-col gap-6">
+<!-- Merkle Block #8942-CMR Deep Audit Card -->
+<div class="bg-surface-card rounded-xl p-6 shadow-sm flex flex-col gap-5 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">Dernier Bloc ScellÃ©</span>
+<span class="font-label-sm text-label-sm text-text-muted">Horodatage cryptographique COBAC</span>
+</div>
+</div>
+<span class="rounded-full bg-secondary px-3 py-1 font-mono text-[12px] font-bold text-on-secondary">
+            Block #8942-CMR
+          </span>
+</div>
+<!-- Merkle Tree Visual Diagram (Minimal inline SVG) -->
+<div class="p-3 bg-surface-page rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-text-muted uppercase">Architecture Merkle Root</span>
+<span class="font-label-sm text-label-sm text-success font-semibold">12 transactions scellÃ©es</span>
+</div>
+<div class="w-full flex items-center justify-center py-2">
+<svg class="w-full max-w-[280px] h-20 text-secondary" fill="none" viewbox="0 0 280 80">
+<!-- Root node -->
+<rect fill="currentColor" fill-opacity="0.15" height="22" rx="6" width="90" x="95" y="4"></rect>
+<text fill="#0b1c30" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" x="140" y="19">Root: 7d4e5f2...</text>
+<!-- Branches -->
+<line stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5" x1="140" x2="65" y1="26" y2="44"></line>
+<line stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5" x1="140" x2="215" y1="26" y2="44"></line>
+<!-- Child branch 1 -->
+<rect fill="#e5eeff" height="20" rx="4" width="90" x="20" y="46"></rect>
+<text fill="#4f4634" font-family="monospace" font-size="8" text-anchor="middle" x="65" y="60">Node L1 (01..06)</text>
+<!-- Child branch 2 -->
+<rect fill="#e5eeff" height="20" rx="4" width="90" x="170" y="46"></rect>
+<text fill="#4f4634" font-family="monospace" font-size="8" text-anchor="middle" x="215" y="60">Node R1 (07..12)</text>
+</svg>
+</div>
+</div>
+<!-- Cryptographic Hashes Detail -->
+<div class="flex flex-col gap-3 font-mono text-[12px]">
+<!-- Parent Hash -->
+<div class="p-3 bg-surface-page rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-sans font-label-sm text-label-sm font-semibold uppercase">Hash PrÃ©cÃ©dent (Parent Hash)</span>
+<span class="material-symbols-outlined text-[14px]">link</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-primary font-bold truncate pr-2">9f83a21cb8421d09afbc4c8996fb9242...d40b71</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('9f83a21cb8421d09afbc4c8996fb9242d40b71')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Current Block Hash / Root -->
+<div class="p-3 bg-primary-fixed/30 rounded-lg flex flex-col gap-1 border-l-4 border-primary">
+<div class="flex items-center justify-between text-on-primary-fixed-variant">
+<span class="font-sans font-label-sm text-label-sm font-bold uppercase">Hash Actuel (Merkle Root)</span>
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-primary font-bold truncate pr-2">7d4e5f2a1b90c345d891ef67ac345210...c89012</span>
+<button class="hover:text-primary transition-colors" onclick="copyHash('7d4e5f2a1b90c345d891ef67ac345210c89012')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- HSM Signature Key -->
+<div class="p-3 bg-surface-page rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-sans font-label-sm text-label-sm font-semibold uppercase">Signature Cryptographique HSM</span>
+<span class="material-symbols-outlined text-[14px] text-success">key</span>
+</div>
+<p class="font-sans font-body-sm text-body-sm text-text-primary leading-tight">
+              SignÃ© par <strong>HSM Lorena Trust Services</strong> (ClÃ© PrivÃ©e SuperAdmin Dr. Marc EwandÃ© - ED25519-SHA512).
+            </p>
+</div>
+</div>
+<!-- Compliance Seal & Certificate Download -->
+<div class="p-3.5 bg-surface-container-high rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-[24px] text-secondary mt-0.5">policy</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">ConformitÃ© RÃ¨gle COBAC RG-09</span>
+<span class="font-body-sm text-body-sm text-text-muted">
+              Registre immuable scellÃ©. Les empreintes sont transmises chaque 24h au serveur miroir d'archivage lÃ©gal bancaire.
+            </span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-surface-container-high hover:bg-surface-container text-text-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+          TÃ©lÃ©charger le certificat de preuve (.asc / .sig)
+        </button>
+</div>
+<!-- Quick Emergency Security Triggers & Access Policies -->
+<div class="bg-surface-card rounded-xl p-5 shadow-sm flex flex-col gap-4">
+<span class="font-label-md text-label-md font-bold text-text-primary uppercase tracking-wider">
+          Actions d'Urgence &amp; Supervision
+        </span>
+<div class="flex flex-col gap-2.5">
+<a class="flex items-center justify-between p-3 rounded-lg bg-surface-page hover:bg-surface-container-high transition-colors" href="#">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Verrouillage d'Urgence Session</span>
+<span class="font-body-sm text-body-sm text-text-muted">RÃ©vocation des 19 sessions actives</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg bg-surface-page hover:bg-surface-container-high transition-colors" href="#">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-lg bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Snapshot d'Audit Cold Storage</span>
+<span class="font-body-sm text-body-sm text-text-muted">Sauvegarde vers DataCenter YaoundÃ©</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
+

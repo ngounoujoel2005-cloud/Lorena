@@ -516,7 +516,7 @@ export function HeroShowcaseCarousel({
       className="w-full pt-4 sm:pt-5"
     >
       {/* Carousel Header & Liquid Glass Controls */}
-      <div className="max-w-[1360px] mx-auto px-3 sm:px-4 pb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="w-full min-w-0 px-3 sm:px-4 pb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="glass-pill-gold px-3.5 py-1 rounded-full text-[11px] font-extrabold text-[#000000] uppercase tracking-wider">
             {locale === 'fr' ? 'En vedette · Carrousel' : 'Featured · Carousel'}

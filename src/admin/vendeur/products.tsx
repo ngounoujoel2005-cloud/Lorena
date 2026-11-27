@@ -1,0 +1,5 @@
+import { OperationListPage } from '../shared/adminPages';
+
+export function SellerProductsPage() {
+  return <OperationListPage config={{ title: 'Mes produits', subtitle: 'Gérez uniquement les fiches et le stock de votre boutique partenaire.', storageKey: 'lorena-demo-seller-products', addLabel: 'Nouvel article', statuses: ['Publié', 'En modération', 'Brouillon', 'Stock bas'], metricLabel: 'Produits de ma boutique', rows: [{ id: 'vp1', title: 'Écouteurs sans fil TWS Pro', reference: 'TWS-PRO-BK', status: 'Publié', amount: 32900, note: '18 en stock · garantie 12 mois' }, { id: 'vp2', title: 'Smart TV 43 pouces Lorena Edition', reference: 'TV-LR-43', status: 'Publié', amount: 214900, note: '4 en stock · garantie 12 mois' }, { id: 'vp3', title: 'Câble Fast Charge USB-C 65 W', reference: 'CBL-USBC-65', status: 'Stock bas', amount: 8500, note: '2 en stock · seuil 5' }, { id: 'vp4', title: 'Powerbank 20 000 mAh', reference: 'PB-20K', status: 'En modération', amount: 18900, note: 'Fiche envoyée à Lorena' }] }} />;
+}

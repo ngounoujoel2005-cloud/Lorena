@@ -1,0 +1,651 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"border-subtle":"#E2E8F0","on-surface":"#0b1c30","on-error-container":"#93000a","secondary-fixed-dim":"#d0bcff","surface-page":"#F8F9FD","primary-container":"#f4be38","primary-fixed":"#ffdf9d","secondary-container":"#b498fe","text-muted":"#64748B","warning":"#F59E0B","secondary-fixed":"#e9ddff","surface-dim":"#cbdbf5","surface-container":"#e5eeff","success":"#10B981","on-primary":"#ffffff","surface-container-high":"#dce9ff","inverse-on-surface":"#eaf1ff","on-secondary-container":"#462989","error":"#ba1a1a","surface":"#f8f9ff","inverse-surface":"#213145","on-secondary-fixed-variant":"#503493","surface-card":"#FFFFFF","on-background":"#0b1c30","on-surface-variant":"#4f4634","tertiary-container":"#c1c0ff","on-tertiary-fixed-variant":"#3f3f84","on-tertiary":"#ffffff","danger":"#EF4444","outline-variant":"#d3c5ae","tertiary-fixed":"#e2dfff","surface-container-low":"#eff4ff","on-secondary":"#ffffff","tertiary-fixed-dim":"#c2c1ff","on-secondary-fixed":"#23005c","on-tertiary-container":"#4a4a90","on-error":"#ffffff","surface-container-lowest":"#ffffff","background":"#f8f9ff","inverse-primary":"#f5bf39","surface-bright":"#f8f9ff","on-primary-fixed-variant":"#5b4300","outline":"#817662","error-container":"#ffdad6","primary":"#785900","surface-tint":"#785900","primary-fixed-dim":"#f5bf39","on-tertiary-fixed":"#110e57","on-primary-fixed":"#251a00","secondary":"#684dad","surface-container-highest":"#d3e4fe","text-primary":"#111827","on-primary-container":"#694e00","surface-variant":"#d3e4fe","tertiary":"#57579e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-mobile":"1rem","space-xl":"2rem","space-md":"1rem","gutter":"1.25rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","space-lg":"1.5rem","space-sm":"0.5rem","margin":"2rem"},"fontFamily":{"display":["Inter"],"body-md":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"label-lg":["Inter"],"headline-lg":["Inter"],"headline-sm":["Inter"],"label-sm":["Inter"],"headline-lg-mobile":["Inter"],"metric-val":["Inter"],"headline-md":["Inter"],"label-md":["Inter"]},"fontSize":{"display":["36px",{"lineHeight":"44px","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","fontWeight":"700"}],"metric-val":["24px",{"lineHeight":"32px","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="px-space-md py-space-lg"><div class="flex items-center gap-space-sm mb-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary-container text-[22px]">local_shipping</span></div><div><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight block">LORENA</span><span class="font-label-sm text-label-sm text-tertiary font-semibold tracking-wider uppercase block">Espace Logistique</span></div></div><div class="mt-space-sm"><span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">hub</span>Hub RÃ©seau National</span></div></div><nav class="flex flex-col gap-1 px-space-sm mt-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="tableau-de-bord-logistique" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-body-md text-body-md font-medium">Tableau de bord</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="gestion-des-stocks-et-entrepots" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body-md text-body-md font-medium">Stocks &amp; EntrepÃ´ts</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="affectation-et-tournees-livreurs" href="#"><span class="material-symbols-outlined text-[20px]">two_wheeler</span><span class="font-body-md text-body-md font-medium">TournÃ©es Livreurs</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="expeditions-interurbaines" href="#"><span class="material-symbols-outlined text-[20px]">departure_board</span><span class="font-body-md text-body-md font-medium">ExpÃ©ditions Interurbaines</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="retours-et-controle-qualite" href="#"><span class="material-symbols-outlined text-[20px]">assignment_return</span><span class="font-body-md text-body-md font-medium">Retours &amp; SAV</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="caisse-et-rapprochement-cod" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-body-md text-body-md font-medium">Caisse &amp; COD</span></a></nav></div><div class="p-space-sm"><div class="bg-surface-card rounded-lg p-space-sm shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><div class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[16px]">support_agent</span><span>Hotline Dispatch Hub</span></div><p class="font-body-sm text-body-sm text-text-muted mt-0.5">Urgence Akwa / Bassa 24/7</p><div class="mt-space-xs pt-space-xs flex items-center justify-between"><span class="font-label-sm text-label-sm text-text-primary font-bold">+237 670 00 23 44</span><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><div class="flex items-center gap-space-xs bg-surface-card px-space-sm py-1.5 rounded-lg shadow-sm"><span class="material-symbols-outlined text-secondary text-[18px]">warehouse</span><div class="flex flex-col text-left"><span class="font-label-sm text-label-sm text-text-primary font-semibold leading-none">Hub Central Douala</span><span class="font-body-sm text-body-sm text-text-muted text-[10px] leading-tight">Bassa - Principal</span></div><span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm text-[10px] font-semibold ml-space-xs">OpÃ©rationnel</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-space-sm bg-surface-card rounded-lg font-body-sm text-body-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm transition-all" placeholder="Colis, Commande #LOR, SKU, Livreur..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-card px-2.5 py-1 rounded-lg shadow-sm"><span class="font-label-sm text-label-sm text-text-primary font-bold">FCFA</span><span class="text-border-subtle">|</span><div class="flex items-center font-label-sm text-label-sm text-text-muted gap-1"><span class="text-text-primary font-semibold">FR</span><span>/</span><span>EN</span></div></div><button class="relative p-2 rounded-lg bg-surface-card text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-danger ring-2 ring-surface-card"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right"><span class="font-label-sm text-label-sm text-text-primary font-semibold leading-tight">Alain Mbarga</span><span class="font-body-sm text-body-sm text-text-muted text-[11px]">Chef Logistique &amp; Stock</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-space-lg max-w-[1520px] mx-auto w-full space-y-space-lg">
+<!-- Top Action Hub & Context Filter Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-text-muted font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">alt_route</span>
+<span>Logistique &amp; Fulfillment Cameroun</span>
+<span>â€¢</span>
+<span class="text-text-primary font-semibold">Supervision Temps RÃ©el</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-0.5">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Tableau de Bord Logistique &amp; Stock</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success/10 text-success font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success animate-ping"></span>
+            Flux SynchronisÃ©s
+          </span>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center bg-surface-card rounded-lg shadow-sm p-1">
+<button class="px-3 py-1.5 text-on-surface font-label-md text-label-md font-semibold bg-surface-container rounded transition-all" type="button">Aujourd'hui</button>
+<button class="px-3 py-1.5 text-text-muted hover:text-text-primary font-label-md text-label-md transition-colors" type="button">7 jours</button>
+<button class="px-3 py-1.5 text-text-muted hover:text-text-primary font-label-md text-label-md transition-colors" type="button">Ce mois</button>
+</div>
+<button class="h-10 px-3.5 rounded-lg bg-surface-card hover:bg-surface-container-low text-text-primary font-label-lg text-label-lg shadow-sm flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[19px] text-text-muted">download</span>
+<span>Export JournÃ©e</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-surface-card hover:bg-surface-container text-secondary font-label-lg text-label-lg shadow-sm flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[19px]">route</span>
+<span>CrÃ©er TournÃ©e</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-lg text-label-lg shadow-sm flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[19px]">inventory</span>
+<span>Nouvelle RÃ©ception Marchandise</span>
+</button>
+</div>
+</div>
+<!-- 4 MÃ©triques Principales ClÃ©s -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-gutter">
+<!-- Metric 1: ExpÃ©ditions Actives -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute right-0 top-0 w-28 h-28 bg-gradient-to-bl from-primary-container/20 to-transparent pointer-events-none rounded-bl-full"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider font-semibold">ExpÃ©ditions Actives</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container/25 text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display text-text-primary leading-none">184</span>
+<span class="font-label-md text-label-md text-text-muted">colis</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm space-y-2">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-text-muted flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span>Urbain DLA/YAO</span>
+<span class="text-text-primary font-bold">72 colis (39%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 35%;"></div>
+<div class="bg-secondary h-full" style="width: 39%;"></div>
+<div class="bg-tertiary h-full" style="width: 26%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-text-muted pt-0.5">
+<span>PrÃ©paration: <strong class="text-text-primary">64</strong></span>
+<span>Interurbain: <strong class="text-text-primary">48</strong></span>
+</div>
+</div>
+</div>
+<!-- Metric 2: Respect SLA DÃ©lais -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute right-0 top-0 w-28 h-28 bg-gradient-to-bl from-success/15 to-transparent pointer-events-none rounded-bl-full"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider font-semibold">Taux dans les DÃ©lais (SLA)</span>
+<div class="w-8 h-8 rounded-lg bg-success/15 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display text-text-primary leading-none">97.4%</span>
+<span class="inline-flex items-center text-success font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+1.8%
+            </span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<!-- Inline Mini SLA Ring -->
+<svg class="w-10 h-10 -rotate-90 text-surface-container" viewbox="0 0 36 36">
+<path class="stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3.5"></path>
+<path class="text-success stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="97.4, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-primary font-bold">Cible contractuelle</span>
+<span class="font-body-sm text-body-sm text-text-muted">&gt; 95.0% maintenu</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold">Optimal</span>
+</div>
+</div>
+<!-- Metric 3: Valeur Stock Total -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute right-0 top-0 w-28 h-28 bg-gradient-to-bl from-secondary-fixed/50 to-transparent pointer-events-none rounded-bl-full"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider font-semibold">Stock Total EntrepÃ´ts</span>
+<div class="w-8 h-8 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-metric-val text-metric-val text-text-primary leading-tight">248 750 000</span>
+<span class="font-label-sm text-label-sm text-text-muted font-bold">FCFA</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-text-muted mb-1">
+<span>Douala Bassa / Akwa</span>
+<span class="text-text-primary font-semibold">78%</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-text-muted">
+<span>YaoundÃ© Mvan Hub</span>
+<span class="text-text-primary font-semibold">22%</span>
+</div>
+</div>
+</div>
+<!-- Metric 4: Caisse COD en Cours -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="absolute right-0 top-0 w-28 h-28 bg-gradient-to-bl from-primary-fixed/40 to-transparent pointer-events-none rounded-bl-full"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider font-semibold">Caisse COD Terrain (Cash)</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-metric-val text-metric-val text-text-primary leading-tight">3 420 000</span>
+<span class="font-label-sm text-label-sm text-text-muted font-bold">FCFA</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-secondary">sports_motorsports</span>
+<span>18 coursiers actifs</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold text-success bg-success/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+            0 Ã©cart
+          </span>
+</div>
+</div>
+</div>
+<!-- Main Asymmetric 2-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-gutter items-start">
+<!-- Colonne Gauche (Large): OpÃ©rations Terrain & ExpÃ©ditions Interurbaines -->
+<div class="lg:col-span-8 space-y-space-gutter">
+<!-- Section 1: TournÃ©es Livreurs en Cours -->
+<div class="bg-surface-card rounded-lg shadow-sm overflow-hidden">
+<div class="p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-card">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">two_wheeler</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">TournÃ©es Livreurs en Cours</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Suivi de la flotte locale â€¢ Hub Douala &amp; YaoundÃ© intra-muros</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                4 DÃ©parts rÃ©cents
+              </span>
+</div>
+</div>
+<!-- Table des TournÃ©es -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-low text-text-muted font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-3 px-space-lg">Livreur &amp; Secteur</th>
+<th class="py-3 px-space-md text-center">Colis AssignÃ©s</th>
+<th class="py-3 px-space-md">Progression</th>
+<th class="py-3 px-space-md text-right">Cash CollectÃ© (COD)</th>
+<th class="py-3 px-space-lg text-right">Statut OpÃ©rationnel</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle/50 text-text-primary">
+<!-- Livreur 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary/10 text-secondary font-label-lg text-label-lg font-bold flex items-center justify-center">
+                        GR
+                      </div>
+<div>
+<span class="font-label-lg text-label-lg text-text-primary block font-semibold leading-tight">Guy Rostand</span>
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">location_on</span>
+                          Douala â€¢ Akwa / Deido
+                        </span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-headline-sm text-headline-sm text-text-primary">14</span>
+</td>
+<td class="py-3.5 px-space-md min-w-[170px]">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-success font-semibold">8 livrÃ©s</span>
+<span class="text-text-muted">6 restants</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-success h-full rounded-full transition-all" style="width: 57%;"></div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="font-label-lg text-label-lg font-bold text-text-primary block">185 000 FCFA</span>
+<span class="font-body-sm text-body-sm text-text-muted">Orange / Cash</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">directions_bike</span>
+                      En tournÃ©e
+                    </span>
+</td>
+</tr>
+<!-- Livreur 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-lg text-label-lg font-bold flex items-center justify-center">
+                        JK
+                      </div>
+<div>
+<span class="font-label-lg text-label-lg text-text-primary block font-semibold leading-tight">Jean-Pierre Kamga</span>
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">location_on</span>
+                          Douala â€¢ Bonapriso / Bali
+                        </span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-headline-sm text-headline-sm text-text-primary">12</span>
+</td>
+<td class="py-3.5 px-space-md min-w-[170px]">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-success font-semibold">11 livrÃ©s</span>
+<span class="text-text-muted">1 restant</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-success h-full rounded-full transition-all" style="width: 91%;"></div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="font-label-lg text-label-lg font-bold text-text-primary block">340 000 FCFA</span>
+<span class="font-body-sm text-body-sm text-text-muted">EspÃ¨ces sÃ©curisÃ©es</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+                      Fin de tournÃ©e
+                    </span>
+</td>
+</tr>
+<!-- Livreur 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-lg text-label-lg font-bold flex items-center justify-center">
+                        EN
+                      </div>
+<div>
+<span class="font-label-lg text-label-lg text-text-primary block font-semibold leading-tight">Eric Nde</span>
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">location_on</span>
+                          YaoundÃ© â€¢ Bastos / Omnisports
+                        </span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-headline-sm text-headline-sm text-text-primary">16</span>
+</td>
+<td class="py-3.5 px-space-md min-w-[170px]">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-success font-semibold">9 livrÃ©s</span>
+<span class="text-text-muted">7 restants</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-success h-full rounded-full transition-all" style="width: 56%;"></div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="font-label-lg text-label-lg font-bold text-text-primary block">95 000 FCFA</span>
+<span class="font-body-sm text-body-sm text-text-muted">MTN MoMo / Cash</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">directions_bike</span>
+                      En tournÃ©e
+                    </span>
+</td>
+</tr>
+<!-- Livreur 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-success/20 text-success font-label-lg text-label-lg font-bold flex items-center justify-center">
+                        MF
+                      </div>
+<div>
+<span class="font-label-lg text-label-lg text-text-primary block font-semibold leading-tight">Marc Fotso</span>
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">location_on</span>
+                          YaoundÃ© â€¢ Centre / Mvan
+                        </span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="font-headline-sm text-headline-sm text-text-primary">10</span>
+</td>
+<td class="py-3.5 px-space-md min-w-[170px]">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-success font-semibold">10 livrÃ©s (100%)</span>
+<span class="text-success font-semibold">TerminÃ©</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-success h-full rounded-full transition-all" style="width: 100%;"></div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="font-label-lg text-label-lg font-bold text-text-primary block">210 000 FCFA</span>
+<span class="font-body-sm text-body-sm text-text-muted">Caisse prÃªte</span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">point_of_sale</span>
+                      Versement Hub
+                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 2: ExpÃ©ditions Interurbaines par Agences Partenaires -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">departure_board</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">ExpÃ©ditions Interurbaines via Agences Partenaires</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Liaisons provinces â€¢ RÃ©cupÃ©ration en points relais agences</p>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:underline flex items-center gap-1 font-semibold" href="#">
+              Bordereaux d'expÃ©dition
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Cards Grid Agences Partenaires -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Agence 1 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between space-y-space-sm hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-card text-text-primary font-label-sm text-label-sm font-bold shadow-xs">Finexs Voyages</span>
+<span class="text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success"></span>Ã€ l'heure
+                  </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-label-lg text-label-lg text-text-primary font-bold">Douala âž” Bafoussam</div>
+<div class="font-body-sm text-body-sm text-text-muted">Bordereau #FNX-8821 â€¢ 18 colis</div>
+</div>
+</div>
+<div class="pt-space-xs space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted">
+<span>Transit Route Nationale 3</span>
+<span class="text-text-primary font-bold">ArrivÃ©e estimÃ©e: 16h45</span>
+</div>
+<div class="w-full bg-surface-card rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<!-- Agence 2 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between space-y-space-sm hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-card text-text-primary font-label-sm text-label-sm font-bold shadow-xs">Touristique Express</span>
+<span class="text-warning font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-warning"></span>En chargement
+                  </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-label-lg text-label-lg text-text-primary font-bold">YaoundÃ© âž” NgaoundÃ©rÃ© / Garoua</div>
+<div class="font-body-sm text-body-sm text-text-muted">Bordereau #TRQ-4019 â€¢ 22 colis</div>
+</div>
+</div>
+<div class="pt-space-xs space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted">
+<span>DÃ©part Gare Fret YaoundÃ©</span>
+<span class="text-text-primary font-bold">DÃ©part: 18h00</span>
+</div>
+<div class="w-full bg-surface-card rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+</div>
+<!-- Agence 3 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between space-y-space-sm hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-card text-text-primary font-label-sm text-label-sm font-bold shadow-xs">Buca Voyages</span>
+<span class="text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success"></span>LivrÃ© Relais
+                  </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-label-lg text-label-lg text-text-primary font-bold">Douala âž” Bamenda Up-Station</div>
+<div class="font-body-sm text-body-sm text-text-muted">Bordereau #BCA-1104 â€¢ 8 colis</div>
+</div>
+</div>
+<div class="pt-space-xs space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted">
+<span>Mis Ã  disposition Agence</span>
+<span class="text-success font-bold">8/8 Disponibles</span>
+</div>
+<div class="w-full bg-surface-card rounded-full h-1.5 overflow-hidden">
+<div class="bg-success h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Journal des mouvements de stock rÃ©cents (STK-04) -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">swap_vert</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Journal des Mouvements de Stock RÃ©cents (STK-04)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Audit continu en direct</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-success/15 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-text-primary">RÃ©ception Fournisseur TechDistrib Ltd</div>
+<div class="font-body-sm text-body-sm text-text-muted">SKU: INFX-HOT40-128 â€¢ +40 unitÃ©s â€¢ Hub Central Bassa (Quai A)</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm font-bold text-success">+40 U</span>
+<span class="font-body-sm text-body-sm text-text-muted block">Il y a 14 min</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container/20 text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">move_up</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-text-primary">Transfert Inter-Hubs Cameroun</div>
+<div class="font-body-sm text-body-sm text-text-muted">SKU: SAM-A15-BLU â€¢ 25 unitÃ©s Douala Bassa âž” YaoundÃ© Mvan (Camion LOR-02)</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm font-bold text-secondary">Transit</span>
+<span class="font-body-sm text-body-sm text-text-muted block">Il y a 48 min</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high text-text-muted flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">outbox</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-text-primary">Sortie Picking Commande Client #LOR-8924</div>
+<div class="font-body-sm text-body-sm text-text-muted">SKU: JBL-GO3-BLK â€¢ 1 unitÃ© â€¢ ExpÃ©dition Express Akwa</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm font-bold text-text-muted">-1 U</span>
+<span class="font-body-sm text-body-sm text-text-muted block">Il y a 1h 05</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Colonne Droite: Alertes Stocks Critiques & ContrÃ´le QualitÃ© SAV -->
+<div class="lg:col-span-4 space-y-space-gutter">
+<!-- Bloc Alertes Stock & RÃ©approvisionnement -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-danger text-[22px]">warning</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Alertes Stock &amp; RÃ©assort</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-danger/10 text-danger font-label-sm text-label-sm font-bold">STK-05</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Niveaux d'inventaire critiques sous le seuil de sÃ©curitÃ© dans les hubs.</p>
+<div class="space-y-space-sm">
+<!-- Alerte 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low border-l-4 border-warning space-y-1">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md font-bold text-text-primary">Infinix Note 30 (128 Go)</span>
+<span class="px-2 py-0.5 rounded bg-warning/20 text-warning font-label-sm text-label-sm font-bold">Reste 3 U</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Emplacement: Hub Douala Bassa (Rayon D-14)</p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">RÃ©assort fournisseur recommandÃ©</span>
+<button class="px-2.5 py-1 rounded bg-surface-card text-on-surface hover:bg-surface-container font-label-sm text-label-sm font-semibold shadow-xs" type="button">Commander</button>
+</div>
+</div>
+<!-- Alerte 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low border-l-4 border-danger space-y-1">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md font-bold text-text-primary">Ã‰couteurs TWS Oraimo Boom</span>
+<span class="px-2 py-0.5 rounded bg-danger/15 text-danger font-label-sm text-label-sm font-bold">Rupture 0 U</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">50 unitÃ©s bloquÃ©es en dÃ©douanement (Port de Douala)</p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Transitaire: BollorÃ© Transport</span>
+<span class="font-body-sm text-body-sm text-text-muted font-bold">ArrivÃ©e estimÃ©e: 48h</span>
+</div>
+</div>
+<!-- Alerte 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low border-l-4 border-warning space-y-1">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md font-bold text-text-primary">TÃ©lÃ©viseurs Smart TV 43" 4K</span>
+<span class="px-2 py-0.5 rounded bg-warning/20 text-warning font-label-sm text-label-sm font-bold">Stock faible: 2 U</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">RÃ©partition: 1 YaoundÃ© Mvan / 1 Douala Akwa</p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">Seuil critique: 5 U</span>
+<button class="px-2.5 py-1 rounded bg-surface-card text-on-surface hover:bg-surface-container font-label-sm text-label-sm font-semibold shadow-xs" type="button">Aviser Achats</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bloc ContrÃ´le QualitÃ© & Retours SAV -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">assignment_return</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">ContrÃ´le QualitÃ© &amp; SAV</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">RET-04</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">fact_check</span>
+<span class="font-label-md text-label-md font-semibold text-text-primary">3 articles en attente d'inspection</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Aujourd'hui</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Retour 1 -->
+<div class="p-space-sm rounded-lg bg-surface-card border border-border-subtle hover:border-secondary/40 transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-text-primary">RÃ©f #RET-8012</span>
+<span class="px-2 py-0.5 rounded-full bg-warning/20 text-warning font-label-sm text-label-sm font-bold">Non-conformitÃ© couleur</span>
+</div>
+<div class="mt-1 font-body-sm text-body-sm text-text-muted">Robe TrapÃ¨ze Lin â€¢ ReÃ§ue Vert au lieu de Beige. Ã‰tat neuf avec Ã©tiquette d'origine.</div>
+<div class="mt-2 flex items-center justify-between pt-1 border-t border-border-subtle/50 font-label-sm text-label-sm">
+<span class="text-secondary font-semibold">En contrÃ´le technique</span>
+<button class="text-text-primary hover:text-secondary font-bold" type="button">Valider rÃ©intÃ©gration</button>
+</div>
+</div>
+<!-- Retour 2 -->
+<div class="p-space-sm rounded-lg bg-surface-card border border-border-subtle hover:border-secondary/40 transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-text-primary">RÃ©f #RET-8015</span>
+<span class="px-2 py-0.5 rounded-full bg-danger/15 text-danger font-label-sm text-label-sm font-bold">DÃ©faut emballage</span>
+</div>
+<div class="mt-1 font-body-sm text-body-sm text-text-muted">Mixeur Plongeant Moulinex â€¢ Carton Ã©crasÃ© en transit agence. Produit intact.</div>
+<div class="mt-2 flex items-center justify-between pt-1 border-t border-border-subtle/50 font-label-sm text-label-sm">
+<span class="text-secondary font-semibold">Reconditionnement</span>
+<button class="text-text-primary hover:text-secondary font-bold" type="button">Re-packager</button>
+</div>
+</div>
+<!-- Retour 3 -->
+<div class="p-space-sm rounded-lg bg-surface-card border border-border-subtle hover:border-secondary/40 transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-text-primary">RÃ©f #RET-8019</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm font-bold">Refus client sans motif</span>
+</div>
+<div class="mt-1 font-body-sm text-body-sm text-text-muted">Baskets Homme T42 â€¢ Colis non ouvert par le destinataire Ã  Bonanjo.</div>
+<div class="mt-2 flex items-center justify-between pt-1 border-t border-border-subtle/50 font-label-sm text-label-sm">
+<span class="text-success font-semibold">Conforme vente</span>
+<button class="text-text-primary hover:text-secondary font-bold" type="button">Remettre en rayon</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RÃ©capitulatif Capacitaire EntrepÃ´ts -->
+<div class="bg-surface-card rounded-lg p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">CapacitÃ© de Stockage Hubs</span>
+<span class="material-symbols-outlined text-text-muted text-[18px]">warehouse</span>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-text-primary font-semibold">Hub Douala Bassa (Central)</span>
+<span class="text-text-muted">82% d'occupation</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-text-primary font-semibold">Hub Douala Akwa (Fulfillment rapide)</span>
+<span class="text-text-muted">64% d'occupation</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 64%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-text-primary font-semibold">Hub YaoundÃ© Mvan (Relais Sud/Est)</span>
+<span class="text-text-muted">49% d'occupation</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 49%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
+

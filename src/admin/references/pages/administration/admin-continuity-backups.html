@@ -1,0 +1,821 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#93000a","surface-page":"#F8F9FD","text-muted":"#64748B","secondary-fixed-dim":"#d0bcff","success":"#10B981","on-primary-container":"#694e00","primary-fixed":"#ffdf9d","surface-container-lowest":"#ffffff","surface-dim":"#cbdbf5","on-tertiary-fixed":"#110e57","surface-card":"#FFFFFF","tertiary-fixed":"#e2dfff","on-tertiary-container":"#4a4a90","surface-variant":"#d3e4fe","surface-container-highest":"#d3e4fe","on-error":"#ffffff","surface-container":"#e5eeff","tertiary-fixed-dim":"#c2c1ff","text-primary":"#111827","inverse-on-surface":"#eaf1ff","surface-bright":"#f8f9ff","surface":"#f8f9ff","on-secondary-fixed":"#23005c","background":"#f8f9ff","on-primary-fixed-variant":"#5b4300","on-surface-variant":"#4f4634","on-background":"#0b1c30","error":"#ba1a1a","outline":"#817662","on-surface":"#0b1c30","surface-container-high":"#dce9ff","on-secondary-container":"#462989","on-secondary":"#ffffff","inverse-surface":"#213145","secondary":"#684dad","danger":"#EF4444","on-tertiary-fixed-variant":"#3f3f84","primary":"#785900","outline-variant":"#d3c5ae","error-container":"#ffdad6","border-subtle":"#E2E8F0","surface-container-low":"#eff4ff","surface-tint":"#785900","on-secondary-fixed-variant":"#503493","on-primary-fixed":"#251a00","primary-fixed-dim":"#f5bf39","on-primary":"#ffffff","warning":"#F59E0B","tertiary":"#57579e","inverse-primary":"#f5bf39","primary-container":"#f4be38","secondary-container":"#b498fe","secondary-fixed":"#e9ddff","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.25rem","margin":"2rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-xl":"2rem"},"fontFamily":{"label-sm":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"label-lg":["Inter"],"headline-lg-mobile":["Inter"],"headline-sm":["Inter"],"metric-val":["Inter"],"display":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"metric-val":["24px",{"lineHeight":"32px","fontWeight":"700"}],"display":["36px",{"lineHeight":"44px","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto px-4 py-6"><div class="px-3 pb-6 flex flex-col gap-1"><div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold">L</span><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">LORENA</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Admin &amp; Finance</span></div></div><div class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary-fixed px-2.5 py-1 text-on-secondary-fixed"><span class="material-symbols-outlined text-[14px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold truncate">Direction &amp; TrÃ©sorerie</span></div></div><div class="my-2 h-[1px] bg-border-subtle"></div><div class="flex flex-col gap-6 pt-2"><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Pilotage GÃ©nÃ©ral</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard-superadmin" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Vue d'ensemble</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="statistiques-revenus" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-label-lg text-label-lg">Statistiques &amp; Revenus</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="utilisateurs-rbac" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-label-lg text-label-lg">Utilisateurs &amp; RBAC</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Finance &amp; TrÃ©sorerie</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rapprochement-passerelles" href="#"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span class="font-label-lg text-label-lg">Rapprochement Passerelles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reversements-vendeurs" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-label-lg text-label-lg">Reversements Vendeurs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="encaissements-cod-caisses" href="#"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span class="font-label-lg text-label-lg">Encaissements COD &amp; Caisses</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="grand-livre-commissions" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Grand Livre &amp; Commissions</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">SystÃ¨me &amp; ConformitÃ©</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-securite" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span class="font-label-lg text-label-lg">Journal d'Audit &amp; Logs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="sauvegardes-pra-pca" href="#"><span class="material-symbols-outlined text-[20px]">settings_backup_restore</span><span class="font-label-lg text-label-lg">Sauvegardes &amp; PRA / PCA</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="parametres-plateforme" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">ParamÃ¨tres GÃ©nÃ©raux</span></a></nav></div></div></div><div class="p-4 bg-surface-container-low flex flex-col gap-3"><div class="flex items-center gap-2 text-text-muted"><span class="material-symbols-outlined text-[16px] text-success">lock</span><span class="font-label-sm text-label-sm">Sauvegarde auto chiffrÃ©e</span></div><div class="flex items-center justify-between text-text-muted pt-1"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span><span class="font-label-sm text-label-sm font-semibold">Hotline TrÃ©sorerie</span></div><span class="font-label-sm text-label-sm font-bold text-text-primary">#6900</span></div><a class="mt-1 flex items-center justify-center gap-2 rounded-lg bg-surface-card py-2 px-3 text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="connexion-securisee" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md font-semibold">DÃ©connexion sÃ©curisÃ©e</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-20 w-full px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="flex items-center gap-2 rounded-full bg-surface-container-low px-3 py-1.5"><span class="flex h-2.5 w-2.5 rounded-full bg-success animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold text-text-primary">Passerelles MoMo / OM / UBA / Afriland :</span><span class="font-label-sm text-label-sm font-bold text-success">OpÃ©rationnel 99.98%</span></div><div class="hidden xl:flex items-center gap-2 rounded-lg bg-surface-container px-3 py-1.5 text-text-primary"><span class="material-symbols-outlined text-[18px] text-secondary">event_repeat</span><span class="font-label-sm text-label-sm font-semibold">Exercice Fiscal 2024 - Mai (ClÃ´ture J-15)</span></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-1.5 rounded-lg bg-surface-page px-3 py-1.5"><span class="font-label-sm text-label-sm font-semibold text-text-muted">Devise :</span><span class="font-label-md text-label-md font-bold text-text-primary">FCFA (XAF)</span></div><a class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-securite" href="#" title="Audit Log en direct"><span class="material-symbols-outlined text-[20px]">verified</span></a><button class="relative flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg font-bold text-text-primary leading-tight">Dr. Marc EwandÃ©</span><div class="flex items-center justify-end gap-1"><span class="font-label-sm text-label-sm text-text-muted">Directeur GÃ©nÃ©ral</span><span class="rounded bg-primary-container px-1.5 py-0.2 text-[10px] font-bold text-on-primary-container uppercase">SuperAdmin</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-20 w-full min-h-screen bg-surface-page px-8 py-8"><div class="flex flex-col w-full">
+<!-- Top Breadcrumb & Alerts Header -->
+<div class="flex flex-col gap-4 pb-6">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<nav class="flex items-center gap-2 text-text-muted">
+<span class="font-label-md text-label-md text-text-muted">Administration GÃ©nÃ©rale</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-md text-label-md text-text-muted">SystÃ¨me &amp; SÃ©curitÃ©</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-md text-label-md font-semibold text-text-primary">Sauvegardes &amp; PRA / PCA</span>
+</nav>
+<!-- Compliance & Status Badges -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-success">
+<span class="h-2 w-2 rounded-full bg-success animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold">Statut PCA Global : OpÃ©rationnel &amp; SynchronisÃ©</span>
+</div>
+<div class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1 text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">encrypted</span>
+<span class="font-label-sm text-label-sm font-semibold">AES-256 GCM + HSM ScellÃ©</span>
+</div>
+<div class="inline-flex items-center gap-1.5 rounded-full bg-secondary-fixed px-3 py-1 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-sm text-label-sm font-bold">ConformitÃ© COBAC R-2020/04 &amp; ANTIC</span>
+</div>
+</div>
+</div>
+<!-- Title and Quick Action Bar -->
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5 bg-surface-card p-6 rounded-xl shadow-sm">
+<div class="flex flex-col max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Plan de ContinuitÃ© d'ActivitÃ© &amp; Sauvegardes (PCA / PRA)</h1>
+<p class="font-body-md text-body-md text-text-muted mt-1 leading-relaxed">
+          Supervision de la rÃ©plication multi-sites, intÃ©gritÃ© des snapshots WORM, objectifs RPO/RTO et tests de basculement Ã  chaud pour Lorena Cameroun.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-error text-on-error font-label-lg text-label-lg shadow-sm hover:bg-error/90 transition-all" id="btn-failover-drill" type="button">
+<span class="material-symbols-outlined text-[18px]">crisis_alert</span>
+<span>Simuler Basculement (Failover Drill)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-all" id="btn-manual-backup" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">database</span>
+<span>Sauvegarde Manuelle</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold shadow-sm hover:bg-primary-container/90 transition-all" id="btn-export-audit" type="button">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>Rapport d'Audit PRA CertifiÃ©</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KPI Resilience Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pb-6">
+<!-- KPI 1: RPO -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">RPO Actuel</span>
+<span class="p-1.5 rounded-lg bg-success/10 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-metric-val text-metric-val text-text-primary tracking-tight">42 secondes</span>
+<div class="mt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Cible SLA : &lt; 5 min</span>
+<span class="font-label-sm text-label-sm font-bold text-success bg-success/10 px-2 py-0.5 rounded-full">Conforme SLA</span>
+</div>
+</div>
+</div>
+<!-- KPI 2: RTO -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">RTO EstimÃ©</span>
+<span class="p-1.5 rounded-lg bg-success/10 text-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-metric-val text-metric-val text-text-primary tracking-tight">3 min 15s</span>
+<div class="mt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Cible SLA : &lt; 15 min</span>
+<span class="font-label-sm text-label-sm font-bold text-success bg-success/10 px-2 py-0.5 rounded-full">OptimisÃ©</span>
+</div>
+</div>
+</div>
+<!-- KPI 3: Protected Volume -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Volume ProtÃ©gÃ©</span>
+<span class="p-1.5 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-metric-val text-metric-val text-text-primary tracking-tight">14.8 To</span>
+<div class="mt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">+320 Go incrÃ©mental</span>
+<span class="font-label-sm text-label-sm font-bold text-text-primary bg-surface-container px-2 py-0.5 rounded-full">Postgres + S3</span>
+</div>
+</div>
+</div>
+<!-- KPI 4: Last Snapshot -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Dernier Snapshot</span>
+<span class="p-1.5 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-metric-val text-metric-val text-text-primary tracking-tight">Il y a 4 min</span>
+<div class="mt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">IntÃ©gritÃ© SHA-256</span>
+<span class="font-label-sm text-label-sm font-bold text-success bg-success/10 px-2 py-0.5 rounded-full">0 corruption</span>
+</div>
+</div>
+</div>
+<!-- KPI 5: Resilience Score -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Score RÃ©silience</span>
+<span class="p-1.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-metric-val text-metric-val text-text-primary tracking-tight">99.4<span class="text-text-muted font-body-md text-body-md">/100</span></span>
+<div class="mt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Dernier drill : 12 Mai</span>
+<span class="font-label-sm text-label-sm font-bold text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded-full">CertifiÃ©</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Multi-Datacenter Live Replication Map & Visual Stream -->
+<div class="flex flex-col p-6 rounded-xl bg-surface-card shadow-sm mb-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">hub</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Topologie de RÃ©plication Multi-Datacenters</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+          Surveillance en direct des clusters souverains Lorena Cameroun, rÃ©plication synchrone WAL et dÃ©pÃ´ts froids WORM.
+        </p>
+</div>
+<!-- Real-Time Metrics Suffix -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-success text-[18px]">speed</span>
+<span class="font-body-sm text-body-sm text-text-muted">DÃ©bit continu synchrone :</span>
+<span class="font-label-md text-label-md font-bold text-text-primary">124.6 Mo/s</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-secondary text-[18px]">network_ping</span>
+<span class="font-body-sm text-body-sm text-text-muted">Latence Trans-RÃ©gionale :</span>
+<span class="font-label-md text-label-md font-bold text-success">4.2 ms</span>
+</div>
+</div>
+</div>
+<!-- Visual Interactive 3-Node Topology -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+<!-- Site 1: Douala Akwa (Primary Node) -->
+<div class="flex flex-col rounded-xl p-5 bg-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl -mr-6 -mt-6"></div>
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="h-3 w-3 rounded-full bg-success animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider text-success">Site Primaire (MaÃ®tre)</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-card px-2 py-0.5 rounded text-text-primary font-semibold">Tier-III ValidÃ©</span>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<div class="h-10 w-10 rounded-lg bg-surface-card flex items-center justify-center text-text-primary shadow-xs shrink-0">
+<span class="material-symbols-outlined text-[24px]">corporate_fare</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Datacenter Akwa - Douala</h3>
+<span class="font-body-sm text-body-sm text-text-muted">SiÃ¨ge OpÃ©rationnel &amp; Cluster Ã‰change Principal</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2.5 pt-3">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">RÃ©seau Backbone</span>
+<span class="font-semibold text-text-primary">Fibre 10 Gbps (Orange / MTN RedondÃ©)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Charge CPU / RAM</span>
+<span class="font-semibold text-text-primary">48% / 128 Go allouÃ©s</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Ã‰nergie de Secours</span>
+<span class="font-semibold text-success flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> 2x Groupes 350kVA + Onduleurs OK
+            </span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Transactions Actives</span>
+<span class="font-semibold text-text-primary">1 840 tx/min (24.8M FCFA)</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">Heartbeat : 0.02s</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-success">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Actif en Production
+          </span>
+</div>
+</div>
+<!-- Connector 1-2 Flow (Desktop only representation inside cards) -->
+<!-- Site 2: Yaounde Odza (Secondary Hot Standby) -->
+<div class="flex flex-col rounded-xl p-5 bg-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-full blur-2xl -mr-6 -mt-6"></div>
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="h-3 w-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider text-secondary">RÃ©plique Chaude Synchrone</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed px-2 py-0.5 rounded text-on-secondary-fixed font-semibold">Hot Standby</span>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<div class="h-10 w-10 rounded-lg bg-surface-card flex items-center justify-center text-secondary shadow-xs shrink-0">
+<span class="material-symbols-outlined text-[24px]">domain</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Datacenter Odza - YaoundÃ©</h3>
+<span class="font-body-sm text-body-sm text-text-muted">NÅ“ud Miroir InstantanÃ© &amp; Relais Gouvernance</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2.5 pt-3">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">DÃ©calage de rÃ©plication (Lag)</span>
+<span class="font-semibold text-success font-label-md text-label-md">0.8 seconde</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">DÃ©lai Basculement Auto</span>
+<span class="font-semibold text-text-primary">&lt; 60 secondes (Zero-Downtime)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Synchronisation WAL</span>
+<span class="font-semibold text-text-primary">100% Ã  jour (Buffer vidÃ©)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">SantÃ© des NÅ“uds BDD</span>
+<span class="font-semibold text-success flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> 3/3 NÅ“uds PrÃªts
+            </span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">Miroir temps rÃ©el</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[16px]">sync</span> Standby Actif
+          </span>
+</div>
+</div>
+<!-- Site 3: Camtel Bafoussam (Tertiary Cold WORM Storage) -->
+<div class="flex flex-col rounded-xl p-5 bg-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-surface-variant rounded-full blur-2xl -mr-6 -mt-6"></div>
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="h-3 w-3 rounded-full bg-text-muted"></span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider text-text-muted">Stockage Immuable Froid</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-card px-2 py-0.5 rounded text-text-muted font-semibold">Air-Gapped WORM</span>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<div class="h-10 w-10 rounded-lg bg-surface-card flex items-center justify-center text-text-muted shadow-xs shrink-0">
+<span class="material-symbols-outlined text-[24px]">lock_clock</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Bunker Camtel - Bafoussam</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Coffre-fort Souverain CEMAC &amp; DÃ©pÃ´t LÃ©gal</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2.5 pt-3">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Mode d'Ã©criture</span>
+<span class="font-semibold text-text-primary">WORM (Write Once, Read Many)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">RÃ©tention RÃ©glementaire</span>
+<span class="font-semibold text-text-primary">10 Ans (Norme COBAC)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Ancrage Cryptographique</span>
+<span class="font-semibold text-text-primary">Scellement HSM DÃ©diÃ©</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-text-muted">Dernier DÃ©pÃ´t Hebdo</span>
+<span class="font-semibold text-success">Dimanche 19 Mai (ScellÃ©)</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">Isolation physique</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-text-muted">
+<span class="material-symbols-outlined text-[16px]">shield_locked</span> Hors-ligne protÃ©gÃ©
+          </span>
+</div>
+</div>
+</div>
+<!-- Live Bandwidth & Heartbeat Bar Graph SVG -->
+<div class="mt-6 p-4 rounded-lg bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">show_chart</span>
+<span class="font-label-md text-label-md font-bold text-text-primary">DÃ©bit de RÃ©plication Trans-Urbaine (Douala â‡„ YaoundÃ© sur 24h)</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Moyenne : 118 Mo/s â€¢ Pic : 210 Mo/s</span>
+</div>
+<div class="w-full h-16 pt-2">
+<svg class="w-full h-full text-secondary" preserveaspectratio="none" viewbox="0 0 900 60">
+<defs>
+<lineargradient id="streamGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#5A5AA1" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#5A5AA1" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,45 Q50,42 100,38 T200,40 T300,25 T400,35 T500,20 T600,28 T700,22 T800,26 T900,18 L900,60 L0,60 Z" fill="url(#streamGrad)"></path>
+<path d="M0,45 Q50,42 100,38 T200,40 T300,25 T400,35 T500,20 T600,28 T700,22 T800,26 T900,18" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Backup Policies & Data Pipelines Section -->
+<div class="flex flex-col p-6 rounded-xl bg-surface-card shadow-sm mb-6">
+<div class="flex items-center justify-between pb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">policy</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Politiques de Sauvegardes &amp; PÃ©rimÃ¨tres StratÃ©giques</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+          Configuration des flux de rÃ©plication selon la criticitÃ© des actifs Lorena et les exigences de la rÃ©glementation COBAC.
+        </p>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container px-3 py-1.5 rounded-lg text-text-primary font-semibold">
+        4 Politiques Actives
+      </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 pt-2">
+<!-- Policy 1 -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="p-2 rounded-lg bg-surface-card text-secondary shadow-xs">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-success bg-success/10 px-2 py-0.5 rounded-full">PITR Actif</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mt-3">Cluster PostgreSQL &amp; Escrow</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1 leading-relaxed">
+            Comptes sÃ©questres marchands, transactions en direct et soldes portefeuilles.
+          </p>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">FrÃ©quence :</span>
+<span class="font-semibold text-text-primary">Flux WAL Continu + Snap/15m</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">RÃ©tention Chaude :</span>
+<span class="font-semibold text-text-primary">90 Jours en ligne</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Archivage LÃ©gal :</span>
+<span class="font-semibold text-secondary">10 Ans scellÃ©</span>
+</div>
+</div>
+</div>
+<!-- Policy 2 -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="p-2 rounded-lg bg-surface-card text-primary shadow-xs">
+<span class="material-symbols-outlined text-[20px]">sync_alt</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-success bg-success/10 px-2 py-0.5 rounded-full">ZÃ©ro Perte</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mt-3">Webhooks MoMo &amp; OM</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1 leading-relaxed">
+            Journaux d'appels passerelles MTN MoMo, Orange Money Cameroun &amp; cartes bancaires.
+          </p>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">FrÃ©quence :</span>
+<span class="font-semibold text-text-primary">Miroir instantanÃ© bi-site</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">RÃ©tention Chaude :</span>
+<span class="font-semibold text-text-primary">180 Jours indexÃ©s</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Rejeu Automatique :</span>
+<span class="font-semibold text-success">Actif (Deduplication OK)</span>
+</div>
+</div>
+</div>
+<!-- Policy 3 -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="p-2 rounded-lg bg-surface-card text-secondary shadow-xs">
+<span class="material-symbols-outlined text-[20px]">folder_shared</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-text-primary bg-surface-card px-2 py-0.5 rounded-full">S3 Multi-AZ</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mt-3">PiÃ¨ces &amp; KYC Vendeurs</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1 leading-relaxed">
+            Registres de commerce (RCCM), NIU fiscal, contrats marchands et bordereaux signÃ©s.
+          </p>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">FrÃ©quence :</span>
+<span class="font-semibold text-text-primary">Synchro asynchrone &lt; 30s</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Versioning :</span>
+<span class="font-semibold text-text-primary">ActivÃ© (Immuable)</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Chiffrement ClÃ© :</span>
+<span class="font-semibold text-text-primary">KMS DÃ©diÃ© Lorena</span>
+</div>
+</div>
+</div>
+<!-- Policy 4 -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="p-2 rounded-lg bg-surface-card text-text-primary shadow-xs">
+<span class="material-symbols-outlined text-[20px]">enhanced_encryption</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-secondary bg-secondary-fixed px-2 py-0.5 rounded-full">ScellÃ© WORM</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mt-3">Journal d'Audit SHA-256</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1 leading-relaxed">
+            Traces de connexions SuperAdmin, validations de dÃ©caissement et mouvements de caisse.
+          </p>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Ã‰criture :</span>
+<span class="font-semibold text-text-primary">Directe non-rÃ©inscriptible</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">Double Ancrage :</span>
+<span class="font-semibold text-secondary">HSM MatÃ©riel</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-text-muted">ConformitÃ© :</span>
+<span class="font-semibold text-success">COBAC R-2020 / ANTIC</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Backups Table & Checksum Verification -->
+<div class="flex flex-col p-6 rounded-xl bg-surface-card shadow-sm mb-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">history_edu</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Historique RÃ©cent des Sauvegardes &amp; IntÃ©gritÃ©</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+          VÃ©rification cryptographique SHA-256 automatisÃ©e et tests de restauration sur bac Ã  sable (Sandbox).
+        </p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<input class="h-9 w-64 rounded-lg bg-surface-page px-3 pl-9 font-body-sm text-body-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:bg-surface-card shadow-xs" placeholder="Filtrer par ID, type ou nÅ“ud..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[18px] text-text-muted">search</span>
+</div>
+<button class="h-9 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container transition-all flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>Tous les types</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-text-muted font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-4 rounded-l-lg">Horodatage (UTC+1)</th>
+<th class="py-3 px-4">Type de Sauvegarde</th>
+<th class="py-3 px-4">NÅ“ud Cible</th>
+<th class="py-3 px-4">Volume</th>
+<th class="py-3 px-4">DurÃ©e</th>
+<th class="py-3 px-4">Empreinte SHA-256</th>
+<th class="py-3 px-4">Test Sandbox</th>
+<th class="py-3 px-4 text-right rounded-r-lg">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-text-primary whitespace-nowrap">
+              23 Mai 2024 â€¢ 14:30:00
+            </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold bg-surface-container px-2 py-0.5 rounded text-text-primary">
+                IncrÃ©mentale WAL
+              </span>
+</td>
+<td class="py-3 px-4 text-text-muted">YaoundÃ© (Odza Standby)</td>
+<td class="py-3 px-4 font-semibold text-text-primary">4.2 Go</td>
+<td class="py-3 px-4 text-text-muted">38 sec</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 font-mono text-[11px] text-text-muted">
+<span>e7a4f91...8c3b</span>
+<button class="text-secondary hover:text-text-primary p-0.5" title="Copier le SHA-256 complet" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 text-success font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> ValidÃ© 100%
+              </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container text-text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">VÃ©rifier</button>
+<button class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm hover:bg-secondary-fixed-dim transition-colors" type="button">Sandbox</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-text-primary whitespace-nowrap">
+              23 Mai 2024 â€¢ 14:15:00
+            </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold bg-secondary-fixed/50 px-2 py-0.5 rounded text-secondary">
+                Snapshot Base BDD
+              </span>
+</td>
+<td class="py-3 px-4 text-text-muted">YaoundÃ© (Odza Standby)</td>
+<td class="py-3 px-4 font-semibold text-text-primary">128.4 Go</td>
+<td class="py-3 px-4 text-text-muted">2 min 14s</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 font-mono text-[11px] text-text-muted">
+<span>9b12c44...aa71</span>
+<button class="text-secondary hover:text-text-primary p-0.5" title="Copier le SHA-256 complet" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 text-success font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> ValidÃ© 100%
+              </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container text-text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">VÃ©rifier</button>
+<button class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm hover:bg-secondary-fixed-dim transition-colors" type="button">Sandbox</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-text-primary whitespace-nowrap">
+              23 Mai 2024 â€¢ 14:00:00
+            </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold bg-surface-container px-2 py-0.5 rounded text-text-primary">
+                IncrÃ©mentale WAL
+              </span>
+</td>
+<td class="py-3 px-4 text-text-muted">YaoundÃ© (Odza Standby)</td>
+<td class="py-3 px-4 font-semibold text-text-primary">3.9 Go</td>
+<td class="py-3 px-4 text-text-muted">34 sec</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 font-mono text-[11px] text-text-muted">
+<span>3fa908e...441d</span>
+<button class="text-secondary hover:text-text-primary p-0.5" title="Copier le SHA-256 complet" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 text-success font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> ValidÃ© 100%
+              </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container text-text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">VÃ©rifier</button>
+<button class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm hover:bg-secondary-fixed-dim transition-colors" type="button">Sandbox</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Weekly Archive -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-text-primary whitespace-nowrap">
+              19 Mai 2024 â€¢ 23:59:00
+            </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold bg-primary-container/30 px-2 py-0.5 rounded text-on-primary-container">
+                ComplÃ¨te WORM Hebdo
+              </span>
+</td>
+<td class="py-3 px-4 text-text-muted">Bafoussam (Bunker Souverain)</td>
+<td class="py-3 px-4 font-semibold text-text-primary">2.4 To</td>
+<td class="py-3 px-4 text-text-muted">48 min</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-1 font-mono text-[11px] text-text-muted">
+<span>7c90aa1...f31e</span>
+<button class="text-secondary hover:text-text-primary p-0.5" title="Copier le SHA-256 complet" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 text-success font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span> ScellÃ© HSM OK
+              </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container text-text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">Certificat</button>
+<button class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm hover:bg-secondary-fixed-dim transition-colors" type="button">Audit Hash</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="mt-4 pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-text-muted font-body-sm text-body-sm">
+<span>Affichage de 4 sauvegardes sur 1 428 archivÃ©es sur 90 jours glissants.</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-container text-text-primary disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="px-2 font-semibold text-text-primary">Page 1 / 357</span>
+<button class="p-1 rounded hover:bg-surface-container text-text-primary" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Failover Playbooks & Crisis Scenarios Console -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-4">
+<!-- Playbooks List (2 columns on lg) -->
+<div class="lg:col-span-2 flex flex-col p-6 rounded-xl bg-surface-card shadow-sm">
+<div class="flex items-center justify-between pb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[24px]">troubleshoot</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Console des ScÃ©narios de Crise &amp; Basculement (Playbooks)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+            Protocoles d'urgence automatisÃ©s conformes aux directives de reprise d'activitÃ© bancaire CEMAC.
+          </p>
+</div>
+<span class="font-label-sm text-label-sm bg-error/10 text-error px-2.5 py-1 rounded-full font-bold">
+          Autorisation Niveau 4
+        </span>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<!-- Scenario 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="h-9 w-9 rounded-lg bg-surface-card text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">power_off</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">ScÃ©nario 1 : Panne Totale Hub Douala Akwa</span>
+<span class="font-label-sm text-label-sm bg-success/10 text-success px-2 py-0.2 rounded font-semibold">AutomatisÃ©</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+                Bascule DNS &amp; routage BGP immÃ©diat vers le nÅ“ud YaoundÃ© en 90 secondes avec maintien des sessions marchands et portefeuilles actifs.
+              </p>
+</div>
+</div>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-card text-text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            Tester ScÃ©nario
+          </button>
+</div>
+<!-- Scenario 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="h-9 w-9 rounded-lg bg-surface-card text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">security</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">ScÃ©nario 2 : Ransomware ou Corruption BDD</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-2 py-0.2 rounded font-semibold">Isolation HSM</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+                Isolation immÃ©diate des sous-rÃ©seaux, gel des transferts MoMo/OM et rÃ©injection du snapshot immuable certifiÃ© Ã  T-5 minutes.
+              </p>
+</div>
+</div>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-card text-text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            Tester ScÃ©nario
+          </button>
+</div>
+<!-- Scenario 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="h-9 w-9 rounded-lg bg-surface-card text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">satellite_alt</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-bold text-text-primary">ScÃ©nario 3 : Coupure Fibre Nationale Douala-YaoundÃ©</span>
+<span class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-2 py-0.2 rounded font-semibold">Redondance Hybride</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">
+                Activation instantanÃ©e du lien satellite d'urgence Starlink Business + tunnel 4G multi-opÃ©rateurs cryptÃ© IPsec.
+              </p>
+</div>
+</div>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-card text-text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            Tester ScÃ©nario
+          </button>
+</div>
+</div>
+</div>
+<!-- Last Real Exercise Audit Card (1 column on lg) -->
+<div class="flex flex-col justify-between p-6 rounded-xl bg-surface-card shadow-sm">
+<div class="flex flex-col">
+<div class="flex items-center justify-between pb-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Dernier Exercice RÃ©el</span>
+<span class="font-label-sm text-label-sm bg-success/10 text-success px-2 py-0.5 rounded-full font-bold">SuccÃ¨s Total</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mt-1">Simulation Coupure Ã‰lectrique Akwa</h3>
+<span class="font-body-sm text-body-sm text-text-muted">MenÃ©e le 12 Mai 2024 Ã  02:00 (Hors heures de pointe)</span>
+<div class="mt-6 flex flex-col gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Temps de reprise constatÃ© :</span>
+<span class="font-label-md text-label-md font-bold text-text-primary">2 min 40s</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Pertes de transactions :</span>
+<span class="font-label-md text-label-md font-bold text-success">0 FCFA (0 tx)</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Sessions marchands prÃ©servÃ©es :</span>
+<span class="font-label-md text-label-md font-bold text-text-primary">99.8%</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Superviseur d'astreinte :</span>
+<span class="font-label-md text-label-md font-bold text-text-primary">Ing. C. Mbarga</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4">
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md font-semibold hover:bg-secondary/90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>TÃ©lÃ©charger ProcÃ¨s-Verbal SignÃ©</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification Toast Container (Dynamic micro-interaction) -->
+<div class="fixed bottom-6 right-6 hidden bg-surface-card text-text-primary p-4 rounded-xl shadow-xl z-50 flex items-center gap-3 transition-transform duration-300" id="toast-notification">
+<span class="material-symbols-outlined text-success text-[24px]">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold" id="toast-title">OpÃ©ration terminÃ©e</span>
+<span class="font-body-sm text-body-sm text-text-muted" id="toast-msg">Le processus a Ã©tÃ© exÃ©cutÃ© avec succÃ¨s.</span>
+</div>
+</div>
+<!-- Inline Vanilla Interaction Scripts -->
+<script>
+    (function() {
+      function showToast(title, msg, isSuccess = true) {
+        const toast = document.getElementById('toast-notification');
+        if (!toast) return;
+        document.getElementById('toast-title').textContent = title;
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4000);
+      }
+
+      const btnManual = document.getElementById('btn-manual-backup');
+      if (btnManual) {
+        btnManual.addEventListener('click', () => {
+          btnManual.disabled = true;
+          const origText = btnManual.innerHTML;
+          btnManual.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">autorenew</span> En cours...';
+          setTimeout(() => {
+            btnManual.disabled = false;
+            btnManual.innerHTML = origText;
+            showToast('Snapshot ImmÃ©diat RÃ©ussi', 'Le snapshot WAL de 14:34:00 a Ã©tÃ© scellÃ© et propagÃ© Ã  YaoundÃ©.');
+          }, 1500);
+        });
+      }
+
+      const btnFailover = document.getElementById('btn-failover-drill');
+      if (btnFailover) {
+        btnFailover.addEventListener('click', () => {
+          if (confirm('ATTENTION: Voulez-vous dÃ©clencher un exercice de simulation de basculement vers le site Odza-YaoundÃ© ? Cet exercice est tracÃ© dans le Grand Livre d\'Audit.')) {
+            showToast('Exercice LancÃ©', 'Simulation du basculement enclenchÃ©e sur l\'environnement miroir.');
+          }
+        });
+      }
+
+      const btnAudit = document.getElementById('btn-export-audit');
+      if (btnAudit) {
+        btnAudit.addEventListener('click', () => {
+          showToast('Rapport GÃ©nÃ©rÃ©', 'Le rapport certifiÃ© COBAC R-2020/04 a Ã©tÃ© compilÃ© en PDF signÃ©.');
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>
+

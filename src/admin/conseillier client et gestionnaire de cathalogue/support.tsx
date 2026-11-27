@@ -1,0 +1,5 @@
+import { OperationListPage } from '../shared/adminPages';
+
+export function SupportPage() {
+  return <OperationListPage config={{ title: 'Support client omnicanal', subtitle: 'Recherchez les demandes clients, assignez un statut et conservez des notes de suivi locales.', storageKey: 'lorena-demo-advisor-support', addLabel: 'Créer un ticket test', statuses: ['Nouveau', 'Prioritaire', 'En cours', 'Résolu'], metricLabel: 'Tickets support', rows: [{ id: 't1', title: 'Produit endommagé à la réception · Paul M.', reference: 'SAV-118', status: 'Prioritaire', note: 'Appel reçu · commande LM-2402' }, { id: 't2', title: 'Question sur le délai · Aline T.', reference: 'SUP-204', status: 'Nouveau', note: 'WhatsApp · livraison à Bafoussam' }, { id: 't3', title: 'Demande de garantie · Jean F.', reference: 'GAR-073', status: 'En cours', note: 'Justificatif à vérifier' }, { id: 't4', title: 'Information disponibilité · Ruth N.', reference: 'SUP-202', status: 'Résolu', note: 'Réponse envoyée par e-mail' }] }} />;
+}

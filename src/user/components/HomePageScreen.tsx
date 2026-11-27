@@ -305,7 +305,7 @@ export function HomePageScreen({
       />
 
       {/* 1.75 MES OFFRES & ACCESSOIRES VIP / PRESTIGE + PRODUITS EN DÉFILEMENT */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4 space-y-4">
+      <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
         <div className="ice-surface rounded-3xl p-4 sm:p-6 space-y-5">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -494,7 +494,7 @@ export function HomePageScreen({
       </section>
 
       {/* 2. PARCOURIR PAR CATÉGORIE — CIRCULAR CRYSTAL ICE MEDALLIONS */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4">
+      <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="ice-surface rounded-3xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-lg sm:text-xl font-bold text-[#000000]">
@@ -547,7 +547,7 @@ export function HomePageScreen({
       </section>
 
       {/* 3. MEILLEURES OFFRES — OBSIDIAN CRYSTAL ICE CONTAINER WITH TIMER, TABS & AUTO-SCROLL */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4">
+      <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="ice-obsidian rounded-3xl p-4 sm:p-6 text-white space-y-5">
           {/* Top Row: Title + Countdown + Carousel Arrows */}
           <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
@@ -677,7 +677,7 @@ export function HomePageScreen({
       />
 
       {/* 3-Column Trust & Logistics Bar Encased in Frosted Crystal Ice */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4">
+      <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="ice-surface rounded-3xl overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/70">
             <div className="p-5 sm:p-6">
@@ -728,7 +728,7 @@ export function HomePageScreen({
       {historyProducts.length > 0 && historySimilarProducts.length > 0 && (
         <section
           aria-labelledby="based-on-history-heading"
-          className="max-w-[1360px] mx-auto px-3 sm:px-4 space-y-4"
+          className="w-full min-w-0 px-3 sm:px-4 space-y-4"
         >
           <div className="ice-obsidian text-white rounded-3xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -856,7 +856,7 @@ export function HomePageScreen({
       )}
 
       {/* 5. CATÉGORIES PROPOSÉES — FROSTED CRYSTAL BENTO GRID */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4 space-y-4">
+      <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
         <div className="ice-surface rounded-3xl px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
           <h2 className="font-display text-lg sm:text-xl font-bold text-[#000000]">
             {t.suggestedCategories}
@@ -967,7 +967,7 @@ export function HomePageScreen({
         onViewAll={onSelectCategory}
       />
 
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4">
+      <section className="w-full min-w-0 px-3 sm:px-4">
         <div
           role="button"
           tabIndex={0}
@@ -1033,7 +1033,7 @@ export function HomePageScreen({
         onViewAll={onSelectCategory}
       />
 
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4">
+      <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             role="button"
@@ -1104,7 +1104,7 @@ export function HomePageScreen({
       </section>
 
       {/* 8. HIGH-TECH À PRIX DOUX (POSTER LEFT + AUTO-SCROLLING CAROUSEL) */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4 space-y-4">
+      <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
         <div className="ice-surface rounded-3xl px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
           <h2 className="font-display text-lg sm:text-xl font-bold text-[#000000]">
             {t.highTechSoftPrice}
@@ -1163,7 +1163,7 @@ export function HomePageScreen({
       </section>
 
       {/* 9. BEAUTÉ & SOINS (POSTER LEFT + AUTO-SCROLLING CAROUSEL) */}
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4 space-y-4">
+      <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
         <div className="ice-surface rounded-3xl px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
           <h2 className="font-display text-lg sm:text-xl font-bold text-[#000000]">
             {t.beautyCare}
@@ -1237,7 +1237,7 @@ export function HomePageScreen({
         onViewAll={onSelectCategory}
       />
 
-      <section className="max-w-[1360px] mx-auto px-3 sm:px-4">
+      <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             role="button"

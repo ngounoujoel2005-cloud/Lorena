@@ -1,0 +1,651 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#e5eeff","surface-variant":"#d3e4fe","on-tertiary":"#ffffff","text-muted":"#64748B","surface":"#f8f9ff","on-primary-fixed":"#251a00","on-background":"#0b1c30","tertiary-fixed-dim":"#c2c1ff","outline":"#817662","surface-container-highest":"#d3e4fe","tertiary-container":"#c1c0ff","error":"#ba1a1a","surface-tint":"#785900","secondary-fixed-dim":"#d0bcff","on-error-container":"#93000a","surface-bright":"#f8f9ff","on-tertiary-fixed":"#110e57","secondary":"#684dad","border-subtle":"#E2E8F0","primary":"#785900","on-secondary":"#ffffff","on-error":"#ffffff","on-secondary-container":"#462989","surface-container-high":"#dce9ff","on-primary-fixed-variant":"#5b4300","text-primary":"#111827","on-tertiary-container":"#4a4a90","warning":"#F59E0B","on-primary-container":"#694e00","success":"#10B981","primary-fixed-dim":"#f5bf39","outline-variant":"#d3c5ae","error-container":"#ffdad6","background":"#f8f9ff","tertiary-fixed":"#e2dfff","primary-container":"#f4be38","primary-fixed":"#ffdf9d","secondary-container":"#b498fe","on-surface":"#0b1c30","on-secondary-fixed-variant":"#503493","inverse-primary":"#f5bf39","on-tertiary-fixed-variant":"#3f3f84","secondary-fixed":"#e9ddff","tertiary":"#57579e","inverse-on-surface":"#eaf1ff","surface-card":"#FFFFFF","on-secondary-fixed":"#23005c","on-surface-variant":"#4f4634","surface-dim":"#cbdbf5","surface-container-lowest":"#ffffff","surface-page":"#F8F9FD","surface-container-low":"#eff4ff","on-primary":"#ffffff","danger":"#EF4444","inverse-surface":"#213145"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem",margin:"2rem",gutter:"1.25rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem","gutter-mobile":"0.75rem","margin-mobile":"1rem"},fontFamily:{"headline-sm":["Inter"],"label-sm":["Inter"],display:["Inter"],"label-lg":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"metric-val":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"]},fontSize:{"headline-sm":["16px",{lineHeight:"24px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"600"}],display:["36px",{lineHeight:"44px",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["22px",{lineHeight:"28px",fontWeight:"700"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"metric-val":["24px",{lineHeight:"32px",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-card z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-surface shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><span class="material-symbols-outlined text-[20px]">shopping_bag</span></div><div class="flex flex-col"><span class="font-label-lg text-label-lg text-on-surface tracking-tight leading-none uppercase">LORENA</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider leading-none mt-1">BACK-OFFICE</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Navigation Principale</div><nav class="flex flex-col gap-1 mt-1" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="tableau-de-bord-conseiller" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Tableau de bord</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="moderation-catalogue" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>ModÃ©ration Catalogue</span></div><span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed-dim text-on-primary-container">8</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="tickets-support-client" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">support_agent</span><span>Tickets &amp; Support</span></div><span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">5</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="prise-de-commande-assistee" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span>Commande AssistÃ©e</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="promotions-bannieres-pub" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">campaign</span><span>Promotions &amp; BanniÃ¨res</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="retours-reclamations-sav" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">assignment_return</span><span>Retours &amp; SAV</span></div></a></nav></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Outils Terrain</div><div class="flex flex-col gap-1 mt-1"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="whatsapp-business-direct" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-success">chat</span><span>WhatsApp Direct</span></div><span class="w-2 h-2 rounded-full bg-success"></span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="detection-anomalies-prix" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-warning">price_change</span><span>Anomalies Prix</span></div><span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-warning/20 text-on-surface">Alerte</span></a></div></div></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-card shadow-[0_1px_3px_rgba(17,24,39,0.04)] mb-space-sm"><div class="flex items-center gap-space-xs text-text-muted font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">call</span><span>Hotline Interne Support</span></div><div class="font-label-md text-label-md text-on-surface mt-0.5 font-bold tracking-tight">+237 670 00 23 44</div></div><div class="flex items-center justify-between px-space-xs"><a class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="parametres-systeme" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>ParamÃ¨tres</span></a><a class="flex items-center gap-1 text-danger hover:opacity-80 font-label-md text-label-md transition-opacity" data-path="deconnexion" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Quitter</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-card/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface hidden xl:inline">CONSEILLER &amp; CATALOGUE</span><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-success"></span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hub Douala â€¢ En ligne</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-tertiary-container" placeholder="Rechercher ticket, client, produit, commande..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 bg-surface-container-low px-2 py-1 rounded-lg"><span class="font-label-md text-label-md font-bold text-on-surface">FR</span><span class="text-text-muted text-label-sm">/</span><span class="font-label-md text-label-md text-text-muted hover:text-on-surface cursor-pointer">EN</span><span class="w-px h-3 bg-outline-variant mx-1"></span><span class="font-label-sm text-label-sm font-bold text-on-surface">FCFA</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-card"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-md text-label-md text-on-surface leading-tight font-bold">AÃ¯cha Bello</span><span class="font-label-sm text-label-sm text-text-muted leading-tight">ConseillÃ¨re &amp; ModÃ©ratrice</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-pointer">arrow_drop_down</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-lg py-space-lg"><div class="w-full"><div class="flex flex-col w-full gap-space-lg">
+<!-- TOP HEADER & REALTIME KPIS -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-success/15 text-success">
+<span class="w-1.5 h-1.5 rounded-full bg-success mr-1.5 animate-pulse"></span>
+          Canaux Actifs (WhatsApp API + VoIP + SAV)
+        </span>
+<span class="font-label-sm text-label-sm text-text-muted">RÃ©seau Hub Douala Bassa</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Support Client Omnicanal &amp; Prise de Commande AssistÃ©e</h1>
+<p class="font-body-md text-body-md text-text-muted">Gestion intÃ©grÃ©e des flux WhatsApp Business, appels tÃ©lÃ©phoniques et rÃ©clamations SAV en temps rÃ©el.</p>
+</div>
+<!-- Live Omni KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<!-- KPI 1 -->
+<div class="bg-surface-card rounded-xl p-3 shadow-sm flex items-center gap-3 min-w-[200px]">
+<div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center text-success">
+<span class="material-symbols-outlined text-[22px]">chat</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-metric-val text-metric-val text-on-surface">9</span>
+<span class="font-label-sm text-label-sm text-success">WhatsApp</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Conversations actives</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-card rounded-xl p-3 shadow-sm flex items-center gap-3 min-w-[210px]">
+<div class="w-10 h-10 rounded-lg bg-error-container/60 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">handyman</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-metric-val text-metric-val text-error">5</span>
+<span class="font-label-sm text-label-sm text-error">En cours</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Tickets SAV en atelier</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-card rounded-xl p-3 shadow-sm flex items-center gap-3 min-w-[210px]">
+<div class="w-10 h-10 rounded-lg bg-primary-container/40 flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">shopping_cart_checkout</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-metric-val text-metric-val text-on-surface">1</span>
+<span class="w-2 h-2 rounded-full bg-warning animate-ping"></span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Panier assistÃ© au tÃ©l.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- WORKSPACE TRIPLE-PANEL SPLIT (Zendesk / Intercom African E-commerce) -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- ==========================================
+         PANEL 1: INBOX / CONVERSATION FEED (Col 1-3)
+         ========================================== -->
+<div class="col-span-12 lg:col-span-3 bg-surface-card rounded-xl shadow-sm flex flex-col h-[780px] overflow-hidden">
+<!-- Inbox Header & Search -->
+<div class="p-space-md bg-surface-container-low/60 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary">inbox</span>
+            File d'Attente
+          </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-container text-on-surface font-bold">13 flux</span>
+</div>
+<!-- Filter Segment -->
+<div class="grid grid-cols-3 gap-1 bg-surface p-1 rounded-lg">
+<button class="py-1.5 px-2 rounded font-label-sm text-label-sm font-semibold transition-all bg-surface-card text-on-surface shadow-sm text-center" id="tab-wa" onclick="switchFilter('wa')">
+            WA (6)
+          </button>
+<button class="py-1.5 px-2 rounded font-label-sm text-label-sm font-medium transition-all text-text-muted hover:text-on-surface text-center" id="tab-sav" onclick="switchFilter('sav')">
+            SAV (5)
+          </button>
+<button class="py-1.5 px-2 rounded font-label-sm text-label-sm font-medium transition-all text-text-muted hover:text-on-surface text-center" id="tab-calls" onclick="switchFilter('calls')">
+            Appels (2)
+          </button>
+</div>
+<!-- Search in feed -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-text-muted text-[16px]">filter_list</span>
+<input class="w-full h-8 pl-8 pr-3 rounded bg-surface-card font-body-sm text-body-sm text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-tertiary" placeholder="Filtrer nom, numÃ©ro..." type="text"/>
+</div>
+</div>
+<!-- Chats Scroll Area -->
+<div class="flex-1 overflow-y-auto divide-y-0 p-2 flex flex-col gap-1.5" id="conversationList">
+<!-- Active Item: Jean-Paul Kamdem -->
+<div class="p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-variant/40 flex flex-col gap-2 relative">
+<div class="absolute left-0 top-3 bottom-3 w-1 rounded-r bg-primary-container"></div>
+<div class="flex items-start justify-between gap-2 pl-1.5">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-surface font-bold flex items-center justify-center text-label-md">
+                  JK
+                </div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-success flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Jean-Paul Kamdem</span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Douala â€¢ Bonapriso</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-label-sm text-label-sm text-success font-semibold">Il y a 3m</span>
+<span class="w-2 h-2 rounded-full bg-primary-container mt-1"></span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 pl-1.5">
+            "Bonjour, j'aimerais commander la TV Samsung 55 pouces mais payer Ã  la livraison avec contrÃ´le du colis."
+          </p>
+<div class="flex items-center gap-1.5 pl-1.5 mt-0.5">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-success/15 text-success font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> WhatsApp Direct
+            </span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-card text-on-surface-variant font-medium">Panier TV</span>
+</div>
+</div>
+<!-- Chat 2: Dr Henriette -->
+<div class="p-space-sm rounded-lg bg-surface-card hover:bg-surface-container-low transition-all cursor-pointer flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container font-bold flex items-center justify-center text-label-md">
+                  HE
+                </div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-success flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Henriette E.</span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">YaoundÃ© â€¢ Bastos</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted flex-shrink-0">12 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+            "Le livreur est-il dÃ©jÃ  en route pour Bastos ? J'ai une consultation Ã  16h30."
+          </p>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-low text-text-muted">Cmd #YDE-892</span>
+</div>
+</div>
+<!-- Chat 3: SAV Sandrine Ngo -->
+<div class="p-space-sm rounded-lg bg-surface-card hover:bg-surface-container-low transition-all cursor-pointer flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container font-bold flex items-center justify-center text-label-md">
+                  SN
+                </div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-error flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[11px]">report_problem</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Sandrine Ngo</span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Bafoussam â€¢ MarchÃ© A</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted flex-shrink-0">25 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+<strong class="text-error font-medium">#SAV-4091:</strong> "Mixeur reÃ§u avec verre fendu. J'ai envoyÃ© la photo sur ce numÃ©ro."
+          </p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-error-container/50 text-error font-semibold">Retour atelier</span>
+<span class="material-symbols-outlined text-text-muted text-[16px]">attach_file</span>
+</div>
+</div>
+<!-- Chat 4: Call en attente -->
+<div class="p-space-sm rounded-lg bg-surface-card hover:bg-surface-container-low transition-all cursor-pointer flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold flex items-center justify-center text-label-md">
+                  MT
+                </div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-warning flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[11px]">call</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Michel Tchounkeu</span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Douala â€¢ Akwa</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted flex-shrink-0">44 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+            "Appel manquÃ© (34s) - Souhaite commander climatiseur inverter 1.5 CV."
+          </p>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-warning/20 text-on-surface font-medium">Ã€ rappeler</span>
+</div>
+</div>
+</div>
+<!-- Quick status footer -->
+<div class="p-2.5 bg-surface-container-low/70 flex items-center justify-between text-text-muted">
+<span class="font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-success">wifi</span> Hub ConnectÃ©
+        </span>
+<span class="font-label-sm text-label-sm">File synchro: Auto</span>
+</div>
+</div>
+<!-- ==========================================
+         PANEL 2: ACTIVE CONVERSATION FEED (Col 4-8)
+         ========================================== -->
+<div class="col-span-12 lg:col-span-5 bg-surface-card rounded-xl shadow-sm flex flex-col h-[780px] overflow-hidden">
+<!-- Conversation Header -->
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative">
+<div class="w-11 h-11 rounded-full bg-primary-container text-on-surface font-bold flex items-center justify-center text-body-lg">
+              JK
+            </div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success ring-2 ring-surface-card"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Jean-Paul Kamdem</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-success/15 text-success font-semibold">
+<span class="material-symbols-outlined text-[13px]">verified</span> VÃ©rifiÃ©
+              </span>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-text-muted">
+<span>+237 699 45 12 80</span>
+<span>â€¢</span>
+<span class="text-on-surface font-medium">3 commandes passÃ©es</span>
+<span>â€¢</span>
+<span class="text-success font-medium">0 impayÃ©</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<!-- Direct VoIP call trigger -->
+<button class="w-9 h-9 rounded-lg bg-surface-card flex items-center justify-center text-tertiary hover:bg-tertiary hover:text-on-tertiary transition-colors shadow-sm" title="Lancer appel direct">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+<!-- Omnichannel Badge -->
+<div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-success/10 text-success font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+            WA Business Direct
+          </div>
+</div>
+</div>
+<!-- Context Ribbon (Delivery address match) -->
+<div class="px-space-md py-1.5 bg-surface-container-high/50 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm flex-shrink-0">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+<span>Secteur habituel: <strong>Douala - Bonapriso, Rue Koloko</strong> (Zone A - 2 500 FCFA)</span>
+</div>
+<span class="text-text-muted">Score Confiance: 98%</span>
+</div>
+<!-- Messages Stream -->
+<div class="flex-1 overflow-y-auto p-space-md space-y-4 bg-surface-page" id="chatStream">
+<!-- Date separator -->
+<div class="flex items-center justify-center my-2">
+<span class="px-3 py-1 rounded-full bg-surface-card font-label-sm text-label-sm text-text-muted shadow-sm">
+            Aujourd'hui, 14h20
+          </span>
+</div>
+<!-- Customer Message 1 -->
+<div class="flex items-start gap-2 max-w-[85%]">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-surface text-label-sm font-bold flex items-center justify-center flex-shrink-0 mt-1">
+            JK
+          </div>
+<div class="flex flex-col gap-1">
+<div class="bg-surface-card p-3 rounded-2xl rounded-tl-none shadow-sm text-on-surface font-body-md text-body-md">
+              Bonjour Lorena, j'ai vu la Smart TV Samsung 55'' UHD 4K sur votre site Ã  295 000 FCFA. Est-ce disponible Ã  Douala aujourd'hui ?
+            </div>
+<span class="font-label-sm text-label-sm text-text-muted pl-1">14:21 â€¢ ReÃ§u via WhatsApp</span>
+</div>
+</div>
+<!-- Agent Message 1 -->
+<div class="flex items-start justify-end gap-2 max-w-[85%] ml-auto">
+<div class="flex flex-col items-end gap-1">
+<div class="bg-tertiary text-on-tertiary p-3 rounded-2xl rounded-tr-none shadow-sm font-body-md text-body-md">
+              Bonjour M. Kamdem ! C'est AÃ¯cha de chez Lorena. Oui, elle est bien en stock au Hub de Bassa. Nous pouvons vous livrer cet aprÃ¨s-midi Ã  Bonapriso !
+            </div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-text-muted pr-1">
+<span>14:22 â€¢ AÃ¯cha Bello</span>
+<span class="material-symbols-outlined text-[14px] text-tertiary">done_all</span>
+</div>
+</div>
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary text-label-sm font-bold flex items-center justify-center flex-shrink-0 mt-1">
+            AB
+          </div>
+</div>
+<!-- Customer Message 2 -->
+<div class="flex items-start gap-2 max-w-[85%]">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-surface text-label-sm font-bold flex items-center justify-center flex-shrink-0 mt-1">
+            JK
+          </div>
+<div class="flex flex-col gap-1">
+<div class="bg-surface-card p-3 rounded-2xl rounded-tl-none shadow-sm text-on-surface font-body-md text-body-md">
+              Super ! Je veux passer la commande directement avec vous ici, mais je tiens Ã  vÃ©rifier le carton et allumer l'Ã©cran devant le livreur avant de donner les espÃ¨ces. C'est faisable ?
+            </div>
+<span class="font-label-sm text-label-sm text-text-muted pl-1">14:24</span>
+</div>
+</div>
+<!-- Agent Message 2 -->
+<div class="flex items-start justify-end gap-2 max-w-[85%] ml-auto">
+<div class="flex flex-col items-end gap-1">
+<div class="bg-tertiary text-on-tertiary p-3 rounded-2xl rounded-tr-none shadow-sm font-body-md text-body-md">
+              Tout Ã  fait ! Chez Lorena, la formule Â« ContrÃ´le &amp; Allumage Ã  la livraison Â» est 100% incluse pour les Ã©crans plats. Je prÃ©pare immÃ©diatement votre commande assistÃ©e.
+            </div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-text-muted pr-1">
+<span>14:25 â€¢ Lu</span>
+<span class="material-symbols-outlined text-[14px] text-success">done_all</span>
+</div>
+</div>
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary text-label-sm font-bold flex items-center justify-center flex-shrink-0 mt-1">
+            AB
+          </div>
+</div>
+<!-- Live order card preview in chat -->
+<div class="mx-auto max-w-[95%] bg-surface-card rounded-xl p-3 shadow-md">
+<div class="flex items-center justify-between pb-2 mb-2 bg-surface-container-low/70 -mx-3 -mt-3 p-2.5 rounded-t-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">receipt_long</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Projet de Commande AssistÃ©e</span>
+</div>
+<span class="font-label-sm text-label-sm bg-warning/20 text-on-surface px-2 py-0.5 rounded font-semibold">En saisie conseiller</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">tv</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-bold truncate">Samsung 55'' Crystal UHD 4K</div>
+<div class="font-label-sm text-label-sm text-text-muted">1x â€¢ 295 000 FCFA + Port Express 2 500 FCFA</div>
+</div>
+<div class="text-right">
+<div class="font-label-lg text-label-lg font-bold text-on-surface">297 500 FCFA</div>
+<span class="font-label-sm text-label-sm text-success font-medium">Paiement EspÃ¨ces (COD)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Action Reply Chips -->
+<div class="px-space-md py-2 bg-surface-card flex items-center gap-2 overflow-x-auto flex-shrink-0 no-scrollbar">
+<span class="font-label-sm text-label-sm text-text-muted flex-shrink-0 uppercase font-semibold">RÃ©ponses rapides :</span>
+<button class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-variant font-label-sm text-label-sm text-on-surface transition-colors flex-shrink-0" onclick="insertQuickReply('Confirmer adresse')">
+          ðŸ“ Confirmer adresse
+        </button>
+<button class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-variant font-label-sm text-label-sm text-on-surface transition-colors flex-shrink-0" onclick="insertQuickReply('Envoyer lien Mobile Money')">
+          ðŸ’³ Envoyer MoMo / Orange
+        </button>
+<button class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-variant font-label-sm text-label-sm text-on-surface transition-colors flex-shrink-0" onclick="insertQuickReply('Demander repÃ¨re visuel')">
+          ðŸ  Demander repÃ¨re visuel
+        </button>
+<button class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-variant font-label-sm text-label-sm text-on-surface transition-colors flex-shrink-0" onclick="insertQuickReply('TransfÃ©rer au SAV')">
+          ðŸ”§ TransfÃ©rer au SAV
+        </button>
+</div>
+<!-- Message Composer Bar -->
+<div class="p-space-md bg-surface-card flex items-center gap-2 flex-shrink-0">
+<button class="p-2 rounded-lg text-text-muted hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Joindre un document ou fiche produit">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="p-2 rounded-lg text-text-muted hover:bg-surface-container-low hover:text-error transition-colors" title="Enregistrer une note vocale WhatsApp">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full h-10 px-3 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-tertiary-container" id="chatInput" placeholder="Ã‰crire un message WhatsApp Ã  M. Kamdem..." type="text" value="Votre bon de commande assistÃ©e est prÃªt. Je vous le transmet ci-contre !"/>
+</div>
+<button class="h-10 px-4 rounded-lg bg-primary-container text-on-surface font-label-md text-label-md font-bold flex items-center gap-1.5 hover:bg-[#E0AB27] transition-all shadow-sm" onclick="simulateSend()">
+<span>Envoyer</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+<!-- ========================================================
+         PANEL 3: FAST ASSISTED ORDER DRAWER (CMD-07) (Col 9-12)
+         ======================================================== -->
+<div class="col-span-12 lg:col-span-4 bg-surface-card rounded-xl shadow-sm flex flex-col h-[780px] overflow-hidden">
+<!-- Drawer Header -->
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-md bg-primary-container flex items-center justify-center text-on-surface font-bold">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Commande AssistÃ©e</h2>
+<span class="font-label-sm text-label-sm text-text-muted">Module Conseiller Direct â€¢ CMD-07</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-success/20 text-success font-bold">Session Active</span>
+</div>
+<!-- Drawer Body - Form Flow -->
+<div class="flex-1 overflow-y-auto p-space-md space-y-4">
+<!-- Destinataire Card -->
+<div class="bg-surface-page p-3 rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-muted font-bold tracking-wider">Client Destinataire</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_circle</span> Fiche CRM
+            </span>
+</div>
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-surface flex items-center justify-center font-bold text-label-sm">
+              JK
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold">Jean-Paul Kamdem</span>
+<span class="font-label-sm text-label-sm text-text-muted">+237 699 45 12 80 (WhatsApp &amp; Appel)</span>
+</div>
+</div>
+</div>
+<!-- Localisation Cameroun (CLI-04 standard) -->
+<div class="bg-surface-page p-3 rounded-xl flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-muted font-bold tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">near_me</span>
+              Localisation &amp; Livraison (CLI-04)
+            </span>
+<span class="font-label-sm text-label-sm text-success font-bold">Douala Zone 1</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="font-label-sm text-label-sm text-text-muted block mb-1">Ville</label>
+<select class="w-full h-9 px-2 rounded-lg bg-surface-card font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-tertiary">
+<option selected="">Douala (Littoral)</option>
+<option>YaoundÃ© (Centre)</option>
+<option>Bafoussam (Ouest)</option>
+</select>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-text-muted block mb-1">Quartier</label>
+<input class="w-full h-9 px-2 rounded-lg bg-surface-card font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-tertiary" type="text" value="Bonapriso"/>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-text-muted block mb-1">RepÃ¨re Visuel Terrain (Obligatoire)</label>
+<div class="relative">
+<input class="w-full h-9 pl-7 pr-2 rounded-lg bg-surface-card font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-tertiary" type="text" value="Rue Koloko, Ã  cÃ´tÃ© de la clinique Sainte-Anne (Portail blanc)"/>
+<span class="material-symbols-outlined absolute left-2 top-2 text-warning text-[15px]">home_pin</span>
+</div>
+</div>
+</div>
+<!-- Article SÃ©lectionnÃ© -->
+<div class="bg-surface-page p-3 rounded-xl flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-muted font-bold tracking-wider">Article du Panier</span>
+<button class="font-label-sm text-label-sm text-tertiary font-bold hover:underline flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">add</span> Ajouter
+            </button>
+</div>
+<div class="flex items-center gap-3 bg-surface-card p-2.5 rounded-lg shadow-sm">
+<img class="w-12 h-12 rounded object-cover flex-shrink-0" data-alt="Modern Samsung Crystal 55 inch 4K Ultra HD Smart Television screen displayed in an elegant living room setting with ambient warm backlighting and rich colors, crisp high tech catalog photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWiP3E7v4BaoUQeWJHOQDkVtjFaMgw2fO5NuMrrdyCUK8bR1L8tEJMT6eUfU9INuBX2DjKgUlZ3d6EMBlkjHpBWL7AaSxw08k_WEOGhWAz_rnD_PPg-LH0--aRytuqYiHUFz3AonI11Z8W4mIdl2fJ7VQZwyqzDqW2Dckz0m-7FX3HVsTzt8aF6ymxWMmG16NzQSBEoA8nt2EbfZCZwh1h9xGlBV_Gxfa_ZeJ-DkLU"/>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-bold truncate">Smart TV Samsung 55'' UHD 4K</div>
+<div class="font-label-sm text-label-sm text-text-muted">ModÃ¨le 2024 â€¢ Hub Bassa (Dispo: 4)</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface">295 000 FCFA</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<button class="w-5 h-5 rounded bg-surface flex items-center justify-center font-bold text-label-sm hover:bg-surface-container">-</button>
+<span class="font-label-sm text-label-sm font-bold px-1">1</span>
+<button class="w-5 h-5 rounded bg-surface flex items-center justify-center font-bold text-label-sm hover:bg-surface-container">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Mode de Livraison -->
+<div class="bg-surface-page p-3 rounded-xl flex flex-col gap-2">
+<label class="font-label-sm text-label-sm uppercase text-text-muted font-bold tracking-wider">Mode de Livraison</label>
+<div class="flex items-center justify-between bg-surface-card p-2.5 rounded-lg shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-bold">Express Douala (J+0 ImmÃ©diat)</div>
+<div class="font-label-sm text-label-sm text-text-muted">Hub Bassa âž” Bonapriso (Livreur moto dÃ©diÃ©)</div>
+</div>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">+ 2 500 FCFA</span>
+</div>
+</div>
+<!-- Mode d'Encaissement (CMD-05, PAY-03) -->
+<div class="bg-surface-page p-3 rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-muted font-bold tracking-wider">Mode d'Encaissement (PAY-03)</span>
+<span class="font-label-sm text-label-sm text-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">shield</span> Ã‰ligible COD
+            </span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Option 1: COD (Selected) -->
+<label class="flex items-start gap-2.5 p-2 rounded-lg bg-primary-container/20 cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary text-primary" name="payment_mode" type="radio"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">EspÃ¨ces Ã  la livraison (COD)</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-success/15 text-success font-bold">ContrÃ´le Inclus</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Le client inspecte et allume le produit avant de rÃ©gler.</span>
+</div>
+</label>
+<!-- Option 2: MTN MoMo -->
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-card cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<input class="accent-primary" name="payment_mode" type="radio"/>
+<span class="font-label-md text-label-md text-on-surface">MTN Mobile Money Direct</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Push USSD *126#</span>
+</label>
+<!-- Option 3: Orange Money -->
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-card cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<input class="accent-primary" name="payment_mode" type="radio"/>
+<span class="font-label-md text-label-md text-on-surface">Orange Money Cameroun</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Push USSD #150#</span>
+</label>
+</div>
+</div>
+<!-- RÃ©capitulatif Financier FCFA -->
+<div class="p-3.5 bg-surface-container-low rounded-xl flex flex-col gap-2">
+<div class="flex justify-between items-center text-text-muted font-label-sm text-label-sm">
+<span>Sous-total produit :</span>
+<span class="text-on-surface font-medium">295 000 FCFA</span>
+</div>
+<div class="flex justify-between items-center text-text-muted font-label-sm text-label-sm">
+<span>Frais de livraison Douala J+0 :</span>
+<span class="text-on-surface font-medium">2 500 FCFA</span>
+</div>
+<div class="flex justify-between items-center text-text-muted font-label-sm text-label-sm">
+<span>Option ContrÃ´le &amp; Allumage :</span>
+<span class="text-success font-bold">Offerte (0 FCFA)</span>
+</div>
+<div class="pt-2 mt-1 flex justify-between items-baseline bg-surface-card p-2 rounded-lg shadow-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Total Net Ã  Payer</span>
+<div class="text-right">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">297 500</span>
+<span class="font-label-md text-label-md font-bold text-text-muted ml-1">FCFA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-card flex flex-col gap-2 flex-shrink-0 shadow-lg">
+<button class="w-full h-11 rounded-lg bg-primary-container text-on-surface font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 hover:bg-[#E0AB27] active:scale-[0.99] transition-all shadow-md" id="validateOrderBtn" onclick="validateAssistedOrder()">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Valider et Envoyer par SMS &amp; WhatsApp</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-text-muted font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>NumÃ©ro de commande gÃ©nÃ©rÃ©: <strong>#CMD-DLA-2024-9148</strong></span>
+</div>
+</div>
+</div>
+</div>
+<!-- ORDER VALIDATION POPUP TOAST (Triggered via JS) -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl" id="toastNotification">
+<div class="w-8 h-8 rounded-full bg-success flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">done</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">Commande AssistÃ©e #CMD-DLA-9148 ValidÃ©e !</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/80">SMS &amp; RÃ©capitulatif WhatsApp expÃ©diÃ©s Ã  M. Kamdem (+237 699 45 12 80).</span>
+</div>
+</div>
+</div>
+<!-- Inline JavaScript for real-time interactions -->
+<script>
+  function switchFilter(tab) {
+    const tabs = ['wa', 'sav', 'calls'];
+    tabs.forEach(t => {
+      const btn = document.getElementById('tab-' + t);
+      if (t === tab) {
+        btn.className = "py-1.5 px-2 rounded font-label-sm text-label-sm font-semibold transition-all bg-surface-card text-on-surface shadow-sm text-center";
+      } else {
+        btn.className = "py-1.5 px-2 rounded font-label-sm text-label-sm font-medium transition-all text-text-muted hover:text-on-surface text-center";
+      }
+    });
+  }
+
+  function insertQuickReply(text) {
+    const input = document.getElementById('chatInput');
+    if (text === 'Confirmer adresse') {
+      input.value = "Pouvez-vous confirmer votre adresse : Bonapriso, Rue Koloko prÃ¨s de la clinique Ste-Anne ?";
+    } else if (text === 'Envoyer lien Mobile Money') {
+      input.value = "Voici le lien sÃ©curisÃ© de paiement Mobile Money : https://lorena.cm/pay/cmd-9148";
+    } else if (text === 'Demander repÃ¨re visuel') {
+      input.value = "Pour faciliter l'arrivÃ©e du coursier, avez-vous la couleur du portail ou un repÃ¨re visible ?";
+    } else if (text === 'TransfÃ©rer au SAV') {
+      input.value = "Je transfÃ¨re votre dossier au technicien agrÃ©Ã© Bassa qui prendra le relais d'ici 15 minutes.";
+    }
+    input.focus();
+  }
+
+  function simulateSend() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const chatStream = document.getElementById('chatStream');
+    const bubble = document.createElement('div');
+    bubble.className = "flex items-start justify-end gap-2 max-w-[85%] ml-auto animate-fade-in";
+    bubble.innerHTML = `
+      <div class="flex flex-col items-end gap-1">
+        <div class="bg-tertiary text-on-tertiary p-3 rounded-2xl rounded-tr-none shadow-sm font-body-md text-body-md">
+          ${msg}
+        </div>
+        <div class="flex items-center gap-1 font-label-sm text-label-sm text-text-muted pr-1">
+          <span>Ã€ l'instant â€¢ AÃ¯cha</span>
+          <span class="material-symbols-outlined text-[14px] text-tertiary">done</span>
+        </div>
+      </div>
+      <div class="w-7 h-7 rounded-full bg-primary text-on-primary text-label-sm font-bold flex items-center justify-center flex-shrink-0 mt-1">
+        AB
+      </div>
+    `;
+    chatStream.appendChild(bubble);
+    input.value = "";
+    chatStream.scrollTop = chatStream.scrollHeight;
+  }
+
+  function validateAssistedOrder() {
+    const btn = document.getElementById('validateOrderBtn');
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Transmission RÃ©seau...`;
+    
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check</span> Commande Transmise !`;
+      btn.classList.remove('bg-primary-container');
+      btn.classList.add('bg-success', 'text-on-primary');
+
+      const toast = document.getElementById('toastNotification');
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 5000);
+    }, 700);
+  }
+</script></div></main></div></body></html>
+

@@ -1,5 +1,10 @@
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import {AdminPortal} from './admin/AdminPortal';
+import App from './user/App';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const isAdminRoute = window.location.pathname.startsWith('/admin');
+
+createRoot(document.getElementById('root')!).render(
+  isAdminRoute ? <AdminPortal /> : <App />
+);

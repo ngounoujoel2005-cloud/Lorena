@@ -1,0 +1,690 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#93000a","surface-page":"#F8F9FD","text-muted":"#64748B","secondary-fixed-dim":"#d0bcff","success":"#10B981","on-primary-container":"#694e00","primary-fixed":"#ffdf9d","surface-container-lowest":"#ffffff","surface-dim":"#cbdbf5","on-tertiary-fixed":"#110e57","surface-card":"#FFFFFF","tertiary-fixed":"#e2dfff","on-tertiary-container":"#4a4a90","surface-variant":"#d3e4fe","surface-container-highest":"#d3e4fe","on-error":"#ffffff","surface-container":"#e5eeff","tertiary-fixed-dim":"#c2c1ff","text-primary":"#111827","inverse-on-surface":"#eaf1ff","surface-bright":"#f8f9ff","surface":"#f8f9ff","on-secondary-fixed":"#23005c","background":"#f8f9ff","on-primary-fixed-variant":"#5b4300","on-surface-variant":"#4f4634","on-background":"#0b1c30","error":"#ba1a1a","outline":"#817662","on-surface":"#0b1c30","surface-container-high":"#dce9ff","on-secondary-container":"#462989","on-secondary":"#ffffff","inverse-surface":"#213145","secondary":"#684dad","danger":"#EF4444","on-tertiary-fixed-variant":"#3f3f84","primary":"#785900","outline-variant":"#d3c5ae","error-container":"#ffdad6","border-subtle":"#E2E8F0","surface-container-low":"#eff4ff","surface-tint":"#785900","on-secondary-fixed-variant":"#503493","on-primary-fixed":"#251a00","primary-fixed-dim":"#f5bf39","on-primary":"#ffffff","warning":"#F59E0B","tertiary":"#57579e","inverse-primary":"#f5bf39","primary-container":"#f4be38","secondary-container":"#b498fe","secondary-fixed":"#e9ddff","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.25rem","margin":"2rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-xl":"2rem"},"fontFamily":{"label-sm":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"label-lg":["Inter"],"headline-lg-mobile":["Inter"],"headline-sm":["Inter"],"metric-val":["Inter"],"display":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"metric-val":["24px",{"lineHeight":"32px","fontWeight":"700"}],"display":["36px",{"lineHeight":"44px","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto px-4 py-6"><div class="px-3 pb-6 flex flex-col gap-1"><div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold">L</span><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">LORENA</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Admin &amp; Finance</span></div></div><div class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary-fixed px-2.5 py-1 text-on-secondary-fixed"><span class="material-symbols-outlined text-[14px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold truncate">Direction &amp; TrÃ©sorerie</span></div></div><div class="my-2 h-[1px] bg-border-subtle"></div><div class="flex flex-col gap-6 pt-2"><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Pilotage GÃ©nÃ©ral</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard-superadmin" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Vue d'ensemble</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="statistiques-revenus" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-label-lg text-label-lg">Statistiques &amp; Revenus</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="utilisateurs-rbac" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-label-lg text-label-lg">Utilisateurs &amp; RBAC</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">Finance &amp; TrÃ©sorerie</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rapprochement-passerelles" href="#"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span class="font-label-lg text-label-lg">Rapprochement Passerelles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reversements-vendeurs" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-label-lg text-label-lg">Reversements Vendeurs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="encaissements-cod-caisses" href="#"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span class="font-label-lg text-label-lg">Encaissements COD &amp; Caisses</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="grand-livre-commissions" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Grand Livre &amp; Commissions</span></a></nav></div><div class="flex flex-col gap-1"><div class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-bold">SystÃ¨me &amp; ConformitÃ©</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-securite" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span class="font-label-lg text-label-lg">Journal d'Audit &amp; Logs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="parametres-plateforme" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">ParamÃ¨tres GÃ©nÃ©raux</span></a></nav></div></div></div><div class="p-4 bg-surface-container-low flex flex-col gap-3"><div class="flex items-center gap-2 text-text-muted"><span class="material-symbols-outlined text-[16px] text-success">lock</span><span class="font-label-sm text-label-sm">Sauvegarde auto chiffrÃ©e</span></div><div class="flex items-center justify-between text-text-muted pt-1"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span><span class="font-label-sm text-label-sm font-semibold">Hotline TrÃ©sorerie</span></div><span class="font-label-sm text-label-sm font-bold text-text-primary">#6900</span></div><a class="mt-1 flex items-center justify-center gap-2 rounded-lg bg-surface-card py-2 px-3 text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="connexion-securisee" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md font-semibold">DÃ©connexion sÃ©curisÃ©e</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-20 w-full px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="flex items-center gap-2 rounded-full bg-surface-container-low px-3 py-1.5"><span class="flex h-2.5 w-2.5 rounded-full bg-success animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold text-text-primary">Passerelles MoMo / OM / UBA / Afriland :</span><span class="font-label-sm text-label-sm font-bold text-success">OpÃ©rationnel 99.98%</span></div><div class="hidden xl:flex items-center gap-2 rounded-lg bg-surface-container px-3 py-1.5 text-text-primary"><span class="material-symbols-outlined text-[18px] text-secondary">event_repeat</span><span class="font-label-sm text-label-sm font-semibold">Exercice Fiscal 2024 - Mai (ClÃ´ture J-15)</span></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-1.5 rounded-lg bg-surface-page px-3 py-1.5"><span class="font-label-sm text-label-sm font-semibold text-text-muted">Devise :</span><span class="font-label-md text-label-md font-bold text-text-primary">FCFA (XAF)</span></div><a class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-securite" href="#" title="Audit Log en direct"><span class="material-symbols-outlined text-[20px]">verified</span></a><button class="relative flex h-9 w-9 items-center justify-center rounded-lg bg-surface-page text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg font-bold text-text-primary leading-tight">Dr. Marc EwandÃ©</span><div class="flex items-center justify-end gap-1"><span class="font-label-sm text-label-sm text-text-muted">Directeur GÃ©nÃ©ral</span><span class="rounded bg-primary-container px-1.5 py-0.2 text-[10px] font-bold text-on-primary-container uppercase">SuperAdmin</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-20 w-full min-h-screen bg-surface-page px-8 py-8"><div class="flex flex-col w-full">
+<!-- Fil d'Ariane & Contexte d'AutoritÃ© -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1.5 text-text-muted hover:text-on-surface transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+        Administration GÃ©nÃ©rale
+      </span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">chevron_right</span>
+<span class="text-text-muted hover:text-on-surface transition-colors cursor-pointer">Gouvernance &amp; SÃ©curitÃ©</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">chevron_right</span>
+<span class="text-text-muted hover:text-on-surface transition-colors cursor-pointer">Utilisateurs &amp; RÃ´les RBAC</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">chevron_right</span>
+<span class="font-bold text-on-surface bg-surface-container-high px-2 py-0.5 rounded-full text-label-sm">#ROLE-CUST-04</span>
+</nav>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-fixed px-3 py-1 text-on-secondary-fixed font-label-sm text-label-sm font-semibold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">shield_person</span>
+        PÃ©rimÃ¨tre CEMAC / BEAC Conforme
+      </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-surface-container-low px-2.5 py-1 text-text-muted font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-success">lock_clock</span>
+        Session SuperAdmin : Active (2FA OTP)
+      </span>
+</div>
+</div>
+<!-- En-tÃªte Principal de Configuration -->
+<div class="rounded-xl bg-surface-card p-6 shadow-sm mb-6 relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-48 h-48 rounded-full bg-primary-fixed/20 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">policy</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
+              Ã‰dition du RÃ´le Sur-Mesure : Auditeur Financier &amp; Fraude
+            </h1>
+<span class="rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2.5 py-0.5 font-bold uppercase tracking-wider">
+              Custom RBAC
+            </span>
+<span class="rounded bg-surface-container px-2 py-0.5 font-label-sm text-label-sm font-bold text-secondary">
+              v2.1
+            </span>
+<span class="rounded bg-surface-container-low px-2 py-0.5 font-mono text-label-sm text-text-muted">
+              #ROLE-CUST-04
+            </span>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-on-surface-variant font-label-md text-label-md pt-0.5">
+<span class="inline-flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-secondary">group</span>
+<strong class="text-text-primary font-semibold">3 collaborateurs</strong> assignÃ©s
+            </span>
+<span class="inline-flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-error">gavel</span>
+              PrivilÃ¨ge : <strong class="text-error font-semibold">Niveau 3 (Sensible - Finances &amp; Audit)</strong>
+</span>
+<span class="inline-flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[16px] text-tertiary">hub</span>
+              PÃ©rimÃ¨tre : <strong class="text-text-primary font-semibold">Multi-hubs (Douala Bassa, Bonanjo, YaoundÃ© Mvan)</strong>
+</span>
+</div>
+</div>
+</div>
+<!-- Barre d'actions du Header -->
+<div class="flex flex-wrap items-center gap-2.5 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-text-muted hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Annuler</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-secondary-container font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span>Dupliquer</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container text-tertiary hover:bg-surface-container-high font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Logs SHA-256</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-lg text-label-lg font-bold shadow-sm transition-all transform active:scale-95" id="btn-save-role" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">save</span>
+<span>Enregistrer les modifications</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Layout Grille AsymÃ©trique : Matrice principale (col 8) + Sidebar de contrÃ´le (col 4) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Colonne Principale : Fiche & Matrice Granulaire (8/12) -->
+<div class="xl:col-span-8 flex flex-col gap-6">
+<!-- Section 1 : MÃ©tadonnÃ©es & PÃ©rimÃ¨tre du RÃ´le -->
+<div class="rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4 mb-4 bg-surface-page/60 -mx-6 -mt-6 p-4 rounded-t-xl">
+<div class="flex items-center gap-2">
+<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-secondary-fixed text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Fiche d'identification et pÃ©rimÃ¨tre du rÃ´le</h2>
+</div>
+<span class="text-label-sm font-label-sm text-text-muted">ID SystÃ¨me : UUID-8849-CEMAC-LORENA</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Nom du RÃ´le -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold flex items-center justify-between">
+              Nom du rÃ´le d'administration
+              <span class="text-error font-body-sm text-body-sm">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-3.5 rounded-lg bg-surface-page text-text-primary font-body-md text-body-md focus:bg-surface-card focus:outline-none transition-all shadow-inner" placeholder="Ex: Auditeur Senior..." type="text" value="Auditeur Financier &amp; Fraude"/>
+<span class="material-symbols-outlined absolute right-3 text-secondary text-[20px]">badge</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Identifiant lisible dans la console de gestion d'Ã©quipe et sur les journaux d'audit.</p>
+</div>
+<!-- ModÃ¨le Parent / HÃ©ritage -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold flex items-center justify-between">
+              ModÃ¨le parent (HÃ©ritage initial)
+              <span class="text-secondary font-label-sm text-label-sm font-bold">Template RBAC</span>
+</label>
+<div class="relative flex items-center">
+<select class="w-full h-10 px-3.5 pr-10 rounded-lg bg-surface-page text-text-primary font-body-md text-body-md focus:bg-surface-card focus:outline-none appearance-none transition-all shadow-inner cursor-pointer">
+<option selected="">BasÃ© sur : TrÃ©sorier &amp; Comptable (Avec surcharges fraude)</option>
+<option>BasÃ© sur : Superviseur Caisses Hub COD</option>
+<option>BasÃ© sur : Risk &amp; Compliance Manager (Niveau ANOR)</option>
+<option>ModÃ¨le vierge (Ã€ partir de zÃ©ro)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-text-muted pointer-events-none text-[20px]">arrow_drop_down</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Les permissions ci-dessous surchargent le modÃ¨le de rÃ©fÃ©rence.</p>
+</div>
+<!-- Description MÃ©tier -->
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-text-primary font-semibold">
+              Mission opÃ©rationnelle &amp; Description mÃ©tier
+            </label>
+<textarea class="w-full p-3 rounded-lg bg-surface-page text-text-primary font-body-md text-body-md focus:bg-surface-card focus:outline-none transition-all shadow-inner resize-none" rows="2">ChargÃ© du contrÃ´le inopinÃ© des caisses COD, de l'audit des dÃ©blocages sÃ©questres vendeurs (D+7 Escrow) et de la dÃ©tection d'anomalies de transactions Mobile Money (MTN / Orange) et virements bancaires.</textarea>
+</div>
+<!-- Restriction RÃ©seau / IP -->
+<div class="md:col-span-2 p-3.5 rounded-lg bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-card text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">lan</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Politique de cloisonnement IP &amp; RÃ©seau d'accÃ¨s</span>
+<span class="font-body-sm text-body-sm text-text-muted">Autoriser uniquement depuis le VPN sÃ©curisÃ© Lorena et les passerelles IP des hubs certifiÃ©s (Douala &amp; YaoundÃ©).</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-card after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-card after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Section 2 : Matrice Granulaire des Permissions par Module MÃ©tier -->
+<div class="rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 bg-surface-page/60 -mx-6 -mt-6 p-4 rounded-t-xl">
+<div class="flex items-center gap-2">
+<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">checklist</span>
+</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Matrice Granulaire d'Habilitation</h2>
+<p class="font-body-sm text-body-sm text-text-muted">DÃ©finition stricte des privilÃ¨ges CRUD &amp; actions financiÃ¨res Ã  fort impact</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-container px-2.5 py-1 rounded-md">
+              LÃ©gende CRUD : Consulter, CrÃ©er, Modifier, Valider, Supprimer, Exporter
+            </span>
+</div>
+</div>
+<!-- Tableau Matrice -->
+<div class="flex flex-col gap-6">
+<!-- MODULE 1 : Finance, TrÃ©sorerie & SÃ©questre Marchand -->
+<div class="rounded-xl bg-surface-page p-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-3 bg-surface-card/80 -mx-4 -mt-4 p-3 rounded-t-xl">
+<div class="flex items-center gap-2.5">
+<span class="flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-on-secondary font-label-sm text-label-sm font-bold">FIN</span>
+<div>
+<h3 class="font-label-lg text-label-lg font-bold text-text-primary">Finance, TrÃ©sorerie &amp; SÃ©questre Marchand</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Flux D+7 Escrow, passerelles Mobile Money, comptes UBA Cameroun &amp; Grand Livre</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold rounded-full bg-surface-container px-2.5 py-0.5 text-secondary">
+                SensibilitÃ© Maximale
+              </span>
+</div>
+<div class="flex flex-col divide-y divide-border-subtle/50">
+<!-- RÃ¨gle 1.1 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">account_balance_wallet</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">DÃ©blocage des fonds sÃ©questres D+7 marchands (Escrow)</span>
+<span class="font-body-sm text-body-sm text-text-muted">ContrÃ´le des litiges avant mise Ã  disposition sur solde vendeur retirable.</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-card shadow-sm cursor-pointer">
+<input checked="" class="accent-secondary h-4 w-4 rounded" type="checkbox"/>
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">Consulter (Lecture)</span>
+</label>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-high/60 text-text-muted cursor-not-allowed" title="RÃ©servÃ© au SuperAdmin">
+<input class="h-4 w-4 rounded accent-secondary opacity-40" disabled="" type="checkbox"/>
+<span class="font-label-sm text-label-sm font-semibold">Valider / Signature</span>
+<span class="material-symbols-outlined text-[14px] text-error">lock</span>
+</div>
+</div>
+</div>
+<!-- RÃ¨gle 1.2 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">sync_alt</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Rapprochement des passerelles MTN MoMo / Orange Money</span>
+<span class="font-body-sm text-body-sm text-text-muted">Audit des transactions API brutes, Ã©carts de centimes et remboursements rejetÃ©s.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded bg-success/10 text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Lecture Active
+                  </span>
+<span class="px-2 py-0.5 rounded bg-success/10 text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">file_download</span> Export ChiffrÃ©
+                  </span>
+</div>
+</div>
+<!-- RÃ¨gle 1.3 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">account_balance</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Visualisation des soldes rÃ©els des comptes bancaires institutionnels (UBA &amp; Afriland)</span>
+<span class="font-body-sm text-body-sm text-text-muted">AperÃ§u en lecture seule sans facultÃ© de virement externe.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+                    Lecture Seule (Masquage IBAN complet)
+                  </span>
+</div>
+</div>
+<!-- RÃ¨gle 1.4 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">receipt_long</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Export des relevÃ©s consolidÃ©s et Grand Livre des commissions</span>
+<span class="font-body-sm text-body-sm text-text-muted">GÃ©nÃ©ration d'archives PDF/Excel sÃ©curisÃ©es avec filigrane matricule.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-card after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-card after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">ActivÃ© (Traceur IP)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- MODULE 2 : Caisses EspÃ¨ces COD & Hubs Logistiques -->
+<div class="rounded-xl bg-surface-page p-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-3 bg-surface-card/80 -mx-4 -mt-4 p-3 rounded-t-xl">
+<div class="flex items-center gap-2.5">
+<span class="flex h-7 w-7 items-center justify-center rounded-md bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold">LOG</span>
+<div>
+<h3 class="font-label-lg text-label-lg font-bold text-text-primary">Caisses EspÃ¨ces COD &amp; Hubs Logistiques</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Paiement Ã  la livraison, caisses de tournÃ©e livreurs et rÃ©conciliation physique</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold rounded-full bg-surface-container px-2.5 py-0.5 text-tertiary">
+                OpÃ©rations Terrain
+              </span>
+</div>
+<div class="flex flex-col divide-y divide-border-subtle/50">
+<!-- RÃ¨gle 2.1 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">point_of_sale</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">ClÃ´ture inopinÃ©e et audit contradictoire de caisse livreur</span>
+<span class="font-body-sm text-body-sm text-text-muted">Forcer le verrouillage de la session livreur pour comptage immÃ©diat sur site.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-success/10 text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> AutorisÃ© (Audit Contradictoire)
+                  </span>
+</div>
+</div>
+<!-- RÃ¨gle 2.2 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">warning</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">DÃ©claration d'Ã©cart d'espÃ¨ces et notification de pÃ©nalitÃ©</span>
+<span class="font-body-sm text-body-sm text-text-muted">Transmission automatique du PV de caisse au service contentieux et RH.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-card after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-card after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">ActivÃ©</span>
+</div>
+</div>
+<!-- RÃ¨gle 2.3 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">local_shipping</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">RÃ©assignation ou modification des tournÃ©es de livraison</span>
+<span class="font-body-sm text-body-sm text-text-muted">InterfÃ©rence dans le routing logistique des colis en transit.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">block</span> Strictement DÃ©sactivÃ©
+                  </span>
+</div>
+</div>
+</div>
+</div>
+<!-- MODULE 3 : Catalogue, Vendeurs & ConformitÃ© ANOR -->
+<div class="rounded-xl bg-surface-page p-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-3 bg-surface-card/80 -mx-4 -mt-4 p-3 rounded-t-xl">
+<div class="flex items-center gap-2.5">
+<span class="flex h-7 w-7 items-center justify-center rounded-md bg-on-secondary-fixed text-surface-card font-label-sm text-label-sm font-bold">CAT</span>
+<div>
+<h3 class="font-label-lg text-label-lg font-bold text-text-primary">Catalogue, Vendeurs &amp; ConformitÃ© Marchande</h3>
+<span class="font-body-sm text-body-sm text-text-muted">AgrÃ©ments marchands, contrefaÃ§on, conformitÃ© ANOR et gel de boutiques</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold rounded-full bg-surface-container px-2.5 py-0.5 text-on-surface">
+                Protection MarchÃ©
+              </span>
+</div>
+<div class="flex flex-col divide-y divide-border-subtle/50">
+<!-- RÃ¨gle 3.1 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Consultation des dossiers d'agrÃ©ment marchands (NIU, RCCM, CNI gÃ©rant)</span>
+<span class="font-body-sm text-body-sm text-text-muted">VÃ©rification de l'authenticitÃ© fiscale des vendeurs certifiÃ©s.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+                    Lecture Seule (Documents certifiÃ©s)
+                  </span>
+</div>
+</div>
+<!-- RÃ¨gle 3.2 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">store_mall_directory</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Suspension conservatoire d'urgence d'une boutique marchande suspecte</span>
+<span class="font-body-sm text-body-sm text-text-muted">Gel temporaire immÃ©diat (max 48h) en cas de suspicion avÃ©rÃ©e d'escroquerie.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-card after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-card after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-sm text-label-sm font-semibold text-text-primary">ActivÃ© (Alerte Fraude)</span>
+</div>
+</div>
+<!-- RÃ¨gle 3.3 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">edit_note</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Modification directe du prix, stock ou contenu d'un produit</span>
+<span class="font-body-sm text-body-sm text-text-muted">Interdiction de manipulation des fiches produits commerciales.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-surface-container text-text-muted font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> VerrouillÃ© (Non autorisÃ©)
+                  </span>
+</div>
+</div>
+</div>
+</div>
+<!-- MODULE 4 : Support Client, Litiges & Remboursements -->
+<div class="rounded-xl bg-surface-page p-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-3 bg-surface-card/80 -mx-4 -mt-4 p-3 rounded-t-xl">
+<div class="flex items-center gap-2.5">
+<span class="flex h-7 w-7 items-center justify-center rounded-md bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">SAV</span>
+<div>
+<h3 class="font-label-lg text-label-lg font-bold text-text-primary">Support Client, Litiges &amp; Remboursements</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Gestion des contestations d'acheteurs et remboursements directs MoMo / OM</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold rounded-full bg-surface-container px-2.5 py-0.5 text-on-surface">
+                Relation Client &amp; Litiges
+              </span>
+</div>
+<div class="flex flex-col divide-y divide-border-subtle/50">
+<!-- RÃ¨gle 4.1 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">currency_exchange</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">DÃ©clenchement d'un remboursement direct acheteur Mobile Money</span>
+<span class="font-body-sm text-body-sm text-text-muted">Plafond strict de validation d'indemnisation sans signature SuperAdmin.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="flex items-center bg-surface-card rounded-lg px-2.5 py-1 shadow-sm">
+<span class="font-label-sm text-label-sm text-text-muted mr-1.5">Plafond :</span>
+<span class="font-label-sm text-label-sm font-bold text-on-secondary-container bg-secondary-fixed px-1.5 py-0.5 rounded">50 000 FCFA</span>
+</div>
+</div>
+</div>
+<!-- RÃ¨gle 4.2 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">chat</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Consultation des conversations WhatsApp / Hotline support</span>
+<span class="font-body-sm text-body-sm text-text-muted">Anonymisation des coordonnÃ©es personnelles conformÃ©ment aux rÃ¨gles RGPD-CEMAC.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+                    Lecture seule anonymisÃ©e
+                  </span>
+</div>
+</div>
+</div>
+</div>
+<!-- MODULE 5 : Administration SystÃ¨me & Logs de SÃ©curitÃ© -->
+<div class="rounded-xl bg-surface-page p-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-3 bg-surface-card/80 -mx-4 -mt-4 p-3 rounded-t-xl">
+<div class="flex items-center gap-2.5">
+<span class="flex h-7 w-7 items-center justify-center rounded-md bg-outline text-on-primary font-label-sm text-label-sm font-bold">SYS</span>
+<div>
+<h3 class="font-label-lg text-label-lg font-bold text-text-primary">Administration SystÃ¨me &amp; SÃ©curitÃ© Plateforme</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Journal d'audit cryptographique et gouvernance des identitÃ©s</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold rounded-full bg-surface-container px-2.5 py-0.5 text-error font-bold">
+                Zone Restreinte
+              </span>
+</div>
+<div class="flex flex-col divide-y divide-border-subtle/50">
+<!-- RÃ¨gle 5.1 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">fingerprint</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Consultation du journal d'audit cryptographique SHA-256</span>
+<span class="font-body-sm text-body-sm text-text-muted">Piste d'audit inaltÃ©rable des connexions, modifications de donnÃ©es et ordres API.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-success/10 text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> ActivÃ© en continu
+                  </span>
+</div>
+</div>
+<!-- RÃ¨gle 5.2 -->
+<div class="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-text-muted text-[18px] mt-0.5">manage_accounts</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">CrÃ©ation, modification ou rÃ©assignation de comptes utilisateurs / RBAC</span>
+<span class="font-body-sm text-body-sm text-text-muted">Pouvoir d'administration des privilÃ¨ges systÃ¨me.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">security</span> Strictement RÃ©servÃ© SuperAdmin
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Colonne LatÃ©rale Droite : Sidebar de ContrÃ´le & Impact (4/12) -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- Widget 1 : Jauge d'Ã©valuation du risque du rÃ´le -->
+<div class="rounded-xl bg-surface-card p-6 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between pb-3 mb-4 bg-surface-page/60 -mx-6 -mt-6 p-4 rounded-t-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-[22px]">analytics</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Indice de Risque du RÃ´le</h3>
+</div>
+<span class="rounded bg-error-container px-2 py-0.5 text-on-error-container font-label-sm text-label-sm font-bold">
+            Ã‰levÃ©
+          </span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display font-bold text-text-primary tracking-tight">68</span>
+<span class="font-label-lg text-label-lg text-text-muted">/ 100</span>
+</div>
+<span class="font-label-md text-label-md text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> AccÃ¨s Flux Nominatifs
+            </span>
+</div>
+<!-- Progress bar bicolore -->
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-gradient-to-r from-warning to-error h-3 rounded-full" style="width: 68%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+            Ce score reflÃ¨te la capacitÃ© de ce profil Ã  consulter des soldes bancaires institutionnels, geler des comptes marchands et ordonner des remboursements jusqu'Ã  50 000 FCFA.
+          </p>
+<!-- RÃ©partition d'impact -->
+<div class="rounded-lg bg-surface-page p-3.5 flex flex-col gap-2">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-text-muted">Exposition FinanciÃ¨re</span>
+<span class="font-bold text-text-primary">Critique (Bancaire &amp; MoMo)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-text-muted">DonnÃ©es Personnelles (CEMAC)</span>
+<span class="font-bold text-warning">Moyen (Anonymisation active)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-text-muted">Impact Infrastructure</span>
+<span class="font-bold text-success">Faible (Aucune Ã©criture BDD)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 2 : Exigences de sÃ©curitÃ© automatiques imposÃ©es -->
+<div class="rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-center gap-2 pb-3 mb-4 bg-surface-page/60 -mx-6 -mt-6 p-4 rounded-t-xl">
+<span class="material-symbols-outlined text-secondary text-[22px]">lock_reset</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Contraintes de SÃ©curitÃ© ImposÃ©es</h3>
+</div>
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-page">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary-fixed text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">password</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Double Authentification (2FA TOTP)</span>
+<span class="font-body-sm text-body-sm text-text-muted">Obligatoire via Google Authenticator ou clÃ© FIDO2 matÃ©rielle. Bypass interdit.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-page">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">DurÃ©e max de session : 4 heures</span>
+<span class="font-body-sm text-body-sm text-text-muted">Verrouillage automatique avec rÃ©-authentification biomÃ©trique aprÃ¨s inactivitÃ© de 15 min.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-page">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-text-primary">Re-saisie de mot de passe</span>
+<span class="font-body-sm text-body-sm text-text-muted">ExigÃ©e pour tout export de Grand Livre ou lot supÃ©rieur Ã  1 000 000 FCFA.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 3 : Collaborateurs Actifs DÃ©tenant ce RÃ´le -->
+<div class="rounded-xl bg-surface-card p-6 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-4 bg-surface-page/60 -mx-6 -mt-6 p-4 rounded-t-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">badge</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Collaborateurs AssignÃ©s (3)</h3>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-text-muted">Hubs CEMAC</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Collaborateur 1 -->
+<div class="p-3 rounded-lg bg-surface-page flex items-center justify-between gap-3 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-label-lg shrink-0">
+                AM
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">Alain Mbarga</span>
+<span class="font-body-sm text-body-sm text-text-muted truncate">Matricule: #LPA-092 â€¢ Douala Bassa</span>
+</div>
+</div>
+<span class="flex h-2.5 w-2.5 rounded-full bg-success shrink-0" title="En service actif"></span>
+</div>
+<!-- Collaborateur 2 -->
+<div class="p-3 rounded-lg bg-surface-page flex items-center justify-between gap-3 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold text-label-lg shrink-0">
+                CF
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">CÃ©lestin Foko</span>
+<span class="font-body-sm text-body-sm text-text-muted truncate">Matricule: #LPA-144 â€¢ YaoundÃ© Mvan</span>
+</div>
+</div>
+<span class="flex h-2.5 w-2.5 rounded-full bg-success shrink-0" title="En service actif"></span>
+</div>
+<!-- Collaborateur 3 -->
+<div class="p-3 rounded-lg bg-surface-page flex items-center justify-between gap-3 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-label-lg shrink-0">
+                SN
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-text-primary truncate">Sandrine Ndedi</span>
+<span class="font-body-sm text-body-sm text-text-muted truncate">Matricule: #LPA-188 â€¢ Bonanjo SiÃ¨ge</span>
+</div>
+</div>
+<span class="flex h-2.5 w-2.5 rounded-full bg-warning shrink-0" title="En congÃ© / Session suspendue"></span>
+</div>
+<button class="w-full mt-2 py-2.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Assigner un nouveau collaborateur</span>
+</button>
+</div>
+</div>
+<!-- Widget 4 : BanniÃ¨re d'IntÃ©gritÃ© Cryptographique -->
+<div class="rounded-xl bg-surface-container-low p-4 shadow-sm flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px] mt-0.5">verified</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-bold text-text-primary">Garantie d'ImmutabilitÃ© SHA-256</span>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+            Chaque modification de ce rÃ´le est enregistrÃ©e dans le grand livre de conformitÃ© signÃ© avec la clÃ© privÃ©e de Dr. Marc EwandÃ©.
+          </p>
+<span class="font-mono text-[10px] text-text-muted mt-1 break-all bg-surface-card px-2 py-1 rounded">
+            HASH: 4f8a3c...b912e7 (SignÃ© par SuperAdmin)
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Toast pour Sauvegarde Micro-interaction -->
+<div class="fixed bottom-6 right-6 hidden transform translate-y-4 transition-all duration-300 z-50 rounded-xl bg-text-primary text-surface-card px-5 py-3.5 shadow-xl flex items-center gap-3" id="save-toast">
+<span class="material-symbols-outlined text-success text-[24px]">task_alt</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold">RÃ´le RBAC v2.1 mis Ã  jour avec succÃ¨s</span>
+<span class="font-body-sm text-body-sm text-text-muted">PropagÃ© instantanÃ©ment sur les sessions actives de YaoundÃ© &amp; Douala.</span>
+</div>
+</div>
+<script>
+    (function() {
+      const saveBtn = document.getElementById('btn-save-role');
+      const toast = document.getElementById('save-toast');
+
+      if (saveBtn && toast) {
+        saveBtn.addEventListener('click', function() {
+          saveBtn.classList.add('opacity-75', 'cursor-wait');
+          const originalText = saveBtn.innerHTML;
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Signature cryptographique...</span>';
+
+          setTimeout(function() {
+            saveBtn.innerHTML = originalText;
+            saveBtn.classList.remove('opacity-75', 'cursor-wait');
+            
+            toast.classList.remove('hidden');
+            setTimeout(function() {
+              toast.classList.remove('translate-y-4');
+              toast.classList.add('translate-y-0');
+            }, 10);
+
+            setTimeout(function() {
+              toast.classList.add('translate-y-4');
+              setTimeout(function() {
+                toast.classList.add('hidden');
+              }, 300);
+            }, 4000);
+          }, 900);
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>
+

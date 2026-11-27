@@ -93,7 +93,7 @@ export function DailySpecialsSection({
   return (
     <section
       aria-labelledby="daily-specials-heading"
-      className="max-w-[1360px] mx-auto px-3 sm:px-4"
+      className="w-full min-w-0 px-3 sm:px-4"
     >
       <div className="ice-surface rounded-3xl p-4 sm:p-6 space-y-5">
         {/* Header Bar */}

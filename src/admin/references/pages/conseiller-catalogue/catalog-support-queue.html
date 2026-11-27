@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#e5eeff","surface-variant":"#d3e4fe","on-tertiary":"#ffffff","text-muted":"#64748B","surface":"#f8f9ff","on-primary-fixed":"#251a00","on-background":"#0b1c30","tertiary-fixed-dim":"#c2c1ff","outline":"#817662","surface-container-highest":"#d3e4fe","tertiary-container":"#c1c0ff","error":"#ba1a1a","surface-tint":"#785900","secondary-fixed-dim":"#d0bcff","on-error-container":"#93000a","surface-bright":"#f8f9ff","on-tertiary-fixed":"#110e57","secondary":"#684dad","border-subtle":"#E2E8F0","primary":"#785900","on-secondary":"#ffffff","on-error":"#ffffff","on-secondary-container":"#462989","surface-container-high":"#dce9ff","on-primary-fixed-variant":"#5b4300","text-primary":"#111827","on-tertiary-container":"#4a4a90","warning":"#F59E0B","on-primary-container":"#694e00","success":"#10B981","primary-fixed-dim":"#f5bf39","outline-variant":"#d3c5ae","error-container":"#ffdad6","background":"#f8f9ff","tertiary-fixed":"#e2dfff","primary-container":"#f4be38","primary-fixed":"#ffdf9d","secondary-container":"#b498fe","on-surface":"#0b1c30","on-secondary-fixed-variant":"#503493","inverse-primary":"#f5bf39","on-tertiary-fixed-variant":"#3f3f84","secondary-fixed":"#e9ddff","tertiary":"#57579e","inverse-on-surface":"#eaf1ff","surface-card":"#FFFFFF","on-secondary-fixed":"#23005c","on-surface-variant":"#4f4634","surface-dim":"#cbdbf5","surface-container-lowest":"#ffffff","surface-page":"#F8F9FD","surface-container-low":"#eff4ff","on-primary":"#ffffff","danger":"#EF4444","inverse-surface":"#213145"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem",margin:"2rem",gutter:"1.25rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem","gutter-mobile":"0.75rem","margin-mobile":"1rem"},fontFamily:{"headline-sm":["Inter"],"label-sm":["Inter"],display:["Inter"],"label-lg":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"metric-val":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"]},fontSize:{"headline-sm":["16px",{lineHeight:"24px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"600"}],display:["36px",{lineHeight:"44px",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["22px",{lineHeight:"28px",fontWeight:"700"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"metric-val":["24px",{lineHeight:"32px",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><a href="/admin" style="position:fixed;top:14px;right:16px;z-index:99999;padding:10px 14px;border-radius:999px;background:#111827;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.25)">← Retour au portail Lorena</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-card z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-surface shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><span class="material-symbols-outlined text-[20px]">shopping_bag</span></div><div class="flex flex-col"><span class="font-label-lg text-label-lg text-on-surface tracking-tight leading-none uppercase">LORENA</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider leading-none mt-1">BACK-OFFICE</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Navigation Principale</div><nav class="flex flex-col gap-1 mt-1" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg shadow-[0_1px_3px_rgba(17,24,39,0.04)]"><a aria-current="page" class="flex items-center justify-between px-space-sm py-2 transition-all bg-primary-container text-on-surface font-bold rounded-lg shadow-[0_1px_3px_rgba(17,24,39,0.04)]" data-path="tableau-de-bord-conseiller" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Tableau de bord</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="moderation-catalogue" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>ModÃ©ration Catalogue</span></div><span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed-dim text-on-primary-container">8</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="tickets-support-client" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">support_agent</span><span>Tickets &amp; Support</span></div><span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">5</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="prise-de-commande-assistee" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span>Commande AssistÃ©e</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="promotions-bannieres-pub" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">campaign</span><span>Promotions &amp; BanniÃ¨res</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="retours-reclamations-sav" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">assignment_return</span><span>Retours &amp; SAV</span></div></a></nav></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Outils Terrain</div><div class="flex flex-col gap-1 mt-1"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="whatsapp-business-direct" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-success">chat</span><span>WhatsApp Direct</span></div><span class="w-2 h-2 rounded-full bg-success"></span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="detection-anomalies-prix" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-warning">price_change</span><span>Anomalies Prix</span></div><span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-warning/20 text-on-surface">Alerte</span></a></div></div></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-card shadow-[0_1px_3px_rgba(17,24,39,0.04)] mb-space-sm"><div class="flex items-center gap-space-xs text-text-muted font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">call</span><span>Hotline Interne Support</span></div><div class="font-label-md text-label-md text-on-surface mt-0.5 font-bold tracking-tight">+237 670 00 23 44</div></div><div class="flex items-center justify-between px-space-xs"><a class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="parametres-systeme" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>ParamÃ¨tres</span></a><a class="flex items-center gap-1 text-danger hover:opacity-80 font-label-md text-label-md transition-opacity" data-path="deconnexion" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Quitter</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-card/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface hidden xl:inline">CONSEILLER &amp; CATALOGUE</span><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-success"></span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hub Douala â€¢ En ligne</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-tertiary-container" placeholder="Rechercher ticket, client, produit, commande..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 bg-surface-container-low px-2 py-1 rounded-lg"><span class="font-label-md text-label-md font-bold text-on-surface">FR</span><span class="text-text-muted text-label-sm">/</span><span class="font-label-md text-label-md text-text-muted hover:text-on-surface cursor-pointer">EN</span><span class="w-px h-3 bg-outline-variant mx-1"></span><span class="font-label-sm text-label-sm font-bold text-on-surface">FCFA</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-card"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-md text-label-md text-on-surface leading-tight font-bold">AÃ¯cha Bello</span><span class="font-label-sm text-label-sm text-text-muted leading-tight">ConseillÃ¨re &amp; ModÃ©ratrice</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-pointer">arrow_drop_down</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-lg py-space-lg"><div class="w-full"><div class="flex flex-col w-full gap-space-lg">
+<!-- Header Action Bar & Operator Meta -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Bonjour AÃ¯cha ðŸ‘‹</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          Shift Actif (08h00 - 17h00) â€¢ Hub Douala Akwa
+        </span>
+</div>
+<p class="font-body-md text-body-md text-text-muted">
+        Tour de contrÃ´le Service Client &amp; ModÃ©ration Catalogue Lorena Marketplace (Cameroun)
+      </p>
+</div>
+<!-- Quick CTAs -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="h-10 px-4 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-surface font-label-lg text-label-lg font-bold flex items-center gap-2 shadow-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Nouvelle Commande AssistÃ©e</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg font-bold flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px] text-secondary">fact_check</span>
+<span>Valider fiches (8)</span>
+</button>
+<button class="h-10 px-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-text-muted hover:text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+<span>Campagne Promo</span>
+</button>
+</div>
+</div>
+<!-- KPI Metrics Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-secondary-fixed/40 rounded-full blur-xl group-hover:scale-125 transition-transform"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Catalogue en Attente</span>
+<span class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val text-on-surface">8</span>
+<span class="font-label-sm text-label-sm font-semibold px-2 py-0.5 rounded-full bg-error-container text-on-error-container">4 ANOR</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">2 alertes anomalies prix dÃ©tectÃ©es</p>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 62%;"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-primary-fixed/50 rounded-full blur-xl group-hover:scale-125 transition-transform"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Tickets Support Ouverts</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val text-on-surface">14</span>
+<span class="font-label-sm text-label-sm font-medium text-success flex items-center">
+<span class="material-symbols-outlined text-[14px]">timer</span> 12 min moy.
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">SLA respectÃ© (Seuil max : 20 min)</p>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-success h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-surface-container-high rounded-full blur-xl group-hover:scale-125 transition-transform"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Commandes AssistÃ©es (Auj.)</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val text-on-surface">32</span>
+<span class="font-label-sm text-label-sm text-text-muted">commandes</span>
+</div>
+<div class="font-label-md text-label-md font-bold text-on-surface mt-1">
+          1 845 000 <span class="text-text-muted font-normal">FCFA</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span>65% via WhatsApp â€¢ 35% Appel direct</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-primary-fixed/40 rounded-full blur-xl group-hover:scale-125 transition-transform"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">RÃ©solution 1er Contact</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-success">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val text-metric-val text-on-surface">94.2%</span>
+<span class="font-label-sm text-label-sm font-semibold text-success flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +3.1%
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">ComparÃ© Ã  la semaine prÃ©cÃ©dente</p>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 94%;"></div>
+</div>
+</div>
+</div>
+<!-- 2-Column Main Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT 70% (8 cols on lg) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Moderation Queue -->
+<section class="bg-surface-card rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">File de ModÃ©ration Prioritaire</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Catalogue marchands partenaires CEMAC en attente d'approbation</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">Tous (8)</button>
+<button class="px-2.5 py-1 rounded-md text-text-muted hover:bg-surface-container font-label-sm text-label-sm">Urgents (4)</button>
+<button class="px-2.5 py-1 rounded-md text-text-muted hover:bg-surface-container font-label-sm text-label-sm">Ã‰lectro (3)</button>
+</div>
+</div>
+<!-- Product Cards Stack -->
+<div class="flex flex-col p-space-md gap-space-md">
+<!-- Item 1: High Alert -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col md:flex-row gap-space-md items-start md:items-center justify-between">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Portable solar power station 800W black metal case with solar panel connector studio packshot Cameroon market" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsOQrV5YhN0ytAWUGVMKFQ1iQ6T61wsMRuJkw6TCgUXjgSW-hkAEpfKiAMCHvpgzFfnMEO8oJ9u2E1Ai_r0Ax0Ujzlq7a_9CuMN2P7gXxHJxv5IajrsfDnu-3bytyNuZmlUkY17SszF89fgqMJk4SdbfLPM1h-7gIECgLFVgLRP30gHnkzqIWdqKk_iT9upKP20pXbeYM3qIFDge_JJhkVYrrTtNYEtwH7grTruxSc"/>
+<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded font-label-sm text-label-sm font-bold bg-error text-on-error">ALERTE</span>
+</div>
+<div class="min-w-0 flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface truncate">GÃ©nÃ©rateur Solaire 800W / 296Wh</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-warning/20 text-on-surface font-semibold">RÃ¨gle RG-03</span>
+</div>
+<div class="font-body-sm text-body-sm text-text-muted flex items-center gap-3 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">storefront</span> Solaire Plus Douala</span>
+<span>â€¢</span>
+<span>RÃ©f: SOL-800-CM</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">85 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container/60 px-2 py-0.5 rounded font-medium">Prix -40% sous la moyenne (MÃ©diane: 142 000 FCFA)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+<button class="h-9 px-3 rounded-lg bg-surface-card hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                Examiner
+              </button>
+<button class="h-9 px-3 rounded-lg bg-error-container hover:bg-error/20 text-on-error-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">block</span>
+                Rejeter
+              </button>
+<button class="h-9 px-3 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-surface font-label-md text-label-md font-bold transition-colors">
+                Forcer
+              </button>
+</div>
+</div>
+<!-- Item 2: Missing Spec -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col md:flex-row gap-space-md items-start md:items-center justify-between">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern Samsung curved 65 inch television screen displaying vibrant 4K wallpaper e-commerce packshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVf6MOV2EM_xr0veo4JIaY6OrFocPNiD5PFkv7Kzn24fNLEzBpMkQHHhRkvzEFQ_RfudNNFvi-o3MEJEEWWMPA-oCBnimyND18UG6WNnHPH9PycYnlKSgRmvIhSjrZ20jXMOEFemJ8JUPi_RAG-_bJLTOkF9DQwrxrZ2G-lIbU07jT8EINXJ2jdL4ckHHgQUO9r0p-6E8WjsOspg4Df_CX6j2TF4qLwX7UjHFOi1PH"/>
+<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded font-label-sm text-label-sm font-bold bg-warning text-on-primary-fixed">ANOR</span>
+</div>
+<div class="min-w-0 flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface truncate">Smart TV Samsung 65'' UHD 4K Curved Series 7</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">Ã‰lectro</span>
+</div>
+<div class="font-body-sm text-body-sm text-text-muted flex items-center gap-3 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">storefront</span> Akwa Electro SARL</span>
+<span>â€¢</span>
+<span>Douala Blvd LibertÃ©</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">420 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-card px-2 py-0.5 rounded">Garantie 1 an non uploadÃ©e</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+<button class="h-9 px-3 rounded-lg bg-surface-card hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                Examiner
+              </button>
+<button class="h-9 px-3 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-surface font-label-md text-label-md font-bold transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+                Approuver
+              </button>
+</div>
+</div>
+<!-- Item 3: Direct Approve -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col md:flex-row gap-space-md items-start md:items-center justify-between">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Carton bundle of Diamaor refined palm oil bottles 5 liters clean grocery packshot Cameroon consumer goods" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBESELHKfU49p1yL2vUX7QeBqLC3R9N3Qsb_EzTc-qzDcvJGA63zMNo6HrdLAZyClLHHjcZ_hIomxlpjunZ8r7fzbgb0ApcPMOxBYKD90E5iG13mUvEWXIwhBKUUDMgZk8n24zNGAqkeN60DEGFX1LSsLtK9DWY3ocCAWTUQg6sYG56j6iFxMBNKEq_uGvS4s4C1cQLrbEGOIweDJ5oHJG1BIWBK0GzYOhqqkvbh4FE"/>
+<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded font-label-sm text-label-sm font-bold bg-success text-on-tertiary">CONFORME</span>
+</div>
+<div class="min-w-0 flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg font-bold text-on-surface truncate">Huile de Palme RaffinÃ©e Diamaor 5L x4 (Carton)</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-success/15 text-success font-semibold">Agro-alimentaire</span>
+</div>
+<div class="font-body-sm text-body-sm text-text-muted flex items-center gap-3 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">storefront</span> MarchÃ© Central YaoundÃ© DÃ©pot A</span>
+<span>â€¢</span>
+<span>Stock: 80 cartons</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">28 500 FCFA</span>
+<span class="font-label-sm text-label-sm text-success bg-surface-card px-2 py-0.5 rounded font-medium">Prix marchÃ© alignÃ©</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+<button class="h-9 px-4 rounded-lg bg-success text-on-tertiary font-label-md text-label-md font-bold hover:opacity-90 transition-opacity flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+                Approuver Direct
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Assisted Orders Feed -->
+<section class="bg-surface-card rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">DerniÃ¨res Commandes AssistÃ©es</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Commandes saisies par le support pour les clients WhatsApp &amp; TÃ©lÃ©phone</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Aujourd'hui (Douala â€¢ YaoundÃ© â€¢ Ouest)</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low font-label-sm text-label-sm uppercase tracking-wider text-text-muted">
+<tr>
+<th class="py-3 px-4">Client &amp; Contact</th>
+<th class="py-3 px-4">Localisation</th>
+<th class="py-3 px-4">Panier d'articles</th>
+<th class="py-3 px-4">Montant</th>
+<th class="py-3 px-4">Paiement</th>
+<th class="py-3 px-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-transparent">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Suzanne Mengue</span>
+<span class="text-text-muted font-label-sm text-label-sm">+237 699 44 12 80</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-text-muted">location_on</span>
+<span>YaoundÃ©, Bastos</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-medium truncate max-w-xs block">1x CongÃ©lateur Hisense 200L + 1x RÃ©gulateur</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">189 000 FCFA</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-warning/20 text-on-surface font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+                    MTN MoMo
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="DÃ©tails de la commande">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Dr. Pierre Talla</span>
+<span class="text-text-muted font-label-sm text-label-sm">+237 675 88 01 22</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-text-muted">location_on</span>
+<span>Douala, Bonamoussadi</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-medium truncate max-w-xs block">2x Ventilateurs Rechargeables Solaires 16''</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">64 000 FCFA</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Orange Money
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="DÃ©tails de la commande">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">BÃ©atrice Ebogo</span>
+<span class="text-text-muted font-label-sm text-label-sm">+237 691 03 54 11</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-text-muted">location_on</span>
+<span>Douala, Makepe BM</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-medium truncate max-w-xs block">Pack Ã‰picerie Mensuelle (Riz 25kg, Huile, Savon)</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">52 500 FCFA</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span>
+                    Cash Ã  livraison
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="DÃ©tails de la commande">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- RIGHT 30% (4 cols on lg) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- WhatsApp Live Console -->
+<section class="bg-surface-card rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-success animate-ping"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">WhatsApp Client Direct</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold px-2 py-0.5 rounded-full bg-success/20 text-success">3 en attente</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Chat Item 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Paul M. (Akwa)</span>
+<span class="font-label-sm text-label-sm text-text-muted">Il y a 2m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+              â€œMon colis #LOR-24892 arrive Ã  quelle heure au carrefour idÃ©al ?â€
+            </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-secondary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">two_wheeler</span> Livreur en transit
+              </span>
+<button class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold hover:opacity-95">
+                Localiser
+              </button>
+</div>
+</div>
+<!-- Chat Item 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Maman Chantal (YaoundÃ©)</span>
+<span class="font-label-sm text-label-sm text-text-muted">Il y a 6m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+              â€œJe veux commander le congÃ©lateur Hisense 200L, vous livrez Ã  Nsam ?â€
+            </p>
+<div class="flex items-center justify-end pt-1">
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-surface font-label-sm text-label-sm font-bold hover:bg-primary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add_shopping_cart</span>
+                CrÃ©er Commande
+              </button>
+</div>
+</div>
+<!-- Chat Item 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Boris K. (Bafoussam)</span>
+<span class="font-label-sm text-label-sm text-text-muted">Il y a 14m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+              â€œEst-ce que le paiement Orange Money passe Ã  l'agence Finexs ?â€
+            </p>
+<div class="flex items-center justify-end pt-1">
+<button class="px-2.5 py-1 rounded bg-surface-card text-on-surface font-label-sm text-label-sm font-medium hover:bg-surface-container-high shadow-sm">
+                RÃ©pondre en 1-clic
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Price & Compliance Anomalies Alert Box -->
+<section class="bg-primary-fixed/30 rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm text-on-surface">
+<span class="material-symbols-outlined text-warning text-[24px]">warning</span>
+<h3 class="font-headline-sm text-headline-sm">RÃ¨gle CAT-12 : Anomalies Prix</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          2 fiches bloquÃ©es par le filtre automatique aujourd'hui pour variation supÃ©rieure Ã  35% sans justification fournisseur.
+        </p>
+<div class="bg-surface-card/90 rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Groupe Ã‰lectrogÃ¨ne Kipor 5kVA</span>
+<span class="font-label-sm text-label-sm text-error">Prix saisi: 15 000 FCFA (Erreur de zÃ©ro probable)</span>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container-high">
+            Corriger
+          </button>
+</div>
+</section>
+<!-- Active Promotions & Hero Banners -->
+<section class="bg-surface-card rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">view_carousel</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Campagne en Vitrine</h3>
+</div>
+<a class="font-label-sm text-label-sm font-bold text-secondary hover:underline" href="#">Modifier</a>
+</div>
+<!-- Banner Card Preview -->
+<div class="relative rounded-lg overflow-hidden bg-on-surface h-36 flex flex-col justify-end p-space-md text-surface shadow-md">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Vibrant commercial promo banner displaying consumer appliances electronics discounts warm lighting African e-commerce" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyE4E1Kl3kw9RLKuFh8pF-Q97lIW6CrBO3mu-UEcCXFvNsAAimDyodizVGYH2DpQucgR8mAJzM1Lre0faUlVVlVKa4RocVqHYN5_rhQ_T1ZHDM0CuzzwjSkmcLzZReN6UDtgKBOoLewstU9A4z7OvzWe4LJNITDnYK6WKO7mEchq1MQd5zPIJt6p1oQnhZoY8VKVRQmk-jwqglhn1qm4mM5PGxgivHy9GRGnxPfgrQ"/>
+<div class="relative z-20 flex flex-col">
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-surface font-label-sm text-label-sm font-bold w-fit mb-1">
+              Jusqu'Ã  -25%
+            </span>
+<h4 class="font-label-lg text-label-lg font-bold text-surface drop-shadow-sm">Promo Ã‰lectro Douala &amp; YaoundÃ©</h4>
+<div class="flex items-center gap-2 mt-1 text-surface/80 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Expire dans 2j 14h</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-text-muted font-body-sm text-body-sm pt-1">
+<span>Taux de clic (CTR): <strong class="text-on-surface">6.8%</strong></span>
+<span>Ventes gÃ©nÃ©rÃ©es: <strong class="text-on-surface">4.2M FCFA</strong></span>
+</div>
+</section>
+</div>
+</div>
+</div></div></main></div></body></html>
+
