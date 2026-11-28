@@ -33,6 +33,9 @@ import { SellerProductFormPage } from '../vendeur/productForm';
 import { SellerOrdersPage } from '../vendeur/orders';
 import { SellerStockPage } from '../vendeur/stock';
 import { SellerStatementsPage } from '../vendeur/statements';
+import { SellerApplicationPage, SellerDisputesPage, SellerMarketplaceTermsPage, SellerStorePage } from '../vendeur/marketplace';
+import { ContentManagementPage } from '../comptable et administration/content';
+import { ReportsPage } from '../comptable et administration/reports';
 
 export interface WorkspacePage extends WorkspaceNavItem {
   render: (onNavigate: (pageId: string) => void) => ReactNode;
@@ -55,6 +58,8 @@ const allPages: WorkspacePage[] = [
   page('accountant-audit', 'Journal d’audit · lecture', 'Administration', 'audit', () => <AccountantAuditPage />),
   page('security', 'Sécurité & incidents', 'Administration', 'security', () => <SecurityPage />),
   page('settings', 'Paramètres généraux', 'Administration', 'settings', () => <SettingsPage />),
+  page('admin-content', 'Contenus de la boutique', 'Contenus', 'campaigns', () => <ContentManagementPage />),
+  page('admin-reports', 'Rapports & exports', 'Pilotage', 'finance', () => <ReportsPage />),
 
   dashboard('advisor-home', 'Vue générale', 'Pilotage', (onNavigate) => <AdvisorDashboard onNavigate={onNavigate} />),
   page('support', 'Support client', 'Service client', 'support', () => <SupportPage />),
@@ -81,7 +86,11 @@ const allPages: WorkspacePage[] = [
   page('seller-create', 'Créer une fiche produit', 'Ma boutique', 'products', () => <SellerProductFormPage />),
   page('seller-orders', 'Mes sous-commandes', 'Ventes', 'orders', () => <SellerOrdersPage />),
   page('seller-stock', 'Mon stock', 'Ma boutique', 'inventory', () => <SellerStockPage />),
+  page('seller-store', 'Boutique publique', 'Ma boutique', 'seller', () => <SellerStorePage />),
+  page('seller-application', 'Adhésion & contrat', 'Compte vendeur', 'audit', () => <SellerApplicationPage />),
+  page('seller-marketplace', 'Conditions & panier', 'Ventes', 'orders', () => <SellerMarketplaceTermsPage />),
   page('seller-statements', 'Relevés & reversements', 'Finance vendeur', 'statements', () => <SellerStatementsPage />),
+  page('seller-disputes', 'Litiges & statut', 'Compte vendeur', 'security', () => <SellerDisputesPage />),
 ];
 
 const pageIdsByRole: Record<AdminRole, string[]> = {
@@ -90,7 +99,7 @@ const pageIdsByRole: Record<AdminRole, string[]> = {
   advisor: ['advisor-home', 'support', 'assisted-orders', 'catalogue', 'campaigns', 'campaign-create', 'reviews-returns'],
   logistics: ['logistics-home', 'inventory', 'movements', 'shipments', 'returns-logistics', 'partner-sellers'],
   courier: ['courier-home', 'route', 'proof', 'cash'],
-  seller: ['seller-home', 'seller-products', 'seller-create', 'seller-orders', 'seller-stock', 'seller-statements'],
+  seller: ['seller-home', 'seller-application', 'seller-store', 'seller-products', 'seller-create', 'seller-stock', 'seller-orders', 'seller-marketplace', 'seller-statements', 'seller-disputes'],
 };
 
 export function getWorkspacePages(role: AdminRole): WorkspacePage[] {

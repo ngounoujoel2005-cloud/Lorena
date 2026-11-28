@@ -82,7 +82,7 @@ export function OperationListPage({ config }: { config: OperationPageConfig }) {
   const removeRow = (rowId: string) => setRows((current) => current.filter((row) => row.id !== rowId));
 
   const exportRows = () => {
-    const header = ['RÃ©fÃ©rence', 'Nom', 'Statut', 'Montant', 'Note'];
+    const header = ['Référence', 'Nom', 'Statut', 'Montant', 'Note'];
     const lines = rows.map((row) => [row.reference, row.title, row.status, row.amount ?? '', row.note ?? '']);
     const csv = [header, ...lines].map((line) => line.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(';')).join('\n');
     const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));

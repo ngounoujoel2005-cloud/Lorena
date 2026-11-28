@@ -4,7 +4,7 @@ import { PageHeading } from '../shared/adminPages';
 import { ROLE_LABELS, type AdminRole } from '../shared/adminTypes';
 
 const PERMISSIONS_KEY = 'lorena-demo-admin-permissions';
-const modules = ['Catalogue', 'Stocks', 'Commandes', 'Paiements', 'Livraisons', 'Retours & SAV', 'Promotions', 'Utilisateurs', 'Reversements', 'Audit'];
+const modules = ['Catalogue', 'Stocks', 'Commandes', 'Paiements', 'Livraisons', 'Retours & SAV', 'Promotions', 'Utilisateurs', 'Reversements', 'Support', 'Contenus & FAQ', 'Paramètres', 'Rapports', 'Audit'];
 type Access = { read: boolean; write: boolean; validate: boolean };
 type Matrix = Record<AdminRole, Record<string, Access>>;
 

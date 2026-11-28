@@ -362,27 +362,6 @@ export function ProductDetailScreen({
                 : 'hover:border-[#A084E8] cursor-zoom-in'
             }`}
           >
-            {product.discountPct && (
-              <span className="glass-pill-gold absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-[#000000] font-display text-xs font-extrabold pointer-events-none">
-                -{product.discountPct} %
-              </span>
-            )}
-            <span
-              className={`absolute bottom-3 right-3 z-10 px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 pointer-events-none transition-colors ${
-                zoomed
-                  ? 'glass-pill-cta text-white'
-                  : 'glass-pill-black text-white'
-              }`}
-            >
-              <ZoomIn className="w-3.5 h-3.5 text-[#F4BE38]" aria-hidden="true" />
-              <span>
-                {zoomed
-                  ? 'Zoom 2.2×'
-                  : locale === 'fr'
-                  ? 'Survolez pour zoomer'
-                  : 'Hover to zoom'}
-              </span>
-            </span>
             <div
               className={`w-full h-full flex items-center justify-center transition-transform duration-150 ease-out will-change-transform ${
                 ZOOM_ORIGINS[zoomZone.row][zoomZone.col]
