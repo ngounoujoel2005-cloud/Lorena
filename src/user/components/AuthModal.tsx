@@ -225,7 +225,7 @@ export function AuthModal({
               <div className="ice-product-trap w-20 h-20 rounded-[24px] flex items-center justify-center p-2.5">
                 {!logoFailed ? (
                   <img
-                    src="/assets/aistudio/lorena-logo-noir-transparent_36764768.png"
+                    src="/assets/aistudio/lorena-logo-noir-transparent.png"
                     alt="Lorena Market"
                     onError={() => setLogoFailed(true)}
                     className="w-full h-auto object-contain relative z-10"

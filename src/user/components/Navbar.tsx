@@ -428,7 +428,7 @@ export function Navbar({
             >
               {!logoFailed ? (
                 <img
-                  src="/assets/aistudio/lorena-logo-noir-transparent_36764768.png"
+                  src="/assets/aistudio/lorena-logo-noir-transparent.png"
                   alt="Lorena Market"
                   onError={() => setLogoFailed(true)}
                   className="h-6 sm:h-8 w-auto object-contain"

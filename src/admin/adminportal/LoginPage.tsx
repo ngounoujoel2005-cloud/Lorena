@@ -1,12 +1,13 @@
 import { FormEvent, useState } from 'react';
 import { ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, ShieldCheck, Store } from 'lucide-react';
-import { DEMO_ACCOUNTS, type DemoAccount } from './demoAccounts';
+import { getDemoAccounts, type DemoAccount } from './demoAccounts';
 
 interface LoginPageProps {
   onSignIn: (account: DemoAccount) => void;
 }
 
 export function LoginPage({ onSignIn }: LoginPageProps) {
+  const demoAccounts = getDemoAccounts();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -15,7 +16,7 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const account = DEMO_ACCOUNTS.find(
+    const account = demoAccounts.find(
       (candidate) =>
         candidate.email.toLowerCase() === email.trim().toLowerCase() &&
         candidate.password === password
@@ -40,8 +41,8 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
         <div className="absolute -right-32 -top-32 h-[480px] w-[480px] rounded-full bg-indigo-500/20 blur-3xl" />
         <div className="absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-[#f4be38]/15 blur-3xl" />
         <a href="/" className="relative inline-flex w-fit items-center gap-3" aria-label="Retour à la boutique Lorena">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#f4be38] text-xl font-black text-slate-950">L</span>
-          <span><strong className="block text-sm tracking-[.2em]">LORENA</strong><small className="text-xs text-white/55">Market · Cameroun</small></span>
+          <img src="/assets/aistudio/lorena-logo-noir-transparent.png" alt="Lorena Market" className="h-12 w-auto object-contain" />
+          <span><strong className="block text-sm tracking-[.2em]">Lorena Market</strong><small className="text-xs text-white/55">Cameroun</small></span>
         </a>
 
         <div className="relative max-w-2xl py-12">
@@ -88,7 +89,7 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
             </button>
             {showDemoAccounts && (
               <div className="mt-4 space-y-2">
-                {DEMO_ACCOUNTS.map((account) => (
+                {demoAccounts.map((account) => (
                   <button key={account.role} type="button" onClick={() => fillDemoAccount(account)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-left transition hover:border-indigo-200 hover:bg-indigo-50">
                     <span className="min-w-0"><span className="block truncate text-[11px] font-bold text-slate-800">{account.name}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500">{account.email}</span></span>
                     <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[9px] font-bold text-indigo-700 ring-1 ring-slate-200">Utiliser</span>

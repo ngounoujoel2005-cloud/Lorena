@@ -11,6 +11,8 @@ export interface AdminSession {
   name: string;
   role: AdminRole;
   signedInAt: string;
+  phone?: string;
+  address?: string;
 }
 
 export interface WorkRow {

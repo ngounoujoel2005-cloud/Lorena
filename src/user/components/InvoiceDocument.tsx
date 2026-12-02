@@ -20,7 +20,7 @@ interface InvoiceDocumentProps {
 }
 
 const LETTERHEAD_BG_PATH = '/assets/aistudio/entete_lorena_bg.png';
-const LORENA_LOGO_PATH = '/assets/aistudio/lorena-logo-noir-transparent_36764768.png';
+const LORENA_LOGO_PATH = '/assets/aistudio/lorena-logo-noir-transparent.png';
 
 export function InvoiceDocument({
   order,

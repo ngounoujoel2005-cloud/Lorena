@@ -1,60 +1,97 @@
-import { FormEvent, useEffect, useState } from 'react';
-import { Check, CircleAlert, MapPin, PackageCheck } from 'lucide-react';
-import { MetricCards, PageHeading } from '../shared/adminPages';
-import type { WorkRow } from '../shared/adminTypes';
+import { useState } from 'react';
+import { AlertTriangle, Check } from 'lucide-react';
+import { updateMarketplaceDemo, type SharedDelivery, type SharedOrder } from '../shared/marketplaceDemoStore';
 
-const PROOF_KEY = 'lorena-demo-courier-proof';
-const demoMissions: WorkRow[] = [
-  { id: 'dp1', title: 'Paul M. · Smartphone Infinix Note 30', reference: 'LIV-2408', status: 'À livrer', amount: 189900, note: 'Akwa · code de remise requis' },
-  { id: 'dp2', title: 'Dr Henriette E. · Réfrigérateur', reference: 'LIV-2407', status: 'En route', amount: 325000, note: 'Bonanjo · remise avec signature' },
-  { id: 'dp3', title: 'Cabinet Me Noah · Accessoires', reference: 'LIV-2406', status: 'À livrer', amount: 0, note: 'Deido · paiement confirmé en ligne' },
-];
+type MissionOutcome = 'Livré' | 'Échec';
+const failureReasons = ['Client injoignable', 'Client absent à l’adresse', 'Adresse introuvable / incomplète', 'Refus du colis par le client', 'Montant espèces non disponible', 'Report demandé par le client'];
+const money = (amount: number) => `${new Intl.NumberFormat('fr-FR').format(amount)} FCFA`;
+const isCod = (payment: string) => payment.toLocaleLowerCase('fr').includes('livraison');
 
-const failureOptions = ['Client absent', 'Adresse incorrecte', 'Client demande un report', 'Colis endommagé'];
-
-export function DeliveryProofPage() {
-  const [missions, setMissions] = useState<WorkRow[]>(() => {
-    try { const saved = localStorage.getItem(PROOF_KEY); return saved ? JSON.parse(saved) as WorkRow[] : demoMissions; } catch { return demoMissions; }
+function readPhoto(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Impossible de lire la photo.'));
+    reader.onerror = () => reject(new Error('Impossible de lire la photo.'));
+    reader.readAsDataURL(file);
   });
-  const [selectedId, setSelectedId] = useState(demoMissions[0].id);
-  const [outcome, setOutcome] = useState<'Livré' | 'Échec'>('Livré');
-  const [code, setCode] = useState('');
-  const [reason, setReason] = useState(failureOptions[0]);
-  const [note, setNote] = useState('');
-  const [message, setMessage] = useState('');
+}
 
-  useEffect(() => { try { localStorage.setItem(PROOF_KEY, JSON.stringify(missions)); } catch { /* local demonstration only */ } }, [missions]);
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const mission = missions.find((item) => item.id === selectedId);
-    if (!mission) return;
-    if (outcome === 'Livré' && !/^\d{6}$/.test(code)) {
-      setMessage('Saisissez le code de remise de 6 chiffres fourni par le client.');
+export function DeliveryProofForm({ mission, order, onComplete }: { mission: SharedDelivery; order: SharedOrder; onComplete: (message: string) => void }) {
+  const [outcome, setOutcome] = useState<MissionOutcome>('Livré');
+  const [otp, setOtp] = useState('');
+  const [cashReceived, setCashReceived] = useState('');
+  const [failureReason, setFailureReason] = useState(failureReasons[0]);
+  const [comment, setComment] = useState('');
+  const [retryDate, setRetryDate] = useState('');
+  const [proofPhoto, setProofPhoto] = useState<{ name: string; data: string } | null>(null);
+  const [error, setError] = useState('');
+  const cod = isCod(order.payment);
+  const receivedAmount = Number(cashReceived) || 0;
+  const change = cod ? Math.max(0, receivedAmount - order.amount) : 0;
+  const selectProofPhoto = async (file?: File) => {
+    if (!file) return;
+    if (file.size > 1024 * 1024) {
+      setError('La photo justificative doit faire moins de 1 Mo.');
       return;
     }
-    const nextStatus = outcome === 'Livré' ? 'Livré' : reason;
-    setMissions((current) => current.map((item) => item.id === mission.id ? { ...item, status: nextStatus, note: outcome === 'Livré' ? `Remise confirmée · code ${code} · ${note || 'preuve enregistrée'}` : `${reason} · ${note || 'nouvelle tentative à planifier'}` } : item));
-    setMessage(outcome === 'Livré' ? 'Remise marquée comme livrée dans cette démonstration.' : 'Incident enregistré localement pour le suivi de tournée.');
-    setCode('');
-    setNote('');
+    try {
+      setProofPhoto({ name: file.name, data: await readPhoto(file) });
+      setError('');
+    } catch (photoError) {
+      setError(photoError instanceof Error ? photoError.message : 'Impossible de charger la photo.');
+    }
   };
 
-  const activeMissions = missions.filter((mission) => mission.status !== 'Livré');
-  const selectedMission = missions.find((mission) => mission.id === selectedId);
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (outcome === 'Livré') {
+      if (!/^\d{4,6}$/.test(otp)) {
+        setError('Saisissez le code OTP client de 4 à 6 chiffres pour confirmer la remise.');
+        return;
+      }
+      if (cod && receivedAmount < order.amount) {
+        setError(`Encaissez au moins le montant exact de ${money(order.amount)} avant de confirmer.`);
+        return;
+      }
+      const timestamp = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+      const gps = '4.0511, 9.7679 · GPS simulé';
+      updateMarketplaceDemo((current) => ({
+        ...current,
+        deliveries: current.deliveries.map((delivery) => delivery.id === mission.id
+          ? { ...delivery, status: 'Livrée', eta: `Livrée · ${timestamp}`, proofName: proofPhoto?.name, proofData: proofPhoto?.data, timeline: [...delivery.timeline, `${timestamp} · Remise confirmée avec OTP · ${gps}${proofPhoto ? ` · Photo : ${proofPhoto.name}` : ''}`] }
+          : delivery),
+        orders: current.orders.map((item) => item.id === order.id ? { ...item, status: 'Livrée' } : item),
+        cashEntries: cod ? [
+          { id: `COD-${order.id}-${Date.now()}`, orderId: order.id, customer: mission.customer, amount: order.amount, receivedAt: timestamp, status: 'En main' },
+          ...current.cashEntries,
+        ] : current.cashEntries,
+        couriers: current.couriers.map((courier) => courier.name === mission.courier && !current.deliveries.some((delivery) => delivery.courier === courier.name && delivery.id !== mission.id && !['Livrée', 'Échec / reportée'].includes(delivery.status))
+          ? { ...courier, status: 'Disponible' }
+          : courier),
+      }));
+      onComplete(`Remise confirmée · ${mission.id}${cod ? ` · ${money(order.amount)} ajoutés à votre caisse` : ''}.`);
+      return;
+    }
 
-  return <>
-    <PageHeading title="Confirmer une remise" subtitle="Validez la livraison avec le code client ou signalez un incident et son motif." />
-    <MetricCards items={[{ label: 'Missions en attente', value: String(activeMissions.length), note: 'Tournée de démonstration' }, { label: 'Livrées', value: String(missions.filter((mission) => mission.status === 'Livré').length), note: 'Remises confirmées', tone: 'text-emerald-700' }, { label: 'Incidents', value: String(missions.filter((mission) => failureOptions.includes(mission.status)).length), note: 'Suivi à organiser', tone: 'text-amber-700' }]} />
-    <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(320px,.9fr)]">
-      <section className="space-y-3">{missions.map((mission) => <button type="button" key={mission.id} onClick={() => { setSelectedId(mission.id); setMessage(''); }} className={`flex w-full items-start gap-3 rounded-2xl border bg-white p-4 text-left transition ${selectedId === mission.id ? 'border-indigo-300 ring-4 ring-indigo-50' : 'border-slate-200 hover:border-indigo-200'}`}><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-700"><PackageCheck size={18} /></span><span className="min-w-0 flex-1"><span className="block truncate text-xs font-extrabold">{mission.title}</span><span className="mt-1 block text-[10px] text-slate-500">{mission.reference} · {mission.status}</span><span className="mt-2 flex items-center gap-1 text-[10px] text-slate-500"><MapPin size={12} /> {mission.note}</span></span><span className="shrink-0 text-[10px] font-bold text-slate-600">{mission.amount ? `${new Intl.NumberFormat('fr-FR').format(mission.amount)} FCFA` : 'Payé'}</span></button>)}</section>
+    const details = `${failureReason}${comment.trim() ? ` · ${comment.trim()}` : ''}${retryDate ? ` · Repassage proposé : ${retryDate}` : ''}${proofPhoto ? ` · Photo : ${proofPhoto}` : ''}`;
+    const timestamp = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+    updateMarketplaceDemo((current) => ({
+      ...current,
+      deliveries: current.deliveries.map((delivery) => delivery.id === mission.id
+        ? { ...delivery, status: 'Échec / reportée', incident: details, eta: retryDate ? `Repassage proposé · ${retryDate}` : 'Nouvelle tentative à planifier', proofName: proofPhoto?.name, proofData: proofPhoto?.data, timeline: [...delivery.timeline, `${timestamp} · Incident signalé : ${details}`] }
+        : delivery),
+      orders: current.orders.map((item) => item.id === order.id ? { ...item, status: 'À assigner' } : item),
+      couriers: current.couriers.map((courier) => courier.name === mission.courier && !current.deliveries.some((delivery) => delivery.id !== mission.id && delivery.courier === courier.name && !['Livrée', 'Échec / reportée'].includes(delivery.status))
+        ? { ...courier, status: 'Disponible' }
+        : courier),
+    }));
+    onComplete(`Échec de livraison signalé pour ${mission.id}; suivi partagé avec la Logistique et le Conseiller.`);
+  };
 
-      <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><Check size={18} /></span><div><h3 className="text-sm font-extrabold">Résultat de la mission</h3><p className="mt-1 text-[10px] text-slate-500">{selectedMission?.reference ?? 'Sélectionnez une livraison'}</p></div></div><fieldset className="mt-5 grid grid-cols-2 gap-2"><legend className="mb-2 text-xs font-bold">Résultat</legend><label className={`cursor-pointer rounded-xl border p-3 text-center text-xs font-bold ${outcome === 'Livré' ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-slate-200 text-slate-500'}`}><input type="radio" name="delivery-outcome" value="Livré" checked={outcome === 'Livré'} onChange={() => setOutcome('Livré')} className="sr-only" />Livré</label><label className={`cursor-pointer rounded-xl border p-3 text-center text-xs font-bold ${outcome === 'Échec' ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-slate-200 text-slate-500'}`}><input type="radio" name="delivery-outcome" value="Échec" checked={outcome === 'Échec'} onChange={() => setOutcome('Échec')} className="sr-only" />Signaler un incident</label></fieldset>
-        {outcome === 'Livré' ? <label className="mt-4 block text-xs font-bold">Code de remise client<input required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="6 chiffres" className="mt-2 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm tracking-[.25em] outline-none focus:border-indigo-400" /><span className="mt-2 block text-[10px] font-medium text-slate-400">Code de démonstration : 492816</span></label> : <label className="mt-4 block text-xs font-bold">Motif de l’incident<select value={reason} onChange={(event) => setReason(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm">{failureOptions.map((option) => <option key={option}>{option}</option>)}</select></label>}
-        <label className="mt-4 block text-xs font-bold">Note de livraison (facultatif)<textarea rows={3} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Précision utile pour le suivi" className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-normal outline-none focus:border-indigo-400" /></label>
-        {message && <p role="status" className="mt-4 flex gap-2 rounded-xl bg-indigo-50 px-3 py-3 text-[10px] font-semibold leading-5 text-indigo-800"><CircleAlert size={14} className="mt-0.5 shrink-0" />{message}</p>}
-        <button type="submit" disabled={!selectedMission || selectedMission.status === 'Livré'} className="mt-5 w-full rounded-xl bg-indigo-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300">Enregistrer le résultat localement</button>
-      </form>
-    </div>
-  </>;
+  return <form onSubmit={submit} className="mt-4 space-y-3">
+    <div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => { setOutcome('Livré'); setError(''); }} className={`min-h-12 rounded-xl text-xs font-extrabold ${outcome === 'Livré' ? 'bg-emerald-700 text-white' : 'border-2 border-slate-200'}`}><Check size={15} className="mr-1 inline" />Confirmer la remise</button><button type="button" onClick={() => { setOutcome('Échec'); setError(''); }} className={`min-h-12 rounded-xl text-xs font-extrabold ${outcome === 'Échec' ? 'bg-rose-700 text-white' : 'border-2 border-slate-200'}`}><AlertTriangle size={15} className="mr-1 inline" />Signaler un échec</button></div>
+    {outcome === 'Livré' ? <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3"><label className="block text-xs font-extrabold">Code OTP / PIN client<input inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="Code communiqué par le client" className="mt-2 min-h-12 w-full rounded-lg border border-emerald-200 bg-white px-3 text-base tracking-[.25em] outline-none focus:border-emerald-600" /><span className="mt-1 block text-[9px] font-medium text-slate-500">Code de démonstration : 492816 · localisation GPS capturée au moment de la remise.</span></label>{cod && <div className="rounded-lg bg-white p-3"><p className="text-[10px] font-extrabold text-amber-900">À percevoir : {money(order.amount)}</p><label className="mt-2 block text-[10px] font-bold">Montant reçu en espèces<input inputMode="numeric" type="number" min={order.amount} value={cashReceived} onChange={(event) => setCashReceived(event.target.value)} placeholder={`${order.amount}`} className="mt-1.5 min-h-12 w-full rounded-lg border border-slate-200 px-3 text-base font-bold" /></label><p className="mt-2 text-xs font-extrabold text-emerald-800">Monnaie à rendre : {money(change)}</p></div>}<label className="block text-[10px] font-bold">Preuve photo (facultative)<input type="file" accept="image/*" capture="environment" onChange={(event) => { void selectProofPhoto(event.target.files?.[0]); event.target.value = ''; }} className="mt-1.5 min-h-12 w-full rounded-lg border border-emerald-200 bg-white p-2 text-[10px]" /></label>{proofPhoto && <img src={proofPhoto.data} alt={`Photo justificative ${proofPhoto.name}`} className="max-h-40 rounded-lg object-cover" />}</div> : <div className="space-y-3 rounded-xl border border-rose-200 bg-rose-50 p-3"><label className="block text-xs font-extrabold">Motif de l’échec<select value={failureReason} onChange={(event) => setFailureReason(event.target.value)} className="mt-2 min-h-12 w-full rounded-lg border border-rose-200 bg-white px-3 text-xs">{failureReasons.map((reason) => <option key={reason}>{reason}</option>)}</select></label><div className="grid grid-cols-2 gap-2"><label className="text-[10px] font-bold">Proposer une date<input type="date" value={retryDate} onChange={(event) => setRetryDate(event.target.value)} className="mt-1.5 min-h-12 w-full rounded-lg border border-rose-200 bg-white px-2 text-[10px]" /></label><label className="text-[10px] font-bold">Photo justificative<input type="file" accept="image/*" capture="environment" onChange={(event) => { void selectProofPhoto(event.target.files?.[0]); event.target.value = ''; }} className="mt-1.5 min-h-12 w-full rounded-lg border border-rose-200 bg-white p-2 text-[9px]" /></label></div>{proofPhoto && <img src={proofPhoto.data} alt={`Photo justificative ${proofPhoto.name}`} className="max-h-40 rounded-lg object-cover" />}<label className="block text-[10px] font-bold">Commentaire (facultatif)<textarea rows={2} value={comment} onChange={(event) => setComment(event.target.value)} className="mt-1.5 w-full rounded-lg border border-rose-200 bg-white p-3 text-xs" placeholder="Détail utile pour le prochain passage" /></label></div>}
+    {error && <p role="alert" className="rounded-lg bg-rose-100 px-3 py-2 text-[10px] font-bold leading-4 text-rose-900">{error}</p>}
+    <button type="submit" className={`min-h-14 w-full rounded-xl text-sm font-black text-white ${outcome === 'Livré' ? 'bg-emerald-700' : 'bg-rose-700'}`}>{outcome === 'Livré' ? cod ? 'Confirmer remise & encaissement' : 'Valider la remise' : 'Enregistrer l’échec'}</button>
+  </form>;
 }

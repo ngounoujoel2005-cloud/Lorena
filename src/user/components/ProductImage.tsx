@@ -1,4 +1,3 @@
-import { Package } from 'lucide-react';
 import { useState } from 'react';
 
 interface ProductImageProps {
@@ -9,29 +8,31 @@ interface ProductImageProps {
 
 export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
   const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   if (hasError || !src) {
     return (
       <div
         role="img"
         aria-label={alt}
-        className={`bg-gradient-to-br from-[#fbf3e0] to-[#eae2cf] flex flex-col items-center justify-center p-4 text-center ${className}`}
+        className={`relative flex items-center justify-center overflow-hidden bg-[#fffaf0] ${className}`}
       >
-        <Package className="w-8 h-8 text-[#7e775f] mb-2" aria-hidden="true" />
-        <span className="text-xs font-medium text-[#4d4732] line-clamp-2 max-w-[180px]">
-          {alt}
-        </span>
+        <img src="/assets/aistudio/lorena-logo-placeholder.svg" alt="" aria-hidden="true" className="h-[82%] w-[82%] object-contain" />
       </div>
     );
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={`object-cover ${className}`}
-    />
+    <span className={`relative block overflow-hidden bg-[#fffaf0] ${className}`}>
+      {!isLoaded && <img src="/assets/aistudio/lorena-logo-placeholder.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain p-[8%]" />}
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        onLoad={() => setIsLoaded(true)}
+        onError={() => setHasError(true)}
+        className={`relative z-10 h-full w-full object-cover transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </span>
   );
 }

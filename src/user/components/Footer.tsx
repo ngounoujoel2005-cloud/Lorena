@@ -464,7 +464,7 @@ export function Footer({ locale, onNavigate }: FooterProps) {
               >
                 <span className="glass-pill-frost px-3 py-1 rounded-full inline-flex items-center">
                   <img
-                    src="/assets/aistudio/lorena-logo-noir-transparent_36764768.png"
+                    src="/assets/aistudio/lorena-logo-noir-transparent.png"
                     alt="Lorena Market"
                     className="h-5 w-auto object-contain"
                   />

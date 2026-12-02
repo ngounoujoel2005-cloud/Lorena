@@ -41,6 +41,10 @@ interface CartPageScreenProps {
   onToggleWishlist: (productId: string) => void;
   onToggleCompare?: (productId: string) => void;
   onNotifyMe?: (product: Product) => void;
+  historyTitle?: string;
+  historyProductsOverride?: Product[];
+  hideRecommendationSection?: boolean;
+  compactLayout?: boolean;
 }
 
 export function getPromoDiscount(subtotal: number, promoCode: string | null): number {
@@ -83,6 +87,10 @@ export function CartPageScreen({
   onToggleWishlist,
   onToggleCompare,
   onNotifyMe,
+  historyTitle,
+  historyProductsOverride,
+  hideRecommendationSection = false,
+  compactLayout = false,
 }: CartPageScreenProps) {
   const t = TRANSLATIONS[locale];
   const [promoInput, setPromoInput] = useState(appliedPromoCode ?? '');
@@ -99,7 +107,9 @@ export function CartPageScreen({
   const estimatedTotal = Math.max(0, subtotal - discount);
 
   const historyProducts =
-    historyIds.length > 0
+    historyProductsOverride
+      ? historyProductsOverride
+      : historyIds.length > 0
       ? PRODUCTS.filter((p) => historyIds.includes(p.id))
       : PRODUCTS.slice(0, 6);
 
@@ -168,7 +178,7 @@ export function CartPageScreen({
   };
 
   return (
-    <div className="max-w-[1360px] mx-auto px-4 py-8 pb-16 space-y-10">
+    <div className={compactLayout ? 'max-w-none mx-0 px-0 py-0 pb-0 space-y-4' : 'max-w-[1360px] mx-auto px-4 py-8 pb-16 space-y-10'}>
       {/* 3-Step Checkout Progress Bar (Step 1 Active) */}
       <div className="ice-surface max-w-lg mx-auto rounded-full px-6 py-3 flex items-center justify-between gap-2">
         <div className="flex flex-col items-center gap-1">
@@ -264,9 +274,9 @@ export function CartPageScreen({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className={compactLayout ? 'grid grid-cols-1 gap-4 items-start' : 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'}>
           {/* Left Items List */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className={compactLayout ? 'space-y-3' : 'lg:col-span-8 space-y-4'}>
             {items.map((item) => (
               <div
                 key={`${item.productId}-${item.variantId}`}
@@ -369,7 +379,7 @@ export function CartPageScreen({
           </div>
 
           {/* Right Summary Sidebar */}
-          <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
+          <aside className={compactLayout ? 'space-y-4' : 'lg:col-span-4 space-y-4 lg:sticky lg:top-28'}>
             <div className="ice-surface rounded-3xl p-6 space-y-5">
               <div>
                 <h2 className="font-display text-lg font-bold text-[#000000]">
@@ -634,11 +644,11 @@ export function CartPageScreen({
       )}
 
       {/* Navigation History Recommendations */}
-      <div className="pt-6 border-t border-white/75">
+      {!hideRecommendationSection && <div className="pt-6 border-t border-white/75">
         <ProductCarouselRow
           title={
             locale === 'fr'
-              ? 'Inspiré de votre historique de navigation'
+              ? historyTitle ?? 'Inspiré de votre historique de navigation'
               : 'Inspired by your browsing history'
           }
           products={historyProducts}
@@ -655,7 +665,7 @@ export function CartPageScreen({
           onNotifyMe={onNotifyMe}
           onViewAll={onContinueShopping}
         />
-      </div>
+      </div>}
     </div>
   );
 }

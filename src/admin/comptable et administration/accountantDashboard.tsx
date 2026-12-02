@@ -1,8 +1,23 @@
 import { DashboardHome } from '../shared/adminPages';
 import type { WorkRow } from '../shared/adminTypes';
-
-const financeActivity: WorkRow[] = [{ id: 'ac1', title: 'Rapprochement Orange Money', reference: 'OM-2408', status: 'À vérifier', amount: 89500, note: 'Opération reçue · Douala' }, { id: 'ac2', title: 'Reversement Douala Tech', reference: 'REV-0341', status: 'À valider', amount: 265000, note: 'Lot hebdomadaire' }, { id: 'ac3', title: 'Remise espèces livreur', reference: 'COD-0814', status: 'À rapprocher', amount: 68500, note: 'Reçu de caisse attendu' }];
+import { useAdminDemo } from './adminDemoStore';
 
 export function AccountantDashboard({ onNavigate }: { onNavigate: (id: string) => void }) {
-  return <DashboardHome title="Espace comptabilité" subtitle="Contrôlez les encaissements, rapprochez les opérations et préparez les reversements vendeurs." metrics={[{ label: 'Encaissements à rapprocher', value: '14', note: 'Données de démonstration', tone: 'text-amber-700' }, { label: 'Reversements à valider', value: '03', note: 'Lots de démonstration', tone: 'text-indigo-700' }, { label: 'Remboursements ouverts', value: '02', note: 'Dossiers de démonstration' }, { label: 'Écarts de caisse', value: '01', note: 'À contrôler', tone: 'text-rose-700' }]} quickLinks={[{ label: 'Rapprocher les paiements', pageId: 'finance', description: 'Vérifier les opérations Mobile Money' }, { label: 'Valider un reversement', pageId: 'settlements', description: 'Contrôler les lots vendeurs' }, { label: 'Paiements & remboursements', pageId: 'payments', description: 'Suivre les opérations en attente' }, { label: 'Journal d’audit', pageId: 'accountant-audit', description: 'Consulter les événements sensibles en lecture seule' }, { label: 'Commandes', pageId: 'accountant-orders', description: 'Consulter les commandes sans les modifier' }]} rows={financeActivity} onNavigate={onNavigate} />;
+  const { transactions, payouts } = useAdminDemo();
+  const financeActivity: WorkRow[] = transactions.slice(0, 5).map((transaction) => ({ id: transaction.id, title: `${transaction.channel} · ${transaction.payer}`, reference: transaction.id, status: transaction.status, amount: transaction.amount, note: `${transaction.orderId} · ${transaction.seller}` }));
+  const pending = transactions.filter((item) => item.status === 'En attente').length;
+  const discrepancy = transactions.filter((item) => item.status === 'Écart détecté').length;
+  const currency = (amount: number) => `${new Intl.NumberFormat('fr-FR').format(amount)} FCFA`;
+  return <DashboardHome title="Espace comptabilité" subtitle="Contrôlez les encaissements, rapprochez les opérations et préparez les reversements vendeurs." metrics={[
+    { label: 'Encaissements à rapprocher', value: String(pending), note: 'Transactions en attente', tone: 'text-amber-700' },
+    { label: 'Reversements à valider', value: String(payouts.filter((item) => item.status === 'À valider').length), note: `${currency(payouts.filter((item) => item.status === 'À valider').reduce((sum, item) => sum + item.net, 0))} nets`, tone: 'text-indigo-700' },
+    { label: 'Transactions du journal', value: String(transactions.length), note: 'Canaux de paiement réunis' },
+    { label: 'Écarts de caisse', value: String(discrepancy), note: 'À contrôler', tone: 'text-rose-700' },
+  ]} quickLinks={[
+    { label: 'Rapprocher les paiements', pageId: 'finance', description: 'Grand livre MTN MoMo, Orange Money, COD et virements' },
+    { label: 'Clôture & reversements', pageId: 'settlements', description: 'Comparer les soldes et contrôler les lots vendeurs' },
+    { label: 'Paiements & remboursements', pageId: 'payments', description: 'Suivre les dossiers de paiement' },
+    { label: 'Journal d’audit', pageId: 'accountant-audit', description: 'Consulter les événements sensibles en lecture seule' },
+    { label: 'Commandes', pageId: 'accountant-orders', description: 'Consulter les commandes sans les modifier' },
+  ]} rows={financeActivity} onNavigate={onNavigate} />;
 }
