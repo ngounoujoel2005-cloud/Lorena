@@ -45,8 +45,10 @@ import {
   WaitlistEntry,
 } from './types/store';
 import { computeLoyaltySummary } from './utils/loyalty';
+import { updateMarketplaceDemo } from '../admin/shared/marketplaceDemoStore';
 
 const CART_STORAGE_KEY = 'lorena_market_cart_v1';
+const CART_SESSION_ID_KEY = 'lorena_market_cart_session_v1';
 const ORDERS_STORAGE_KEY = 'lorena_market_orders_v1';
 const WISHLIST_STORAGE_KEY = 'lorena_market_wishlist_v1';
 const COMPARE_STORAGE_KEY = 'lorena_market_compare_v1';
@@ -58,6 +60,48 @@ const HISTORY_STORAGE_KEY = 'lorena_market_history_v1';
 const WAITLIST_STORAGE_KEY = 'lorena_market_waitlist_v1';
 const LOYALTY_BONUS_STORAGE_KEY = 'lorena_market_loyalty_bonus_v1';
 const REDEEMED_REWARDS_STORAGE_KEY = 'lorena_market_redeemed_rewards_v1';
+
+function userDataScope(session: UserSession | null) {
+  if (!session) return 'guest';
+  const phoneDigits = session.phone.replace(/\D/g, '');
+  const identity = session.provider === 'phone' && phoneDigits
+    ? `phone-${phoneDigits}`
+    : `email-${session.email.trim().toLocaleLowerCase('fr')}`;
+  return encodeURIComponent(identity);
+}
+
+function scopedStorageKey(key: string, session: UserSession | null) {
+  return `${key}:${userDataScope(session)}`;
+}
+
+function readScopedStorage<T>(key: string, session: UserSession | null, fallback: T): T {
+  try {
+    const saved = localStorage.getItem(scopedStorageKey(key, session));
+    if (saved !== null) return JSON.parse(saved) as T;
+  } catch {
+    // Keep this account usable if local storage is unavailable or malformed.
+  }
+  return fallback;
+}
+
+function readScopedArray<T>(key: string, session: UserSession | null, fallback: T[]): T[] {
+  const saved = readScopedStorage<unknown>(key, session, fallback);
+  return Array.isArray(saved) ? saved as T[] : fallback;
+}
+
+function writeScopedStorage(key: string, session: UserSession | null, value: unknown) {
+  localStorage.setItem(scopedStorageKey(key, session), JSON.stringify(value));
+}
+
+function readClientSession(): UserSession | null {
+  try {
+    const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!saved) return null;
+    return JSON.parse(saved) as UserSession;
+  } catch {
+    return null;
+  }
+}
 
 const DEFAULT_CART: CartItem[] = [
   {
@@ -74,6 +118,7 @@ const DEFAULT_CART: CartItem[] = [
 ];
 
 export default function App() {
+  const [userSession, setUserSession] = useState<UserSession | null>(() => readClientSession());
   const [locale, setLocale] = useState<Locale>(() => {
     try {
       const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
@@ -99,42 +144,26 @@ export default function App() {
   const [queuedChatPrompt, setQueuedChatPrompt] = useState<string | null>(null);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
+    return readScopedArray(CART_STORAGE_KEY, userSession, userSession ? [] : DEFAULT_CART);
+  });
+  const [cartSessionId] = useState(() => {
     try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
+      const saved = sessionStorage.getItem(CART_SESSION_ID_KEY);
+      if (saved) return saved;
+      const created = `cart-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      sessionStorage.setItem(CART_SESSION_ID_KEY, created);
+      return created;
     } catch {
-      // Ignore
+      return `cart-${Date.now()}`;
     }
-    return DEFAULT_CART;
   });
 
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return ['iphone-13-pro-sm', 'fridge-ocean-130'];
+    return readScopedArray(WISHLIST_STORAGE_KEY, userSession, userSession ? [] : ['iphone-13-pro-sm', 'fridge-ocean-130']);
   });
 
   const [orders, setOrders] = useState<OrderRecord[]>(() => {
-    try {
-      const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return INITIAL_ORDERS;
+    return readScopedArray(ORDERS_STORAGE_KEY, userSession, userSession ? [] : INITIAL_ORDERS);
   });
 
   const [reviews, setReviews] = useState<ProductReview[]>(() => {
@@ -150,29 +179,8 @@ export default function App() {
     return INITIAL_REVIEWS;
   });
 
-  const [userSession, setUserSession] = useState<UserSession | null>(() => {
-    try {
-      const saved = localStorage.getItem(SESSION_STORAGE_KEY);
-      if (saved) {
-        return JSON.parse(saved) as UserSession;
-      }
-    } catch {
-      // Ignore
-    }
-    return null;
-  });
-
   const [historyIds, setHistoryIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(HISTORY_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return ['fridge-ocean-130', 'iphone-13-pro-sm', 'tv-hisense-40', 'powerbank-hoco-20k'];
+    return readScopedArray(HISTORY_STORAGE_KEY, userSession, userSession ? [] : ['fridge-ocean-130', 'iphone-13-pro-sm', 'tv-hisense-40', 'powerbank-hoco-20k']);
   });
 
   const [activeOrderId, setActiveOrderId] = useState<string | null>(
@@ -180,70 +188,25 @@ export default function App() {
   );
 
   const [compareIds, setCompareIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(COMPARE_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed.slice(0, 3);
-      }
-    } catch {
-      // Ignore
-    }
-    return [];
+    return readScopedArray(COMPARE_STORAGE_KEY, userSession, []).slice(0, 3);
   });
 
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() => {
-    try {
-      const saved = localStorage.getItem(CHAT_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return [];
+    return readScopedArray(CHAT_STORAGE_KEY, userSession, []);
   });
 
   const [waitlistEntries, setWaitlistEntries] = useState<WaitlistEntry[]>(() => {
-    try {
-      const saved = localStorage.getItem(WAITLIST_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return [];
+    return readScopedArray(WAITLIST_STORAGE_KEY, userSession, []);
   });
 
   const [loyaltyBonusEvents, setLoyaltyBonusEvents] = useState<
     LoyaltyBonusEvent[]
   >(() => {
-    try {
-      const saved = localStorage.getItem(LOYALTY_BONUS_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return [];
+    return readScopedArray(LOYALTY_BONUS_STORAGE_KEY, userSession, []);
   });
 
   const [redeemedRewards, setRedeemedRewards] = useState<RedeemedReward[]>(() => {
-    try {
-      const saved = localStorage.getItem(REDEEMED_REWARDS_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore
-    }
-    return [];
+    return readScopedArray(REDEEMED_REWARDS_STORAGE_KEY, userSession, []);
   });
 
   const [waitlistProduct, setWaitlistProduct] = useState<Product | null>(null);
@@ -253,29 +216,81 @@ export default function App() {
   } | null>(null);
   const restockTimerRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-    } catch {
-      // Ignore
-    }
-  }, [cart]);
+  const handleClientSessionChange = (nextSession: UserSession | null) => {
+    const nextOrders = readScopedArray(ORDERS_STORAGE_KEY, nextSession, nextSession ? [] : INITIAL_ORDERS);
+    setUserSession(nextSession);
+    setCart(readScopedArray(CART_STORAGE_KEY, nextSession, nextSession ? [] : DEFAULT_CART));
+    setWishlistIds(readScopedArray(WISHLIST_STORAGE_KEY, nextSession, nextSession ? [] : ['iphone-13-pro-sm', 'fridge-ocean-130']));
+    setOrders(nextOrders);
+    setActiveOrderId(nextOrders[0]?.id ?? null);
+    setHistoryIds(readScopedArray(HISTORY_STORAGE_KEY, nextSession, nextSession ? [] : ['fridge-ocean-130', 'iphone-13-pro-sm', 'tv-hisense-40', 'powerbank-hoco-20k']));
+    setCompareIds(readScopedArray(COMPARE_STORAGE_KEY, nextSession, []).slice(0, 3));
+    setChatMessages(readScopedArray(CHAT_STORAGE_KEY, nextSession, []));
+    setWaitlistEntries(readScopedArray(WAITLIST_STORAGE_KEY, nextSession, []));
+    setLoyaltyBonusEvents(readScopedArray(LOYALTY_BONUS_STORAGE_KEY, nextSession, []));
+    setRedeemedRewards(readScopedArray(REDEEMED_REWARDS_STORAGE_KEY, nextSession, []));
+    setAppliedPromoCode(null);
+    setWaitlistProduct(null);
+  };
 
   useEffect(() => {
     try {
-      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistIds));
+      writeScopedStorage(CART_STORAGE_KEY, userSession, cart);
     } catch {
       // Ignore
     }
-  }, [wishlistIds]);
+  }, [cart, userSession]);
+
+  useEffect(() => {
+    updateMarketplaceDemo((current) => {
+      const lines = cart.flatMap((item) => {
+        const catalogProduct = PRODUCTS.find((product) => product.id === item.productId);
+        const sharedProduct = current.products.find((product) =>
+          product.id === item.productId || product.sku === catalogProduct?.sku
+        );
+        if (!sharedProduct) return [];
+        return [{
+          productId: sharedProduct.id,
+          sku: sharedProduct.sku,
+          productName: item.name,
+          seller: sharedProduct.seller,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+          variant: item.variantLabel,
+        }];
+      });
+      const carts = current.carts.filter((snapshot) => snapshot.id !== cartSessionId);
+      if (lines.length === 0) {
+        return carts.length === current.carts.length ? current : { ...current, carts };
+      }
+      const snapshot = {
+        id: cartSessionId,
+        customer: userSession?.fullName ?? 'Visiteur · session active',
+        phone: userSession?.phone ?? '',
+        email: userSession?.email,
+        zone: 'Zone de livraison à confirmer',
+        updatedAt: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
+        lines,
+      };
+      return { ...current, carts: [snapshot, ...carts] };
+    });
+  }, [cart, cartSessionId, userSession]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      writeScopedStorage(WISHLIST_STORAGE_KEY, userSession, wishlistIds);
     } catch {
       // Ignore
     }
-  }, [orders]);
+  }, [wishlistIds, userSession]);
+
+  useEffect(() => {
+    try {
+      writeScopedStorage(ORDERS_STORAGE_KEY, userSession, orders);
+    } catch {
+      // Ignore
+    }
+  }, [orders, userSession]);
 
   useEffect(() => {
     try {
@@ -288,9 +303,9 @@ export default function App() {
   useEffect(() => {
     try {
       if (userSession) {
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(userSession));
+        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(userSession));
       } else {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
+        sessionStorage.removeItem(SESSION_STORAGE_KEY);
       }
     } catch {
       // Ignore
@@ -299,11 +314,11 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyIds));
+      writeScopedStorage(HISTORY_STORAGE_KEY, userSession, historyIds);
     } catch {
       // Ignore
     }
-  }, [historyIds]);
+  }, [historyIds, userSession]);
 
   useEffect(() => {
     try {
@@ -316,49 +331,43 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(compareIds));
+      writeScopedStorage(COMPARE_STORAGE_KEY, userSession, compareIds);
     } catch {
       // Ignore
     }
-  }, [compareIds]);
+  }, [compareIds, userSession]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatMessages.slice(-40)));
+      writeScopedStorage(CHAT_STORAGE_KEY, userSession, chatMessages.slice(-40));
     } catch {
       // Ignore
     }
-  }, [chatMessages]);
+  }, [chatMessages, userSession]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(WAITLIST_STORAGE_KEY, JSON.stringify(waitlistEntries));
+      writeScopedStorage(WAITLIST_STORAGE_KEY, userSession, waitlistEntries);
     } catch {
       // Ignore
     }
-  }, [waitlistEntries]);
+  }, [waitlistEntries, userSession]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        LOYALTY_BONUS_STORAGE_KEY,
-        JSON.stringify(loyaltyBonusEvents)
-      );
+      writeScopedStorage(LOYALTY_BONUS_STORAGE_KEY, userSession, loyaltyBonusEvents);
     } catch {
       // Ignore
     }
-  }, [loyaltyBonusEvents]);
+  }, [loyaltyBonusEvents, userSession]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        REDEEMED_REWARDS_STORAGE_KEY,
-        JSON.stringify(redeemedRewards)
-      );
+      writeScopedStorage(REDEEMED_REWARDS_STORAGE_KEY, userSession, redeemedRewards);
     } catch {
       // Ignore
     }
-  }, [redeemedRewards]);
+  }, [redeemedRewards, userSession]);
 
   useEffect(() => {
     if (!userSession) return;
@@ -761,7 +770,7 @@ export default function App() {
         onOpenCart={() => setCartOpen(true)}
         onOpenCategoryDrawer={() => setCategoryDrawerOpen(true)}
         onOpenAuth={handleOpenAuth}
-        onLogout={() => setUserSession(null)}
+        onLogout={() => handleClientSessionChange(null)}
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
@@ -944,7 +953,7 @@ export default function App() {
             }}
             onOpenRewards={() => navigateTo('rewards')}
             onOpenAuth={handleOpenAuth}
-            onLogout={() => setUserSession(null)}
+            onLogout={() => handleClientSessionChange(null)}
           />
         )}
 
@@ -1138,7 +1147,7 @@ export default function App() {
         initialMode={authModalMode}
         locale={locale}
         onClose={() => setAuthModalOpen(false)}
-        onAuthSuccess={(session) => setUserSession(session)}
+        onAuthSuccess={handleClientSessionChange}
       />
 
       <RestockWaitlistModal

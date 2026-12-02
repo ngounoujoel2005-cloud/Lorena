@@ -99,6 +99,26 @@ export interface SharedCustomer {
   orderCount: number;
 }
 
+export interface SharedCartLine {
+  productId: string;
+  sku: string;
+  productName: string;
+  seller: string;
+  quantity: number;
+  unitPrice: number;
+  variant?: string;
+}
+
+export interface SharedCartSnapshot {
+  id: string;
+  customer: string;
+  phone: string;
+  email?: string;
+  zone: string;
+  updatedAt: string;
+  lines: SharedCartLine[];
+}
+
 export interface SharedReceipt {
   id: string;
   orderId: string;
@@ -162,6 +182,7 @@ export interface MarketplaceDemoState {
   cashEntries: SharedCashEntry[];
   cashDeposits: SharedCashDeposit[];
   customers: SharedCustomer[];
+  carts: SharedCartSnapshot[];
   receipts: SharedReceipt[];
   categories: SharedCategory[];
 }
@@ -269,6 +290,29 @@ const initialState: MarketplaceDemoState = {
     { id: 'cl-02', name: 'M. Ebong', phone: '+237 6 90 44 12 08', address: 'Douala, Akwa', orderCount: 2 },
     { id: 'cl-03', name: 'Mme Njoya', phone: '+237 6 98 21 07 33', address: 'Bafoussam, Centre', orderCount: 7 },
   ],
+  carts: [
+    {
+      id: 'PAN-CLI-251',
+      customer: 'Aïcha Mballa',
+      phone: '+237 6 77 12 34 56',
+      zone: 'Douala · Bonapriso',
+      updatedAt: '02/12/2026 · 10:18',
+      lines: [
+        { productId: 'vendor-inf-n40', sku: 'INF-N40-256', productName: 'Smartphone Infinix Note 40', seller: 'Douala Tech', quantity: 1, unitPrice: 189900, variant: '256 Go' },
+        { productId: 'vendor-tws-pro', sku: 'TWS-PRO-BK', productName: 'Écouteurs TWS Pro', seller: 'Mobile Center', quantity: 1, unitPrice: 32900 },
+      ],
+    },
+    {
+      id: 'PAN-VIS-088',
+      customer: 'Visiteur · session 088',
+      phone: '',
+      zone: 'Douala · Akwa',
+      updatedAt: '02/12/2026 · 09:46',
+      lines: [
+        { productId: 'vendor-mx-600', sku: 'MX-600-WH', productName: 'Mixeur Moulinex 600 W', seller: 'Douala Tech', quantity: 1, unitPrice: 39500 },
+      ],
+    },
+  ],
   receipts: [
     { id: 'REC-207', customer: 'Paul N.', orderId: 'LM-2407', phone: '+237 6 90 44 12 08', method: 'Virement bancaire', reference: 'TRX-890241', createdAt: '30/11/2026 · 10:14', expectedAmount: 245000, declaredAmount: 245000, status: 'En attente de validation', deliveryRequested: true, proofName: 'preuve_virement_lm2407.jpg' },
     { id: 'REC-206', customer: 'Aïcha M.', orderId: 'LM-2408', phone: '+237 6 77 12 34 56', method: 'Orange Money', reference: 'OM-8841207', createdAt: '30/11/2026 · 09:42', expectedAmount: 278900, declaredAmount: 278900, status: 'En attente de validation', deliveryRequested: true, proofName: 'capture_paiement_2408.jpg' },
@@ -318,6 +362,7 @@ function addDemoDefaults(value: MarketplaceDemoState): MarketplaceDemoState {
     cashEntries: Array.isArray(value.cashEntries) ? value.cashEntries : initialState.cashEntries,
     cashDeposits: Array.isArray(value.cashDeposits) ? value.cashDeposits : [],
     customers: [...customers.values()],
+    carts: Array.isArray(value.carts) ? value.carts : initialState.carts,
     receipts: Array.isArray(value.receipts) ? value.receipts : initialState.receipts,
     categories: Array.isArray(value.categories) ? value.categories : initialState.categories,
   };

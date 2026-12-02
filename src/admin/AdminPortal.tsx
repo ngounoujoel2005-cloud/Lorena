@@ -9,15 +9,20 @@ import { recordAdvisorActivity, recordAdvisorLogin, recordAdvisorLogout } from '
 
 function readSession(): AdminSession | null {
   try {
-    const saved = localStorage.getItem(ADMIN_SESSION_KEY);
+    const saved = sessionStorage.getItem(ADMIN_SESSION_KEY);
     if (!saved) return null;
     const session = JSON.parse(saved) as AdminSession;
     if (!session.email || !session.name || !(session.role in ROLE_LABELS)) return null;
-    const account = getDemoAccounts().find((item) => item.role === session.role);
+    const accounts = getDemoAccounts();
+    const account = accounts.find((item) => item.id === session.accountId)
+      ?? accounts.find((item) => item.email.toLowerCase() === session.email.toLowerCase() && item.role === session.role);
+    if (!account || account.role !== session.role) return null;
     return {
       ...session,
+      accountId: account.id,
       phone: session.phone ?? account?.phone ?? '',
       address: session.address ?? account?.address ?? '',
+      storeName: account.storeName,
     };
   } catch {
     return null;
@@ -81,15 +86,17 @@ export function AdminPortal() {
 
   const signIn = (account: DemoAccount) => {
     const nextSession: AdminSession = {
+      accountId: account.id,
       email: account.email,
       name: account.name,
       role: account.role,
       phone: account.phone,
       address: account.address,
+      storeName: account.storeName,
       signedInAt: new Date().toISOString(),
     };
     try {
-      localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(nextSession));
+      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(nextSession));
     } catch {
       // This prototype can still be used in the current tab without storage.
     }
@@ -104,7 +111,7 @@ export function AdminPortal() {
       recordAdvisorLogout(session.name, session.signedInAt);
     }
     try {
-      localStorage.removeItem(ADMIN_SESSION_KEY);
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
     } catch {
       // Continue to the login screen even if storage is unavailable.
     }
@@ -124,12 +131,13 @@ export function AdminPortal() {
       phone: profile.phone?.trim() ?? '',
       address: profile.address?.trim() ?? '',
     };
-    const result = saveDemoAccountProfile(session.role, updatedProfile, currentPassword, newPassword);
+    if (!session.accountId) return { ok: false, message: 'Identifiant du compte introuvable.' };
+    const result = saveDemoAccountProfile(session.accountId, updatedProfile, currentPassword, newPassword);
     if (!result.ok) return result;
 
     const updatedSession = { ...session, ...updatedProfile };
     try {
-      localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(updatedSession));
+      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(updatedSession));
     } catch {
       return { ok: false, message: 'Le profil a été modifié, mais la session n’a pas pu être actualisée.' };
     }

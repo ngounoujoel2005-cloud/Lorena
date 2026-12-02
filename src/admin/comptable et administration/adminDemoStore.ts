@@ -30,6 +30,7 @@ export interface StoreApplication {
   documents: string[];
   contractAccepted: boolean;
   status: StoreApplicationStatus;
+  vendorStatus?: 'Actif' | 'Suspendu' | 'Désactivé';
   decisionNote: string;
   submittedAt: string;
 }
@@ -141,6 +142,7 @@ const initialState: AdminDemoState = {
     { id: 'CAT-06', name: 'Beauté & soins', parent: 'Racine' },
   ],
   storeApplications: [
+    { id: 'APP-023', owner: 'Nadine Essomba', email: 'vendeur@lorena.cm', storeName: 'Douala Tech', description: 'Équipements électroniques et accessoires sélectionnés, avec garantie et assistance locale.', niu: 'M052300014560N', rccm: 'RC/DLA/2023/B/0456', phone: '+237 6 90 12 34 56', pickupAddress: 'Akwa, rue Joss, Douala', payoutAccount: 'MTN MoMo ···· 3456', documents: ['CNI propriétaire · vérifiée', 'Attestation NIU · vérifiée', 'Extrait RCCM · vérifié'], contractAccepted: true, status: 'Approuvée', vendorStatus: 'Actif', decisionNote: 'Dossier vérifié · accès vendeur activé.', submittedAt: '20/05/2025 · 10:42' },
     { id: 'APP-026', owner: 'Estelle Nguemo', email: 'estelle@energieplus.example', storeName: 'Énergie Plus', description: 'Batteries, énergie solaire et accessoires de recharge.', niu: 'M052600078921K', rccm: 'RC/YDE/2024/B/0712', phone: '+237 6 99 42 17 30', pickupAddress: 'Mvan, avenue de l’Indépendance, Yaoundé', payoutAccount: 'Orange Money ···· 1730', documents: ['CNI propriétaire · vérifiée', 'Attestation NIU · reçue', 'Extrait RCCM · reçu'], contractAccepted: true, status: 'En attente de vérification', decisionNote: '', submittedAt: '30/11/2026 · 09:12' },
     { id: 'APP-025', owner: 'Jean-Paul Fokou', email: 'jp@maisonconfort.example', storeName: 'Maison & Confort', description: 'Mobilier, décoration et équipements pour la maison.', niu: 'M052400019834F', rccm: 'RC/DLA/2023/B/1803', phone: '+237 6 77 30 18 03', pickupAddress: 'Bonamoussadi, Douala', payoutAccount: 'MTN MoMo ···· 1803', documents: ['CNI propriétaire · vérifiée', 'Attestation NIU · à renouveler', 'Extrait RCCM · reçu'], contractAccepted: false, status: 'Informations complémentaires requises', decisionNote: 'Fournir une attestation NIU valide et accepter la version active du contrat.', submittedAt: '29/11/2026 · 16:40' },
     { id: 'APP-024', owner: 'Chantal Moukouri', email: 'cm@mobilecenter.example', storeName: 'Mobile Center', description: 'Téléphonie mobile et accessoires certifiés.', niu: 'M052200043612A', rccm: 'RC/DLA/2022/B/0231', phone: '+237 6 90 44 12 08', pickupAddress: 'Akwa, boulevard de la Liberté, Douala', payoutAccount: 'Compte bancaire ···· 6021', documents: ['CNI propriétaire · vérifiée', 'Attestation NIU · vérifiée', 'Extrait RCCM · vérifié'], contractAccepted: true, status: 'Approuvée', decisionNote: 'Dossier vérifié.', submittedAt: '25/11/2026 · 11:20' },

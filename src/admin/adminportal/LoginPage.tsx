@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, ShieldCheck, Store } from 'lucide-react';
 import { getDemoAccounts, type DemoAccount } from './demoAccounts';
+import { ROLE_LABELS } from '../shared/adminTypes';
 
 interface LoginPageProps {
   onSignIn: (account: DemoAccount) => void;
@@ -90,8 +91,8 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
             {showDemoAccounts && (
               <div className="mt-4 space-y-2">
                 {demoAccounts.map((account) => (
-                  <button key={account.role} type="button" onClick={() => fillDemoAccount(account)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-left transition hover:border-indigo-200 hover:bg-indigo-50">
-                    <span className="min-w-0"><span className="block truncate text-[11px] font-bold text-slate-800">{account.name}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500">{account.email}</span></span>
+                  <button key={account.id} type="button" onClick={() => fillDemoAccount(account)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-left transition hover:border-indigo-200 hover:bg-indigo-50">
+                    <span className="min-w-0"><span className="block truncate text-[11px] font-bold text-slate-800">{account.name} · {ROLE_LABELS[account.role]}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500">{account.storeName ? `${account.storeName} · ` : ''}{account.email}</span></span>
                     <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[9px] font-bold text-indigo-700 ring-1 ring-slate-200">Utiliser</span>
                   </button>
                 ))}

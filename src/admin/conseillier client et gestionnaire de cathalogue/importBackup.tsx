@@ -5,7 +5,7 @@ import { jsPDF } from 'jspdf';
 import { readSheet } from 'read-excel-file/browser';
 import { MetricCards, PageHeading } from '../shared/adminPages';
 import { recordAdvisorActivity } from '../shared/advisorActivityStore';
-import { updateMarketplaceDemo, useMarketplaceDemo, type MarketplaceDemoState, type SharedCategory, type SharedCourier, type SharedCustomer, type SharedDelivery, type SharedOrder, type SharedProduct, type SharedReceipt, type SharedCashEntry, type SharedCashDeposit } from '../shared/marketplaceDemoStore';
+import { updateMarketplaceDemo, useMarketplaceDemo, type MarketplaceDemoState, type SharedCategory, type SharedCourier, type SharedCustomer, type SharedDelivery, type SharedOrder, type SharedProduct, type SharedReceipt, type SharedCashEntry, type SharedCashDeposit, type SharedCartSnapshot } from '../shared/marketplaceDemoStore';
 
 interface ImportPreviewRow {
   collection: string;
@@ -46,6 +46,7 @@ const collectionKeys: (keyof MarketplaceDemoState)[] = [
   'couriers',
   'cashEntries',
   'cashDeposits',
+  'carts',
 ];
 
 function getBundle(state: MarketplaceDemoState): BackupBundle {
@@ -72,6 +73,7 @@ function parseBundle(value: unknown, current: MarketplaceDemoState): BackupBundl
     couriers: (Array.isArray(rawData.couriers) ? rawData.couriers : current.couriers) as SharedCourier[],
     cashEntries: (Array.isArray(rawData.cashEntries) ? rawData.cashEntries : current.cashEntries) as SharedCashEntry[],
     cashDeposits: (Array.isArray(rawData.cashDeposits) ? rawData.cashDeposits : current.cashDeposits) as SharedCashDeposit[],
+    carts: (Array.isArray(rawData.carts) ? rawData.carts : current.carts) as SharedCartSnapshot[],
   };
   const invalidProduct = data.products.some((product) => !isRecord(product) || typeof product.id !== 'string' || typeof product.sku !== 'string' || typeof product.name !== 'string' || typeof product.price !== 'number' || typeof product.stock !== 'number');
   if (invalidProduct) throw new Error('La collection produits contient une fiche invalide.');

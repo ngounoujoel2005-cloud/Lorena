@@ -1,14 +1,12 @@
 import type { ReactNode } from 'react';
 import type { AdminRole, AdminSession, WorkspaceNavItem } from './adminTypes';
 import { AnalyticsDashboard } from '../comptable et administration/analyticsDashboard';
-import { CatalogAdsPage } from '../comptable et administration/catalogAds';
 import { AccountantDashboard } from '../comptable et administration/accountantDashboard';
 import { PaymentReconciliationPage } from '../comptable et administration/paymentReconciliation';
 import { StoreApprovalsPage } from '../comptable et administration/storeApprovals';
 import { WeeklySettlementPage } from '../comptable et administration/weeklySettlement';
 import { UsersRbacPage } from '../comptable et administration/usersRbac';
 import { AccountantOrdersPage, AdministrationOrdersPage } from '../comptable et administration/orders';
-import { PermissionsPage } from '../comptable et administration/permissions';
 import { AccountantAuditPage, AuditPage } from '../comptable et administration/audit';
 import { SecurityPage } from '../comptable et administration/security';
 import { SettingsPage } from '../comptable et administration/settings';
@@ -47,26 +45,27 @@ import { ReportsPage } from '../comptable et administration/reports';
 import { ReceiptsPage } from '../conseillier client et gestionnaire de cathalogue/receipts';
 import { DeliveriesPage } from '../conseillier client et gestionnaire de cathalogue/deliveries';
 import { ImportBackupPage } from '../conseillier client et gestionnaire de cathalogue/importBackup';
+import { HelpCenterPage } from './HelpCenterPage';
+import { AdminCatalogWorkspace, AdminMarketingWorkspace } from './AdminWorkspaces';
 
 export interface WorkspacePage extends WorkspaceNavItem {
   render: (onNavigate: (pageId: string) => void, session?: AdminSession) => ReactNode;
 }
 
 const dashboard = (id: string, label: string, group: string, render: (onNavigate: (pageId: string) => void, session?: AdminSession) => ReactNode): WorkspacePage => ({ id, label, group, icon: 'dashboard', render });
-const page = (id: string, label: string, group: string, icon: string, render: (session?: AdminSession) => ReactNode): WorkspacePage => ({ id, label, group, icon, render: (_onNavigate, session) => render(session) });
+const page = (id: string, label: string, group: string, icon: string, render: (session: AdminSession | undefined, onNavigate: (pageId: string) => void) => ReactNode): WorkspacePage => ({ id, label, group, icon, render: (onNavigate, session) => render(session, onNavigate) });
 
 const allPages: WorkspacePage[] = [
   dashboard('admin-home', 'Vue générale', 'Analytique & Audit', (onNavigate) => <AnalyticsDashboard onNavigate={onNavigate} />),
   dashboard('accountant-home', 'Vue générale', 'Finance & Comptabilité', (onNavigate) => <AccountantDashboard onNavigate={onNavigate} />),
   page('finance', 'Rapprochement des paiements', 'Finance & Comptabilité', 'finance', () => <PaymentReconciliationPage />),
   page('store-approvals', 'Validation des boutiques', 'Gouvernance & Catalogue', 'approvals', () => <StoreApprovalsPage />),
-  page('catalog-ads', 'Catalogue, promotions & publicités', 'Gouvernance & Catalogue', 'marketing', () => <CatalogAdsPage />),
+  page('catalog-ads', 'Catalogue & publicité', 'Gouvernance & Catalogue', 'marketing', () => <AdminCatalogWorkspace />),
   page('payments', 'Paiements & remboursements', 'Finance & Comptabilité', 'payments', () => <PaymentsPage />),
   page('settlements', 'Clôture & reversements', 'Finance & Comptabilité', 'finance', () => <WeeklySettlementPage />),
   page('orders', 'Commandes', 'Gouvernance & Catalogue', 'orders', () => <AdministrationOrdersPage />),
   page('accountant-orders', 'Commandes · consultation', 'Finance & Comptabilité', 'orders', () => <AccountantOrdersPage />),
   page('team', 'Comptes & rôles', 'Gouvernance & Catalogue', 'people', (session) => <UsersRbacPage currentUserEmail={session?.email} />),
-  page('permissions', 'Permissions par module', 'Gouvernance & Catalogue', 'security', () => <PermissionsPage />),
   page('audit', 'Audit, sessions & traçabilité', 'Analytique & Audit', 'audit', () => <AuditPage />),
   page('accountant-audit', 'Journal d’audit · lecture', 'Analytique & Audit', 'audit', () => <AccountantAuditPage />),
   page('security', 'Sécurité & incidents', 'Gouvernance & Catalogue', 'security', () => <SecurityPage />),
@@ -80,7 +79,7 @@ const allPages: WorkspacePage[] = [
   page('receipts', 'Validation des reçus', 'Service client', 'payments', () => <ReceiptsPage />),
   page('advisor-deliveries', 'Livraisons & suivi', 'Logistique', 'shipments', () => <DeliveriesPage />),
   page('catalogue', 'Catalogue produits', 'Catalogue', 'catalogue', () => <CatalogueModerationPage />),
-  page('campaigns', 'Promotions & bons', 'Marketing', 'campaigns', () => <CampaignsPage />),
+  page('campaigns', 'Promotions & campagnes', 'Gouvernance & Catalogue', 'campaigns', (session) => session?.role === 'admin' ? <AdminMarketingWorkspace /> : <CampaignsPage />),
   page('campaign-create', 'Créer une campagne', 'Catalogue', 'campaigns', () => <CampaignCreatePage />),
   page('reviews-returns', 'Modération des avis', 'Catalogue', 'catalogue', () => <ReviewsReturnsPage />),
   page('data-tools', 'Importation & sauvegarde', 'Outils', 'backup', () => <ImportBackupPage />),
@@ -102,7 +101,7 @@ const allPages: WorkspacePage[] = [
 
   dashboard('seller-home', 'Vue générale', 'Pilotage', (onNavigate) => <SellerDashboard onNavigate={onNavigate} />),
   dashboard('seller-products', 'Mes produits', 'Ma boutique', (onNavigate) => <SellerProductsPage onNavigate={onNavigate} />),
-  page('seller-create', 'Créer une fiche produit', 'Ma boutique', 'products', () => <SellerProductFormPage />),
+  page('seller-create', 'Créer une fiche produit', 'Ma boutique', 'products', (_session, onNavigate) => <SellerProductFormPage onClose={() => onNavigate('seller-products')} />),
   page('seller-orders', 'Mes sous-commandes', 'Ventes', 'orders', () => <SellerOrdersPage />),
   page('seller-stock', 'Mon stock', 'Ma boutique', 'inventory', () => <SellerStockPage />),
   page('seller-store', 'Ma boutique', 'Ma boutique', 'seller', () => <SellerStoreProfilePage />),
@@ -111,15 +110,28 @@ const allPages: WorkspacePage[] = [
   page('seller-marketplace', 'Conditions & panier', 'Ventes', 'orders', () => <SellerMarketplaceTermsPage />),
   page('seller-statements', 'Relevés & reversements', 'Finance vendeur', 'statements', () => <SellerStatementsPage />),
   page('seller-disputes', 'Litiges & statut', 'Compte vendeur', 'security', () => <SellerDisputesPage />),
+  page('help-center', 'Centre d’aide', 'Centre d’aide', 'support', (session, onNavigate) => {
+    const role = session?.role ?? 'admin';
+    return <HelpCenterPage role={role} navigation={getWorkspacePages(role)} onNavigate={onNavigate} />;
+  }),
 ];
 
 const pageIdsByRole: Record<AdminRole, string[]> = {
-  admin: allPages.map((item) => item.id),
-  accountant: ['accountant-home', 'finance', 'payments', 'settlements', 'accountant-orders', 'accountant-audit'],
-  advisor: ['advisor-home', 'assisted-orders', 'support', 'receipts', 'advisor-deliveries', 'catalogue', 'campaigns', 'reviews-returns', 'data-tools'],
-  logistics: ['logistics-home', 'couriers', 'dispatch', 'delivery-zones', 'shipments', 'vendor-moderation', 'inventory', 'movements', 'partner-sellers', 'returns-logistics'],
-  courier: ['courier-home', 'cash', 'courier-history'],
-  seller: ['seller-home', 'seller-application', 'seller-store', 'seller-products', 'seller-create', 'seller-stock', 'seller-orders', 'seller-shipments', 'seller-marketplace', 'seller-statements', 'seller-disputes'],
+  admin: [
+    'admin-home',
+    'team', 'store-approvals', 'partner-sellers', 'catalog-ads', 'campaigns', 'inventory',
+    'movements', 'returns-logistics', 'reviews-returns', 'admin-content', 'data-tools', 'security', 'settings',
+    'orders', 'assisted-orders', 'support', 'receipts',
+    'advisor-deliveries', 'dispatch', 'shipments', 'couriers', 'delivery-zones', 'cash', 'courier-history',
+    'finance', 'payments', 'settlements',
+    'audit', 'admin-reports',
+    'help-center',
+  ],
+  accountant: ['accountant-home', 'finance', 'payments', 'settlements', 'accountant-orders', 'accountant-audit', 'help-center'],
+  advisor: ['advisor-home', 'assisted-orders', 'support', 'receipts', 'advisor-deliveries', 'catalogue', 'campaigns', 'reviews-returns', 'data-tools', 'help-center'],
+  logistics: ['logistics-home', 'couriers', 'dispatch', 'delivery-zones', 'shipments', 'vendor-moderation', 'inventory', 'movements', 'partner-sellers', 'returns-logistics', 'help-center'],
+  courier: ['courier-home', 'cash', 'courier-history', 'help-center'],
+  seller: ['seller-home', 'seller-application', 'seller-store', 'seller-products', 'seller-create', 'seller-stock', 'seller-orders', 'seller-shipments', 'seller-marketplace', 'seller-statements', 'seller-disputes', 'help-center'],
 };
 
 export function getWorkspacePages(role: AdminRole): WorkspacePage[] {

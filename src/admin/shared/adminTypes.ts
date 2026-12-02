@@ -7,12 +7,14 @@ export type AdminRole =
   | 'seller';
 
 export interface AdminSession {
+  accountId?: string;
   email: string;
   name: string;
   role: AdminRole;
   signedInAt: string;
   phone?: string;
   address?: string;
+  storeName?: string;
 }
 
 export interface WorkRow {

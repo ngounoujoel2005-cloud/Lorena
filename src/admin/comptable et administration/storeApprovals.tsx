@@ -2,13 +2,12 @@ import { useState } from 'react';
 import { BadgeCheck, CircleAlert, FileCheck2, Store, X } from 'lucide-react';
 import { MetricCards, PageHeading } from '../shared/adminPages';
 import { updateAdminDemo, useAdminDemo, type StoreApplicationStatus } from './adminDemoStore';
-import { updateSellerPortal, useSellerPortal } from '../vendeur/sellerPortalStore';
+import { updateSellerPortalForStore } from '../vendeur/sellerPortalStore';
 
 const statuses: StoreApplicationStatus[] = ['En attente de vérification', 'Approuvée', 'Rejetée', 'Informations complémentaires requises'];
 
 export function StoreApprovalsPage() {
   const { storeApplications } = useAdminDemo();
-  const portal = useSellerPortal();
   const [selectedId, setSelectedId] = useState(storeApplications.find((item) => item.status === 'En attente de vérification')?.id ?? storeApplications[0]?.id ?? '');
   const [reason, setReason] = useState('');
   const [notice, setNotice] = useState('');
@@ -45,8 +44,8 @@ export function StoreApprovalsPage() {
         status: 'Journalisé',
       }, ...current.auditEvents],
     }));
-    if (selected.storeName === portal.store.name && status === 'Approuvée') {
-      updateSellerPortal((current) => ({ ...current, store: { ...current.store, status: 'Active', configured: true } }));
+    if (status === 'Approuvée') {
+      updateSellerPortalForStore(selected.storeName, (current) => ({ ...current, store: { ...current.store, status: 'Active', configured: true } }));
     }
     setNotice(`${selected.storeName} : ${status.toLocaleLowerCase('fr')} · notification vendeur simulée.`);
     setReason('');
