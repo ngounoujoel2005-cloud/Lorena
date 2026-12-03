@@ -22,6 +22,8 @@ import { HeroShowcaseCarousel } from './HeroShowcaseCarousel';
 import { ProductCard } from './ProductCard';
 import { ProductCarouselRow } from './ProductCarouselRow';
 import { ProductImage } from './ProductImage';
+import type { StorefrontSection } from '../../admin/shared/storefrontMerchandisingStore';
+import { hasCustomerAccount, productPriceForCustomer } from '../utils/customerPricing';
 
 interface HomePageScreenProps {
   locale: Locale;
@@ -37,6 +39,8 @@ interface HomePageScreenProps {
   onNotifyMe?: (product: Product) => void;
   onSelectCategory: (slug: CategorySlug) => void;
   onClearHistory?: () => void;
+  merchandisingSections?: StorefrontSection[];
+  merchandisingProducts?: Product[];
 }
 
 export function HomePageScreen({
@@ -53,6 +57,8 @@ export function HomePageScreen({
   onNotifyMe,
   onSelectCategory,
   onClearHistory,
+  merchandisingSections = [],
+  merchandisingProducts = PRODUCTS,
 }: HomePageScreenProps) {
   const t = TRANSLATIONS[locale];
   const [bestOfferTab, setBestOfferTab] = useState<'new' | 'clearance'>('new');
@@ -60,6 +66,28 @@ export function HomePageScreen({
   const bestOffersRef = useRef<HTMLDivElement>(null);
   const historyRowRef = useRef<HTMLDivElement>(null);
   const vipPromoRowRef = useRef<HTMLDivElement>(null);
+  const sectionById = useMemo(
+    () => new Map(merchandisingSections.map((section) => [section.id, section])),
+    [merchandisingSections]
+  );
+  const sectionConfig = (id: string) => sectionById.get(id);
+  const isSectionActive = (id: string) => sectionConfig(id)?.active ?? true;
+  const sectionTitle = (id: string, fallback: string) => {
+    const config = sectionConfig(id);
+    if (!config) return fallback;
+    return locale === 'fr' ? config.titleFr : config.titleEn;
+  };
+  const sectionDescription = (id: string, fallback: string) => {
+    const config = sectionConfig(id);
+    if (!config) return fallback;
+    return locale === 'fr' ? config.descriptionFr : config.descriptionEn;
+  };
+  const productsForSection = (id: string, fallback: Product[]) => {
+    const config = sectionConfig(id);
+    if (!config) return fallback;
+    const catalogById = new Map(merchandisingProducts.map((product) => [product.id, product]));
+    return uniqueById(config.productIds.map((productId) => catalogById.get(productId)).filter((product): product is Product => Boolean(product)));
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -82,13 +110,13 @@ export function HomePageScreen({
     });
   };
 
-  const bestOffersList = PRODUCTS.filter((p) =>
+  const defaultBestOffersList = PRODUCTS.filter((p) =>
     bestOfferTab === 'new'
       ? p.sections.includes('best_offers_new')
       : p.sections.includes('best_offers_clearance')
   );
 
-  const vipLuxuryList = useMemo(() => {
+  const defaultVipLuxuryList = useMemo(() => {
     const preferredIds = [
       'watch-chronos-steel',
       'headphones-studio-anc',
@@ -108,7 +136,7 @@ export function HomePageScreen({
     return uniqueById([...preferred, ...highValue]);
   }, []);
 
-  const dailySelectionList = uniqueById(
+  const defaultDailySelectionList = uniqueById(
     PRODUCTS.filter((p) => p.sections.includes('daily_selection')).concat(
       PRODUCTS.filter((p) => p.sections.includes('freezers')).slice(0, 2)
     )
@@ -118,13 +146,13 @@ export function HomePageScreen({
     (p) => p.sections.includes('kitchen') || p.sections.includes('blenders')
   ).slice(0, 6);
 
-  const coolingList = uniqueById(
+  const defaultCoolingList = uniqueById(
     PRODUCTS.filter((p) => p.sections.includes('cooling')).concat(
       PRODUCTS.filter((p) => p.sections.includes('best_offers_new')).slice(1, 5)
     )
   );
 
-  const secondHandList = uniqueById(
+  const defaultSecondHandList = uniqueById(
     PRODUCTS.filter((p) => p.sections.includes('second_hand')).concat(
       PRODUCTS.filter((p) => p.sections.includes('hightech')).slice(0, 4)
     )
@@ -142,7 +170,7 @@ export function HomePageScreen({
     )
   ).slice(0, 6);
 
-  const smartTvList = uniqueById(
+  const defaultSmartTvList = uniqueById(
     PRODUCTS.filter((p) => p.sections.includes('smart_tv')).concat(
       PRODUCTS.filter(
         (p) => p.id === 'speaker-sonus-360' || p.id === 'headphones-studio-anc'
@@ -150,22 +178,52 @@ export function HomePageScreen({
     )
   );
 
-  const freezersList = uniqueById(
+  const defaultFreezersList = uniqueById(
     PRODUCTS.filter((p) => p.sections.includes('freezers')).concat(
       PRODUCTS.filter((p) => p.sections.includes('daily_selection')).slice(0, 2)
     )
   );
 
-  const blendersList = PRODUCTS.filter(
+  const defaultBlendersList = PRODUCTS.filter(
     (p) => p.sections.includes('blenders') || p.sections.includes('kitchen')
   ).slice(0, 6);
 
-  const topDiscountsList = PRODUCTS.filter((p) =>
+  const defaultTopDiscountsList = PRODUCTS.filter((p) =>
     p.sections.includes('top_discounts')
   );
 
+  const bestOffersList = productsForSection(
+    bestOfferTab === 'new' ? 'best-offers-new' : 'best-offers-clearance',
+    defaultBestOffersList
+  );
+  const vipLuxuryList = productsForSection('vip-products', defaultVipLuxuryList);
+  const dailySelectionList = productsForSection('daily-selection', defaultDailySelectionList);
+  const coolingList = productsForSection('trending', defaultCoolingList);
+  const secondHandList = productsForSection('second-hand', defaultSecondHandList);
+  const smartTvList = productsForSection('smart-tv', defaultSmartTvList);
+  const freezersList = productsForSection('freezers', defaultFreezersList);
+  const blendersList = productsForSection('blenders', defaultBlendersList);
+  const topDiscountsList = productsForSection('top-discounts', defaultTopDiscountsList);
+  const dailySpecialProducts = productsForSection(
+    'daily-specials',
+    PRODUCTS.filter((product) => (product.discountPct ?? 0) > 0).slice(0, 4)
+  );
+  const promotionalSections = ['vip-accessories', 'flash-offers', 'good-deals']
+    .map((id) => sectionConfig(id))
+    .filter((section): section is StorefrontSection => Boolean(section?.active))
+    .map((section) => ({
+      ...section,
+      product: (() => {
+        const product = productsForSection(section.id, []).find((candidate) => candidate.stockQty > 0);
+        return product ? productPriceForCustomer(product, hasCustomerAccount()) : undefined;
+      })(),
+    }))
+    .filter((section): section is StorefrontSection & { product: Product } => Boolean(section.product));
+
   const findProduct = (id: string) =>
     PRODUCTS.find((p) => p.id === id) ?? PRODUCTS[0];
+  const kettleBannerProduct = productPriceForCustomer(findProduct('kettle-winning-18'), hasCustomerAccount());
+  const acBannerProduct = productPriceForCustomer(findProduct('ac-icona-125'), hasCustomerAccount());
 
   const historyProducts = useMemo(
     () =>
@@ -293,8 +351,11 @@ export function HomePageScreen({
       />
 
       {/* 1.5 DAILY SPECIALS — 4 ROTATING FEATURED DEALS UPDATED BY DAY OF WEEK */}
-      <DailySpecialsSection
+      {isSectionActive('daily-specials') && <DailySpecialsSection
         locale={locale}
+        products={dailySpecialProducts}
+        title={sectionTitle('daily-specials', locale === 'fr' ? 'Offres Spéciales du Jour' : 'Daily Specials')}
+        description={sectionDescription('daily-specials', locale === 'fr' ? '4 promotions exclusives qui changent automatiquement selon le jour de la semaine.' : '4 rotating featured deals that update automatically by day of the week.')}
         wishlistIds={wishlistIds}
         compareIds={compareIds}
         recentlyAddedId={recentlyAddedId}
@@ -302,10 +363,10 @@ export function HomePageScreen({
         onQuickAdd={onQuickAdd}
         onToggleWishlist={onToggleWishlist}
         onToggleCompare={onToggleCompare}
-      />
+      />}
 
       {/* 1.75 MES OFFRES & ACCESSOIRES VIP / PRESTIGE + PRODUITS EN DÉFILEMENT */}
-      <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
+      {(isSectionActive('vip-products') || promotionalSections.length > 0) && <section className="w-full min-w-0 px-3 sm:px-4 space-y-4">
         <div className="ice-surface rounded-3xl p-4 sm:p-6 space-y-5">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -316,8 +377,8 @@ export function HomePageScreen({
               </span>
               <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#000000]">
                 {locale === 'fr'
-                  ? 'Mes Offres, Accessoires VIP & Good Deals'
-                  : 'My Offers, VIP Luxury Gear & Good Deals'}
+                  ? sectionTitle('vip-products', 'Mes Offres, Accessoires VIP & Good Deals')
+                  : sectionTitle('vip-products', 'My Offers, VIP Luxury Gear & Good Deals')}
               </h2>
             </div>
 
@@ -357,7 +418,7 @@ export function HomePageScreen({
           </div>
 
           {/* 3 Eye-Catching Promotional Highlights (VIP / Offers / Good Deal & Loto) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {merchandisingSections.length === 0 && <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             {/* Card 1: Accessoires VIP / Prestige */}
             <div
               role="button"
@@ -486,19 +547,32 @@ export function HomePageScreen({
                 />
               </div>
             </div>
-          </div>
+          </div>}
+          {merchandisingSections.length > 0 && <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {promotionalSections.map((promo, index) => <button key={promo.id} type="button" onClick={() => onSelectProduct(promo.product)}
+              className={`${index === 0 ? 'ice-obsidian text-white' : index === 1 ? 'ice-violet text-white' : 'ice-yellow text-[#000000]'} relative flex min-h-48 items-center justify-between gap-3 overflow-hidden rounded-3xl p-5 text-left`}>
+              <span className="relative z-10 min-w-0">
+                <span className="inline-flex rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider">{locale === 'fr' ? promo.titleFr : promo.titleEn}</span>
+                <span className="mt-2 block text-sm font-bold leading-5">{locale === 'fr' ? promo.descriptionFr : promo.descriptionEn}</span>
+                <span className="mt-3 block text-[10px] font-bold">{promo.product.nameFr} · {new Intl.NumberFormat('fr-FR').format(promo.product.price)} FCFA</span>
+              </span>
+              <span className="ice-product-trap relative z-10 grid h-20 w-20 shrink-0 place-items-center rounded-2xl p-2 sm:h-24 sm:w-24">
+                <ProductImage src={promo.product.image} alt={promo.product.nameFr} className="h-full w-full object-contain" />
+              </span>
+            </button>)}
+          </div>}
 
           {/* Continuously Scrolling VIP & Promo Products Carousel Underneath */}
-          {renderAutoScrollingProducts(vipLuxuryList, 'vip-promo', vipPromoRowRef)}
+          {isSectionActive('vip-products') && vipLuxuryList.length > 0 && renderAutoScrollingProducts(vipLuxuryList, 'vip-promo', vipPromoRowRef)}
         </div>
-      </section>
+      </section>}
 
       {/* 2. PARCOURIR PAR CATÉGORIE — CIRCULAR CRYSTAL ICE MEDALLIONS */}
-      <section className="w-full min-w-0 px-3 sm:px-4">
+      {isSectionActive('browse-categories') && <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="ice-surface rounded-3xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-lg sm:text-xl font-bold text-[#000000]">
-              {t.browseByCategory}
+              {sectionTitle('browse-categories', t.browseByCategory)}
             </h2>
             <button
               type="button"
@@ -510,7 +584,7 @@ export function HomePageScreen({
           </div>
 
           <div className="flex items-start gap-4 overflow-x-auto no-scrollbar pb-1">
-            {CATEGORIES_META.map((cat) => (
+            {CATEGORIES_META.filter((cat) => sectionConfig('browse-categories')?.categoryIds?.includes(cat.slug) ?? true).map((cat) => (
               <ActionIconTooltip
                 key={cat.slug}
                 text={
@@ -544,16 +618,16 @@ export function HomePageScreen({
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* 3. MEILLEURES OFFRES — OBSIDIAN CRYSTAL ICE CONTAINER WITH TIMER, TABS & AUTO-SCROLL */}
-      <section className="w-full min-w-0 px-3 sm:px-4">
+      {isSectionActive(bestOfferTab === 'new' ? 'best-offers-new' : 'best-offers-clearance') && bestOffersList.length > 0 && <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="ice-obsidian rounded-3xl p-4 sm:p-6 text-white space-y-5">
           {/* Top Row: Title + Countdown + Carousel Arrows */}
           <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
-                {t.bestOffers}
+                {sectionTitle(bestOfferTab === 'new' ? 'best-offers-new' : 'best-offers-clearance', t.bestOffers)}
               </h2>
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <button
@@ -655,11 +729,11 @@ export function HomePageScreen({
           {/* Auto-Scrolling Right-to-Left Product Carousel */}
           {renderAutoScrollingProducts(bestOffersList, `best-${bestOfferTab}`, bestOffersRef)}
         </div>
-      </section>
+      </section>}
 
       {/* 4. SÉLECTION DU JOUR + 3-COLUMN REASSURANCE BAR */}
-      <ProductCarouselRow
-        title={t.dailySelection}
+      {isSectionActive('daily-selection') && dailySelectionList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('daily-selection', t.dailySelection)}
         products={dailySelectionList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -674,7 +748,7 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
 
       {/* 3-Column Trust & Logistics Bar Encased in Frosted Crystal Ice */}
       <section className="w-full min-w-0 px-3 sm:px-4">
@@ -950,8 +1024,8 @@ export function HomePageScreen({
       </section>
 
       {/* 6. LES INCONTOURNABLES DU MOMENT + FULL-WIDTH CRYSTAL PROMO BANNER */}
-      <ProductCarouselRow
-        title={t.trendingNow}
+      {isSectionActive('trending') && coolingList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('trending', t.trendingNow)}
         products={coolingList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -965,7 +1039,7 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
 
       <section className="w-full min-w-0 px-3 sm:px-4">
         <div
@@ -1002,11 +1076,9 @@ export function HomePageScreen({
             </p>
             <div className="mt-2.5 flex flex-wrap items-center justify-center md:justify-start gap-3">
               <span className="glass-pill-gold px-4 py-1 rounded-full text-[#000000] font-display text-xl sm:text-2xl font-extrabold tabular-nums">
-                14 500 Fcfa
+                {new Intl.NumberFormat('fr-FR').format(kettleBannerProduct.price)} FCFA
               </span>
-              <span className="text-sm text-white/60 line-through tabular-nums">
-                25 000 Fcfa
-              </span>
+              {kettleBannerProduct.oldPrice && <span className="text-sm text-white/60 line-through tabular-nums">{new Intl.NumberFormat('fr-FR').format(kettleBannerProduct.oldPrice)} FCFA</span>}
             </div>
           </div>
           <span className="glass-pill-cta px-6 py-2.5 rounded-full text-white font-display text-xs font-extrabold uppercase shrink-0">
@@ -1016,8 +1088,8 @@ export function HomePageScreen({
       </section>
 
       {/* 7. L'UNIVERS DES SUSPENDUS (SECONDE MAIN) + DUAL PROMO BANNERS */}
-      <ProductCarouselRow
-        title={t.secondHandUniverse}
+      {isSectionActive('second-hand') && secondHandList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('second-hand', t.secondHandUniverse)}
         products={secondHandList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -1031,7 +1103,7 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
 
       <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1220,8 +1292,8 @@ export function HomePageScreen({
       </section>
 
       {/* 10. SMART TV + DUAL VIOLET CRYSTAL BANNERS */}
-      <ProductCarouselRow
-        title={t.smartTvSection}
+      {isSectionActive('smart-tv') && smartTvList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('smart-tv', t.smartTvSection)}
         products={smartTvList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -1235,7 +1307,7 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
 
       <section className="w-full min-w-0 px-3 sm:px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1260,7 +1332,7 @@ export function HomePageScreen({
                   : 'Say goodbye to heat, hello comfort!'}
               </p>
               <span className="glass-pill-black mt-2 inline-block px-3.5 py-1.5 rounded-full text-[#F4BE38] font-display text-lg sm:text-2xl font-extrabold tabular-nums">
-                157 900 Fcfa
+                {new Intl.NumberFormat('fr-FR').format(acBannerProduct.price)} FCFA
               </span>
             </div>
             <ActionIconTooltip
@@ -1326,8 +1398,8 @@ export function HomePageScreen({
       </section>
 
       {/* 11. GARDEZ TOUT FRAIS (#000000 HEADER) + MIXEZ + TOP RÉDUCTIONS (accuille_nkcl10 / accuille_nkcl4) */}
-      <ProductCarouselRow
-        title={t.keepFreshSection}
+      {isSectionActive('freezers') && freezersList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('freezers', t.keepFreshSection)}
         products={freezersList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -1342,10 +1414,10 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
 
-      <ProductCarouselRow
-        title={t.mixSavorSection}
+      {isSectionActive('blenders') && blendersList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('blenders', t.mixSavorSection)}
         products={blendersList.length > 0 ? blendersList : kitchenList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -1359,10 +1431,10 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
 
-      <ProductCarouselRow
-        title={t.topDiscountsSection}
+      {isSectionActive('top-discounts') && topDiscountsList.length > 0 && <ProductCarouselRow
+        title={sectionTitle('top-discounts', t.topDiscountsSection)}
         products={topDiscountsList}
         locale={locale}
         wishlistIds={wishlistIds}
@@ -1376,7 +1448,29 @@ export function HomePageScreen({
         onToggleCompare={onToggleCompare}
         onNotifyMe={onNotifyMe}
         onViewAll={onSelectCategory}
-      />
+      />}
+
+      {merchandisingSections.filter((section) => section.custom && section.active && section.kind === 'carousel').map((section) => {
+        const products = productsForSection(section.id, []);
+        if (products.length === 0) return null;
+        return <ProductCarouselRow
+          key={section.id}
+          title={locale === 'fr' ? section.titleFr : section.titleEn}
+          subtitle={locale === 'fr' ? section.descriptionFr : section.descriptionEn}
+          products={products}
+          locale={locale}
+          wishlistIds={wishlistIds}
+          compareIds={compareIds}
+          waitlistIds={waitlistIds}
+          recentlyAddedId={recentlyAddedId}
+          onSelectProduct={onSelectProduct}
+          onQuickAdd={onQuickAdd}
+          onToggleWishlist={onToggleWishlist}
+          onToggleCompare={onToggleCompare}
+          onNotifyMe={onNotifyMe}
+          onViewAll={onSelectCategory}
+        />;
+      })}
     </div>
   );
 }

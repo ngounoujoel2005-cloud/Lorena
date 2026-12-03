@@ -371,7 +371,7 @@ export function Footer({ locale, onNavigate }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-white/80 text-xs">
               <li>
-                <button type="button" onClick={() => onNavigate('home')} className="hover:text-[#F4BE38] cursor-pointer">
+                <button type="button" onClick={() => onNavigate('stores')} className="hover:text-[#F4BE38] cursor-pointer">
                   {locale === 'fr' ? 'Boutique' : 'Storefront'}
                 </button>
               </li>
@@ -452,7 +452,7 @@ export function Footer({ locale, onNavigate }: FooterProps) {
 
         {/* Bottom Payment Methods & Copyright */}
         <div className="border-t border-white/15 bg-black/25">
-          <div className="px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="px-4 sm:px-8 py-5 grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
               <ActionIconTooltip
                 focusable
@@ -484,7 +484,11 @@ export function Footer({ locale, onNavigate }: FooterProps) {
               </span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <p className="text-center text-[10px] font-medium text-white/50">
+              design by ngounou joel 682693232 / 658630460
+            </p>
+
+            <div className="flex items-center justify-center gap-4 sm:justify-self-end">
               <span className="text-xs text-white/70">{t.copyright}</span>
               <ActionIconTooltip
                 placement="left"

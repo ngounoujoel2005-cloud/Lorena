@@ -11,11 +11,15 @@ import { useMemo } from 'react';
 import { PRODUCTS } from '../data/catalog';
 import { Locale, Product } from '../types/store';
 import { formatXAF } from '../utils/format';
+import { hasCustomerAccount, productPriceForCustomer } from '../utils/customerPricing';
 import { ActionIconTooltip } from './ActionIconTooltip';
 import { ProductImage } from './ProductImage';
 
 interface DailySpecialsSectionProps {
   locale: Locale;
+  products?: Product[];
+  title?: string;
+  description?: string;
   wishlistIds: string[];
   compareIds?: string[];
   recentlyAddedId: string | null;
@@ -47,6 +51,9 @@ const WEEKDAYS_EN = [
 
 export function DailySpecialsSection({
   locale,
+  products,
+  title,
+  description,
   wishlistIds,
   compareIds = [],
   recentlyAddedId,
@@ -60,6 +67,7 @@ export function DailySpecialsSection({
     locale === 'fr' ? WEEKDAYS_FR[dayOfWeek] : WEEKDAYS_EN[dayOfWeek];
 
   const featuredDeals = useMemo(() => {
+    if (products) return products.slice(0, 4);
     const eligible = PRODUCTS.filter(
       (p) => p.stockQty > 0 && (p.discountPct ?? 0) > 0
     ).sort((a, b) => (b.discountPct ?? 0) - (a.discountPct ?? 0));
@@ -88,7 +96,9 @@ export function DailySpecialsSection({
     }
 
     return picks;
-  }, [dayOfWeek]);
+  }, [dayOfWeek, products]);
+
+  if (featuredDeals.length === 0) return null;
 
   return (
     <section
@@ -119,8 +129,8 @@ export function DailySpecialsSection({
                   className="font-display text-xl sm:text-2xl font-extrabold text-[#000000]"
                 >
                   {locale === 'fr'
-                    ? 'Offres Spéciales du Jour'
-                    : 'Daily Specials'}
+                    ? title || 'Offres Spéciales du Jour'
+                      : title || 'Daily Specials'}
                 </h2>
                 <span className="glass-pill-gold px-3 py-0.5 rounded-full text-[#000000] text-[11px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1">
                   <ActionIconTooltip
@@ -138,9 +148,9 @@ export function DailySpecialsSection({
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#3F3F56] font-medium mt-0.5">
-                {locale === 'fr'
+                {description || (locale === 'fr'
                   ? '4 promotions exclusives qui changent automatiquement selon le jour de la semaine.'
-                  : '4 rotating featured deals that update automatically by day of the week.'}
+                  : '4 rotating featured deals that update automatically by day of the week.')}
               </p>
             </div>
           </div>
@@ -153,7 +163,8 @@ export function DailySpecialsSection({
         {/* 4 Rotating Featured Deal Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {featuredDeals.map((product) => {
-            const title = locale === 'fr' ? product.nameFr : product.nameEn;
+            const displayProduct = productPriceForCustomer(product, hasCustomerAccount());
+            const title = locale === 'fr' ? displayProduct.nameFr : displayProduct.nameEn;
             const isWishlisted = wishlistIds.includes(product.id);
             const isCompared = compareIds.includes(product.id);
             const justAdded = recentlyAddedId === product.id;
@@ -166,9 +177,9 @@ export function DailySpecialsSection({
                 {/* Product Ice Chamber with unclipped top-right action tooltips */}
                 <div className="relative">
                   <div className="ice-product-trap relative aspect-[4/3] w-full rounded-2xl p-3 flex items-center justify-center">
-                    {product.discountPct && (
+                    {displayProduct.discountPct && (
                       <span className="glass-pill-gold absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded-full text-[#000000] text-[11px] font-extrabold tabular-nums">
-                        -{product.discountPct}%
+                        -{displayProduct.discountPct}%
                       </span>
                     )}
 
@@ -189,7 +200,7 @@ export function DailySpecialsSection({
                         className="w-full h-full cursor-pointer rounded-xl"
                       >
                         <ProductImage
-                          src={product.image}
+                          src={displayProduct.image}
                           alt={title}
                           className="w-full h-full object-contain"
                         />
@@ -318,11 +329,11 @@ export function DailySpecialsSection({
 
                   <div className="mt-2 flex items-baseline gap-2">
                     <span className="font-display text-base font-extrabold text-[#000000] tabular-nums">
-                      {formatXAF(product.price)}
+                      {formatXAF(displayProduct.price)}
                     </span>
-                    {product.oldPrice && (
+                    {displayProduct.oldPrice && (
                       <span className="text-[11px] text-[#3F3F56] line-through tabular-nums">
-                        {formatXAF(product.oldPrice)}
+                        {formatXAF(displayProduct.oldPrice)}
                       </span>
                     )}
                   </div>

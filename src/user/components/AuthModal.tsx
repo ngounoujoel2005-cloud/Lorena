@@ -30,7 +30,7 @@ export function AuthModal({
   onAuthSuccess,
 }: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
-  const [method, setMethod] = useState<'phone' | 'email'>('phone');
+  const [method, setMethod] = useState<'phone' | 'email'>('email');
   const [fullName, setFullName] = useState('');
   const [phoneDigits, setPhoneDigits] = useState('');
   const [email, setEmail] = useState('');
@@ -40,6 +40,7 @@ export function AuthModal({
   const [logoFailed, setLogoFailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resetSent, setResetSent] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -52,19 +53,25 @@ export function AuthModal({
 
   if (!isOpen) return null;
 
-  const handleGoogleContinue = () => {
-    onAuthSuccess({
-      fullName: 'Client Google Lorena',
-      phone: '+237 693 71 25 25',
-      email: 'client@lorenamarket.cm',
-      provider: 'google',
-    });
-    onClose();
+  const handleGoogleContinue = async () => {
+    setError(null);
+    try {
+      const response = await fetch('/api/auth/sign-in/social', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider: 'google', callbackURL: window.location.origin }) });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload.error || !payload.url) throw new Error(payload.message || 'Connexion Google indisponible.');
+      window.location.assign(payload.url);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Connexion Google indisponible.');
+    }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (method === 'phone') {
+      setError(locale === 'fr' ? 'La connexion par téléphone sera activée après le raccordement du fournisseur SMS.' : 'Phone sign-in will be available after an SMS provider is connected.');
+      return;
+    }
 
     if (mode === 'forgot') {
       const target =
@@ -80,7 +87,14 @@ export function AuthModal({
         );
         return;
       }
-      setResetSent(true);
+      setBusy(true);
+      try {
+        const response = await fetch('/api/auth/request-password-reset', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email.trim(), redirectTo: window.location.origin }) });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || payload.error) throw new Error(payload.message || 'Impossible d’envoyer le lien de réinitialisation.');
+        setResetSent(true);
+      } catch (caught) { setError(caught instanceof Error ? caught.message : 'Échec de la demande.'); }
+      finally { setBusy(false); }
       return;
     }
 
@@ -112,7 +126,7 @@ export function AuthModal({
       return;
     }
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       setError(
         locale === 'fr'
           ? 'Le mot de passe doit contenir au moins 6 caractères.'
@@ -121,23 +135,30 @@ export function AuthModal({
       return;
     }
 
-    const formattedPhone = phoneDigits.trim()
-      ? `+237 ${phoneDigits.replace(/\D/g, '')}`
-      : '+237 693 71 25 25';
-
-    onAuthSuccess({
-      fullName:
-        fullName.trim() ||
-        (method === 'email'
-          ? email.split('@')[0]
-          : locale === 'fr'
-          ? 'Client Lorena'
-          : 'Lorena Customer'),
-      phone: formattedPhone,
-      email: email.trim() || 'client@lorenamarket.cm',
-      provider: method,
-    });
-    onClose();
+    setBusy(true);
+    try {
+      const registering = mode === 'register';
+      const response = await fetch(registering ? '/api/auth/sign-up/email' : '/api/auth/sign-in/email', {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(registering ? { name: fullName.trim(), email: email.trim(), password } : { email: email.trim(), password, rememberMe }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.error) throw new Error(result.message || result.error?.message || (locale === 'fr' ? 'Identifiants invalides.' : 'Invalid credentials.'));
+      if (registering) { setResetSent(true); return; }
+      const meResponse = await fetch('/api/auth/me', { credentials: 'same-origin' });
+      const me = await meResponse.json().catch(() => ({}));
+      if (!meResponse.ok || !me.user) throw new Error(locale === 'fr' ? 'Vérifiez votre adresse e-mail avant de vous connecter.' : 'Verify your email before signing in.');
+      const user = me.user;
+      if (['ADMIN', 'SUPPORT_CATALOG', 'LOGISTICS_STOCK', 'COURIER', 'VENDOR'].includes(user.role)) {
+        if (user.role === 'VENDOR' && me.vendorApplication?.store?.status !== 'APPROVED') throw new Error(locale === 'fr' ? 'Votre boutique attend encore sa validation.' : 'Your store is awaiting approval.');
+        window.location.assign('/admin');
+        return;
+      }
+      onAuthSuccess({ fullName: user.name, phone: user.phone ?? '', email: user.email, provider: 'email' });
+      onClose();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Connexion impossible.');
+    } finally { setBusy(false); }
   };
 
   const titleText =
@@ -451,7 +472,8 @@ export function AuthModal({
             >
               <button
                 type="submit"
-                className="glass-pill-cta w-full min-h-[50px] px-4 py-2 rounded-full text-white font-display font-bold text-sm flex items-center justify-between cursor-pointer"
+                disabled={busy}
+                className="glass-pill-cta w-full min-h-[50px] px-4 py-2 rounded-full text-white font-display font-bold text-sm flex items-center justify-between cursor-pointer disabled:opacity-60"
               >
                 <span className="w-8" aria-hidden="true" />
                 <span>

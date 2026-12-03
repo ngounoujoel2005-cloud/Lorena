@@ -2,6 +2,7 @@ import { BellRing, Check, Heart, Scale, ShoppingCart } from 'lucide-react';
 import { TRANSLATIONS } from '../i18n/translations';
 import { Locale, Product } from '../types/store';
 import { formatXAF } from '../utils/format';
+import { hasCustomerAccount, productPriceForCustomer } from '../utils/customerPricing';
 import { ActionIconTooltip } from './ActionIconTooltip';
 import { ProductImage } from './ProductImage';
 
@@ -37,8 +38,9 @@ export function ProductCard({
   disableKeyboardFocus = false,
 }: ProductCardProps) {
   const t = TRANSLATIONS[locale];
-  const title = locale === 'fr' ? product.nameFr : product.nameEn;
-  const isOutOfStock = product.stockQty <= 0;
+  const displayProduct = productPriceForCustomer(product, hasCustomerAccount());
+  const title = locale === 'fr' ? displayProduct.nameFr : displayProduct.nameEn;
+  const isOutOfStock = displayProduct.stockQty <= 0;
   const tabIdx = disableKeyboardFocus ? -1 : undefined;
 
   return (
@@ -52,19 +54,19 @@ export function ProductCard({
         <div className="ice-product-trap relative aspect-[4/3] w-full rounded-2xl p-3 flex items-center justify-center">
           {/* Top-Left Crystal Badges */}
           <div className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
-            {product.badgeType === 'new' && (
+            {displayProduct.badgeType === 'new' && (
               <span className="glass-pill-black px-2 py-0.5 rounded-full text-white text-[10px] font-bold">
                 {t.newBadge}
               </span>
             )}
-            {product.badgeType === 'clearance' && (
+            {displayProduct.badgeType === 'clearance' && (
               <span className="glass-pill-blue px-2 py-0.5 rounded-full text-white text-[10px] font-bold">
                 {t.clearanceBadge}
               </span>
             )}
-            {product.discountPct && (
+            {displayProduct.discountPct && (
               <span className="glass-pill-gold px-2 py-0.5 rounded-full text-[#000000] text-[10px] font-extrabold tabular-nums">
-                -{product.discountPct} %
+                -{displayProduct.discountPct} %
               </span>
             )}
           </div>
@@ -87,7 +89,7 @@ export function ProductCard({
               className="w-full h-full cursor-pointer rounded-xl"
             >
               <ProductImage
-                src={product.image}
+                src={displayProduct.image}
                 alt={title}
                 className="w-full h-full object-contain"
               />
@@ -183,7 +185,7 @@ export function ProductCard({
         </div>
 
         {/* Second Hand Verified Badge (Bottom Left outside chamber for unclipped tooltip) */}
-        {product.badgeType === 'second_hand' && (
+        {displayProduct.badgeType === 'second_hand' && (
           <div className="absolute bottom-2 left-4 z-20">
             <ActionIconTooltip
               focusable={!disableKeyboardFocus}
@@ -219,11 +221,11 @@ export function ProductCard({
         {/* Prices */}
         <div className="mt-2">
           <span className="block font-display text-[15px] font-extrabold text-[#000000] tabular-nums">
-            {formatXAF(product.price)}
+            {formatXAF(displayProduct.price)}
           </span>
-          {product.oldPrice && (
+          {displayProduct.oldPrice && (
             <span className="block text-[11px] text-[#3F3F56] line-through tabular-nums">
-              {formatXAF(product.oldPrice)}
+              {formatXAF(displayProduct.oldPrice)}
             </span>
           )}
         </div>

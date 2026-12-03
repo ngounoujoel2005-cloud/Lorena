@@ -359,17 +359,13 @@ export function GeminiChatbot({
     setIsSending(true);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch('/api/ai/lorena', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: trimmed,
           history: historyPayload,
           locale,
-          modelMode,
-          catalogContext,
-          appContext,
-          focusContext,
         }),
       });
 

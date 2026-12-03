@@ -1,39 +1,36 @@
 import { useEffect, useState } from 'react';
 import { LoginPage } from './adminportal/LoginPage';
-import { ADMIN_SESSION_KEY, getDemoAccounts, saveDemoAccountProfile, type DemoAccount } from './adminportal/demoAccounts';
+import { ADMIN_SESSION_KEY, saveDemoAccountProfile, type DemoAccount } from './adminportal/demoAccounts';
 import { AdminShell } from './shared/AdminShell';
 import type { AdminSession } from './shared/adminTypes';
-import { ROLE_LABELS } from './shared/adminTypes';
 import { getWorkspaceHomeId, getWorkspacePage, getWorkspacePages } from './shared/workspaces';
 import { recordAdvisorActivity, recordAdvisorLogin, recordAdvisorLogout } from './shared/advisorActivityStore';
 
-function readSession(): AdminSession | null {
-  try {
-    const saved = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (!saved) return null;
-    const session = JSON.parse(saved) as AdminSession;
-    if (!session.email || !session.name || !(session.role in ROLE_LABELS)) return null;
-    const accounts = getDemoAccounts();
-    const account = accounts.find((item) => item.id === session.accountId)
-      ?? accounts.find((item) => item.email.toLowerCase() === session.email.toLowerCase() && item.role === session.role);
-    if (!account || account.role !== session.role) return null;
-    return {
-      ...session,
-      accountId: account.id,
-      phone: session.phone ?? account?.phone ?? '',
-      address: session.address ?? account?.address ?? '',
-      storeName: account.storeName,
-    };
-  } catch {
-    return null;
-  }
-}
-
 export function AdminPortal() {
-  const [session, setSession] = useState<AdminSession | null>(() => readSession());
+  const [session, setSession] = useState<AdminSession | null>(null);
+  const [sessionChecked, setSessionChecked] = useState(false);
   const [activePage, setActivePage] = useState('');
 
   useEffect(() => {
+    let cancelled = false;
+    void fetch('/api/auth/me', { credentials: 'same-origin' })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || !payload.user) return null;
+        const roles: Record<string, AdminSession['role'] | undefined> = { ADMIN: 'admin', SUPPORT_CATALOG: 'advisor', LOGISTICS_STOCK: 'logistics', COURIER: 'courier', VENDOR: 'seller' };
+        const role = roles[payload.user.role];
+        if (!role || payload.user.status !== 'ACTIVE') return null;
+        if (role === 'seller' && payload.vendorApplication?.store?.status !== 'APPROVED') return null;
+        return { accountId: payload.user.id, email: payload.user.email, name: payload.user.name, role, phone: payload.user.phone ?? '', address: '', storeName: payload.vendorApplication?.store?.name, signedInAt: new Date().toISOString() } satisfies AdminSession;
+      })
+      .then((verified) => { if (!cancelled) setSession(verified); })
+      .catch(() => { if (!cancelled) setSession(null); })
+      .finally(() => { if (!cancelled) setSessionChecked(true); });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!sessionChecked) return;
     if (!session) {
       if (window.location.pathname !== '/admin' && window.location.pathname !== '/admin/') {
         window.history.replaceState(null, '', '/admin');
@@ -52,7 +49,7 @@ export function AdminPortal() {
       window.history.replaceState(null, '', canonicalPath);
     }
     setActivePage(nextPage);
-  }, [session]);
+  }, [session, sessionChecked]);
 
   useEffect(() => {
     if (session?.role === 'advisor') {
@@ -115,6 +112,7 @@ export function AdminPortal() {
     } catch {
       // Continue to the login screen even if storage is unavailable.
     }
+    void fetch('/api/auth/sign-out', { method: 'POST', credentials: 'same-origin' }).catch(() => undefined);
     window.history.replaceState(null, '', '/admin');
     setSession(null);
   };
@@ -145,6 +143,7 @@ export function AdminPortal() {
     return { ok: true };
   };
 
+  if (!sessionChecked) return <main className="grid min-h-screen place-items-center bg-slate-50 text-sm font-semibold text-slate-500">Vérification de la session sécurisée…</main>;
   if (!session) return <LoginPage onSignIn={signIn} />;
 
   const navigation = getWorkspacePages(session.role);

@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   ShoppingCart,
+  Store,
   Star,
   ThumbsUp,
   Truck,
@@ -58,6 +59,7 @@ interface ProductDetailScreenProps {
   onNotifyMe?: (product: Product) => void;
   onAddReview: (review: Omit<ProductReview, 'id' | 'date' | 'helpfulCount'>) => void;
   onMarkReviewHelpful: (reviewId: string) => void;
+  onViewStore?: (storeName: string) => void;
 }
 
 export function ProductDetailScreen({
@@ -83,6 +85,7 @@ export function ProductDetailScreen({
   onNotifyMe,
   onAddReview,
   onMarkReviewHelpful,
+  onViewStore,
 }: ProductDetailScreenProps) {
   const t = TRANSLATIONS[locale];
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0].id);
@@ -504,9 +507,18 @@ export function ProductDetailScreen({
         {/* Column 2: Main Product Info & CTAs */}
         <div className="ice-surface lg:col-span-5 rounded-3xl p-6 space-y-5">
           <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3">
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#000000] leading-snug min-w-0">
-              {title}
-            </h1>
+            <div className="min-w-0 flex-1">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#000000] leading-snug min-w-0">
+                {title}
+              </h1>
+              {product.seller && product.seller !== 'Lorena Market' && onViewStore && (
+                <button type="button" onClick={() => onViewStore(product.seller!)}
+                  className="mt-2 inline-flex min-h-9 items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 text-xs font-extrabold text-indigo-800 transition hover:bg-indigo-100">
+                  <Store size={14} aria-hidden="true" />
+                  {locale === 'fr' ? `Voir la boutique ${product.seller}` : `Visit ${product.seller}'s store`}
+                </button>
+              )}
+            </div>
             <div className="flex items-center gap-1.5 shrink-0">
               {onToggleCompare && (
                 <ActionIconTooltip

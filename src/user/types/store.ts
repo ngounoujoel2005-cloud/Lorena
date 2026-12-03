@@ -10,6 +10,7 @@ export type AppScreen =
   | 'tracking'
   | 'wishlist'
   | 'account'
+  | 'stores'
   | 'rewards'
   | 'help'
   | 'compare';
@@ -75,6 +76,7 @@ export interface Product {
   id: string;
   sku: string;
   brand: string;
+  seller?: string;
   category: CategorySlug;
   subCategoryFr?: string;
   subCategoryEn?: string;
@@ -160,6 +162,7 @@ export interface UserSession {
   phone: string;
   email: string;
   provider: 'phone' | 'email' | 'google';
+  deliveryAddress?: Pick<DeliveryAddress, 'region' | 'city' | 'quarter' | 'landmark'>;
 }
 
 export interface ChatMessage {

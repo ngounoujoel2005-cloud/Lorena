@@ -47,6 +47,7 @@ import { DeliveriesPage } from '../conseillier client et gestionnaire de cathalo
 import { ImportBackupPage } from '../conseillier client et gestionnaire de cathalogue/importBackup';
 import { HelpCenterPage } from './HelpCenterPage';
 import { AdminCatalogWorkspace, AdminMarketingWorkspace } from './AdminWorkspaces';
+import { StorefrontSectionsPage } from './StorefrontSectionsPage';
 
 export interface WorkspacePage extends WorkspaceNavItem {
   render: (onNavigate: (pageId: string) => void, session?: AdminSession) => ReactNode;
@@ -61,6 +62,7 @@ const allPages: WorkspacePage[] = [
   page('finance', 'Rapprochement des paiements', 'Finance & Comptabilité', 'finance', () => <PaymentReconciliationPage />),
   page('store-approvals', 'Validation des boutiques', 'Gouvernance & Catalogue', 'approvals', () => <StoreApprovalsPage />),
   page('catalog-ads', 'Catalogue & publicité', 'Gouvernance & Catalogue', 'marketing', () => <AdminCatalogWorkspace />),
+  page('storefront-content', 'Vitrine de la boutique', 'Catalogue & Vitrine', 'marketing', () => <StorefrontSectionsPage />),
   page('payments', 'Paiements & remboursements', 'Finance & Comptabilité', 'payments', () => <PaymentsPage />),
   page('settlements', 'Clôture & reversements', 'Finance & Comptabilité', 'finance', () => <WeeklySettlementPage />),
   page('orders', 'Commandes', 'Gouvernance & Catalogue', 'orders', () => <AdministrationOrdersPage />),
@@ -119,7 +121,7 @@ const allPages: WorkspacePage[] = [
 const pageIdsByRole: Record<AdminRole, string[]> = {
   admin: [
     'admin-home',
-    'team', 'store-approvals', 'partner-sellers', 'catalog-ads', 'campaigns', 'inventory',
+    'team', 'store-approvals', 'partner-sellers', 'catalog-ads', 'storefront-content', 'campaigns', 'inventory',
     'movements', 'returns-logistics', 'reviews-returns', 'admin-content', 'data-tools', 'security', 'settings',
     'orders', 'assisted-orders', 'support', 'receipts',
     'advisor-deliveries', 'dispatch', 'shipments', 'couriers', 'delivery-zones', 'cash', 'courier-history',
@@ -128,8 +130,8 @@ const pageIdsByRole: Record<AdminRole, string[]> = {
     'help-center',
   ],
   accountant: ['accountant-home', 'finance', 'payments', 'settlements', 'accountant-orders', 'accountant-audit', 'help-center'],
-  advisor: ['advisor-home', 'assisted-orders', 'support', 'receipts', 'advisor-deliveries', 'catalogue', 'campaigns', 'reviews-returns', 'data-tools', 'help-center'],
-  logistics: ['logistics-home', 'couriers', 'dispatch', 'delivery-zones', 'shipments', 'vendor-moderation', 'inventory', 'movements', 'partner-sellers', 'returns-logistics', 'help-center'],
+  advisor: ['advisor-home', 'assisted-orders', 'support', 'receipts', 'advisor-deliveries', 'catalogue', 'storefront-content', 'campaigns', 'reviews-returns', 'data-tools', 'help-center'],
+  logistics: ['logistics-home', 'couriers', 'dispatch', 'delivery-zones', 'shipments', 'vendor-moderation', 'inventory', 'movements', 'partner-sellers', 'storefront-content', 'returns-logistics', 'help-center'],
   courier: ['courier-home', 'cash', 'courier-history', 'help-center'],
   seller: ['seller-home', 'seller-application', 'seller-store', 'seller-products', 'seller-create', 'seller-stock', 'seller-orders', 'seller-shipments', 'seller-marketplace', 'seller-statements', 'seller-disputes', 'help-center'],
 };

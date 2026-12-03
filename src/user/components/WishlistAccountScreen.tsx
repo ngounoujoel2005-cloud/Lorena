@@ -35,6 +35,7 @@ interface WishlistAccountScreenProps {
   compareIds?: string[];
   waitlistIds?: string[];
   orders: OrderRecord[];
+  products?: Product[];
   bonusEvents?: LoyaltyBonusEvent[];
   redeemedRewards?: RedeemedReward[];
   userSession: UserSession | null;
@@ -48,6 +49,8 @@ interface WishlistAccountScreenProps {
   onInspectOrder: (orderId: string) => void;
   onOpenInvoice?: (orderId: string) => void;
   onOpenRewards?: () => void;
+  onOpenWishlist?: () => void;
+  onUpdateDeliveryAddress?: (address: NonNullable<UserSession['deliveryAddress']>) => void;
   onOpenAuth: (mode: 'login' | 'register') => void;
   onLogout: () => void;
 }
@@ -59,6 +62,7 @@ export function WishlistAccountScreen({
   compareIds = [],
   waitlistIds = [],
   orders,
+  products = PRODUCTS,
   bonusEvents = [],
   redeemedRewards = [],
   userSession,
@@ -72,12 +76,21 @@ export function WishlistAccountScreen({
   onInspectOrder,
   onOpenInvoice,
   onOpenRewards,
+  onOpenWishlist,
+  onUpdateDeliveryAddress,
   onOpenAuth,
   onLogout,
 }: WishlistAccountScreenProps) {
   const t = TRANSLATIONS[locale];
   const [csvExported, setCsvExported] = useState(false);
-  const wishlistedProducts = PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+  const [addressDraft, setAddressDraft] = useState(() => ({
+    region: userSession?.deliveryAddress?.region ?? orders[0]?.customer.region ?? '',
+    city: userSession?.deliveryAddress?.city ?? orders[0]?.customer.city ?? '',
+    quarter: userSession?.deliveryAddress?.quarter ?? orders[0]?.customer.quarter ?? '',
+    landmark: userSession?.deliveryAddress?.landmark ?? orders[0]?.customer.landmark ?? '',
+  }));
+  const [addressSaved, setAddressSaved] = useState(false);
+  const wishlistedProducts = products.filter((p) => wishlistIds.includes(p.id));
 
   const handleExportCsv = () => {
     if (orders.length === 0) return;
@@ -274,7 +287,13 @@ export function WishlistAccountScreen({
               )}
             </div>
 
-            <div className="ice-surface rounded-3xl p-6 space-y-2">
+            <form onSubmit={(event) => {
+              event.preventDefault();
+              if (!userSession || !onUpdateDeliveryAddress) return;
+              onUpdateDeliveryAddress(addressDraft);
+              setAddressSaved(true);
+              window.setTimeout(() => setAddressSaved(false), 2500);
+            }} className="ice-surface rounded-3xl p-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#5A5AA1]">
                 <ActionIconTooltip
                   text={
@@ -291,15 +310,26 @@ export function WishlistAccountScreen({
                   {locale === 'fr' ? 'Adresse par défaut' : 'Default Address'}
                 </span>
               </div>
-              <p className="text-sm font-bold text-[#000000]">
-                {orders[0]?.customer.quarter || 'Bonapriso'},{' '}
-                {orders[0]?.customer.city || 'Douala'} (
-                {orders[0]?.customer.region || 'Littoral'})
-              </p>
-              <p className="text-xs text-[#3F3F56]">
-                {orders[0]?.customer.landmark || 'Rue Njo-Njo'}
-              </p>
-            </div>
+              {userSession ? <div className="grid gap-2 sm:grid-cols-2">
+                {([
+                  ['region', locale === 'fr' ? 'Région' : 'Region'],
+                  ['city', locale === 'fr' ? 'Ville' : 'City'],
+                  ['quarter', locale === 'fr' ? 'Quartier' : 'Neighborhood'],
+                  ['landmark', locale === 'fr' ? 'Repère / adresse complémentaire' : 'Landmark / extra address'],
+                ] as const).map(([field, label]) => <label key={field} className="text-[10px] font-bold text-slate-600">
+                  {label}
+                  <input value={addressDraft[field]} onChange={(event) => setAddressDraft((current) => ({ ...current, [field]: event.target.value }))}
+                    required={field !== 'landmark'} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-indigo-400" />
+                </label>)}
+                <button type="submit" className="min-h-10 rounded-full bg-indigo-700 px-4 py-2 text-xs font-bold text-white sm:col-span-2">
+                  {addressSaved ? (locale === 'fr' ? 'Adresse enregistrée' : 'Address saved') : (locale === 'fr' ? 'Enregistrer mon adresse' : 'Save my address')}
+                </button>
+              </div> : <div>
+                <p className="text-sm font-bold text-[#000000]">{orders[0]?.customer.quarter || 'Bonapriso'}, {orders[0]?.customer.city || 'Douala'} ({orders[0]?.customer.region || 'Littoral'})</p>
+                <p className="mt-1 text-xs text-[#3F3F56]">{orders[0]?.customer.landmark || 'Rue Njo-Njo'}</p>
+                <p className="mt-3 text-[10px] text-slate-500">{locale === 'fr' ? 'Connectez-vous pour enregistrer une adresse et retrouver vos informations au paiement.' : 'Sign in to save an address and reuse your details at checkout.'}</p>
+              </div>}
+            </form>
           </div>
 
           {/* Right Column: Lorena Loyalty + Order History */}
@@ -314,6 +344,10 @@ export function WishlistAccountScreen({
             />
 
             <div className="ice-surface rounded-3xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {onOpenWishlist && <button type="button" onClick={onOpenWishlist} className="rounded-full border border-indigo-200 bg-white px-4 py-2 text-xs font-bold text-indigo-800">{locale === 'fr' ? 'Mes favoris' : 'My favorites'}</button>}
+              {onOpenRewards && <button type="button" onClick={onOpenRewards} className="rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-800">{locale === 'fr' ? 'Mes promotions & récompenses' : 'My offers & rewards'}</button>}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/75">
               <div className="flex items-center gap-2">
                 <ActionIconTooltip

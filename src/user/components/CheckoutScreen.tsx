@@ -27,7 +27,7 @@ interface CheckoutScreenProps {
   userSession: UserSession | null;
   onBackToCart: () => void;
   onBackToCatalog: () => void;
-  onCompleteOrder: (order: OrderRecord) => void;
+  onCompleteOrder: (order: OrderRecord) => void | Promise<void>;
 }
 
 export function CheckoutScreen({
@@ -40,14 +40,17 @@ export function CheckoutScreen({
   onCompleteOrder,
 }: CheckoutScreenProps) {
   const t = TRANSLATIONS[locale];
+  const savedAddress = userSession?.deliveryAddress;
+  const initialRegion = LOGISTICS_REGIONS.find((region) => region.name === savedAddress?.region) ?? LOGISTICS_REGIONS[0];
+  const initialCity = initialRegion.cities.find((city) => city.name === savedAddress?.city) ?? initialRegion.cities[0];
   const [fullName, setFullName] = useState(userSession?.fullName ?? '');
   const [phone, setPhone] = useState(userSession?.phone || '+237 6');
-  const [regionName, setRegionName] = useState(LOGISTICS_REGIONS[0].name);
-  const [cityName, setCityName] = useState(LOGISTICS_REGIONS[0].cities[0].name);
+  const [regionName, setRegionName] = useState(initialRegion.name);
+  const [cityName, setCityName] = useState(initialCity.name);
   const [quarterName, setQuarterName] = useState(
-    LOGISTICS_REGIONS[0].cities[0].quarters[0].name
+    initialCity.quarters.find((quarter) => quarter.name === savedAddress?.quarter)?.name ?? initialCity.quarters[0].name
   );
-  const [landmark, setLandmark] = useState('');
+  const [landmark, setLandmark] = useState(savedAddress?.landmark ?? '');
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('mtn_momo');
   const [sameAsContact, setSameAsContact] = useState(true);
@@ -81,7 +84,7 @@ export function CheckoutScreen({
     (sum, item) => sum + item.unitPrice * item.quantity,
     0
   );
-  const discountAmount = getPromoDiscount(subtotal, appliedPromoCode);
+  const discountAmount = userSession ? getPromoDiscount(subtotal, appliedPromoCode) : 0;
   const qualifiesForFreeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD;
   const deliveryFee =
     items.length === 0 ? 0 : qualifiesForFreeDelivery ? 0 : selectedQuarter.fee;
@@ -144,7 +147,7 @@ export function CheckoutScreen({
     };
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -184,17 +187,20 @@ export function CheckoutScreen({
       return;
     }
 
-    onCompleteOrder(buildOrderRecord(false));
+    setIsAuthorizing(true);
+    try { await onCompleteOrder(buildOrderRecord(false)); }
+    catch (caught) { setFormError(caught instanceof Error ? caught.message : 'La commande n’a pas pu être créée.'); }
+    finally { setIsAuthorizing(false); }
   };
 
-  const handleConfirmMobileMoneyPush = () => {
+  const handleConfirmMobileMoneyPush = async () => {
     setIsAuthorizing(true);
-    setTimeout(() => {
-      const order = buildOrderRecord(true);
-      setIsAuthorizing(false);
+    try {
+      await onCompleteOrder(buildOrderRecord(false));
       setAwaitingUssd(false);
-      onCompleteOrder(order);
-    }, 650);
+    } catch (caught) {
+      setFormError(caught instanceof Error ? caught.message : 'La commande n’a pas pu être créée.');
+    } finally { setIsAuthorizing(false); }
   };
 
   if (items.length === 0) {

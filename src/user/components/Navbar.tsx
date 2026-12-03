@@ -16,6 +16,7 @@ import {
   Scale,
   Search,
   ShoppingBag,
+  Store,
   SlidersHorizontal,
   Sparkles,
   Tag,
@@ -976,6 +977,16 @@ export function Navbar({
               <span>{locale === 'fr' ? 'Catégories' : 'Categories'}</span>
             </button>
           </ActionIconTooltip>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('stores')}
+            aria-current={activeScreen === 'stores' ? 'page' : undefined}
+            className={`min-h-[34px] px-3 sm:px-3.5 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${activeScreen === 'stores' ? 'glass-pill-cta text-white' : 'glass-pill-frost text-[#000000]'}`}
+          >
+            <Store className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{locale === 'fr' ? 'Boutique' : 'Stores'}</span>
+          </button>
 
           <nav
             ref={catScrollRef}

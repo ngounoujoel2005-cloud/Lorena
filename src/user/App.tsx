@@ -23,6 +23,7 @@ import { LorenaRewardsScreen } from './components/LorenaRewardsScreen';
 import { Navbar } from './components/Navbar';
 import { ProductDetailScreen } from './components/ProductDetailScreen';
 import { RestockWaitlistModal } from './components/RestockWaitlistModal';
+import { SellerStoresScreen, toStoreProduct } from './components/SellerStoresScreen';
 import { TrackingScreen } from './components/TrackingScreen';
 import { WarrantyScreen } from './components/WarrantyScreen';
 import { WishlistAccountScreen } from './components/WishlistAccountScreen';
@@ -45,7 +46,11 @@ import {
   WaitlistEntry,
 } from './types/store';
 import { computeLoyaltySummary } from './utils/loyalty';
-import { updateMarketplaceDemo } from '../admin/shared/marketplaceDemoStore';
+import { getCustomerUnitPrice, productPriceForCustomer } from './utils/customerPricing';
+import { updateMarketplaceDemo, useMarketplaceDemo } from '../admin/shared/marketplaceDemoStore';
+import { useStorefrontSections } from '../admin/shared/storefrontMerchandisingStore';
+import type { StorefrontSection } from '../admin/shared/storefrontMerchandisingStore';
+import { mapServerProduct, type ServerProduct } from './utils/mapServerCatalog';
 
 const CART_STORAGE_KEY = 'lorena_market_cart_v1';
 const CART_SESSION_ID_KEY = 'lorena_market_cart_session_v1';
@@ -111,13 +116,29 @@ const DEFAULT_CART: CartItem[] = [
     name: PRODUCTS[0].nameFr,
     brand: PRODUCTS[0].brand,
     image: PRODUCTS[0].image,
-    unitPrice: PRODUCTS[0].price,
+    unitPrice: PRODUCTS[0].oldPrice ?? PRODUCTS[0].price,
     warrantyMonths: PRODUCTS[0].warrantyMonths,
     quantity: 1,
   },
 ];
 
+function cartForCustomer(session: UserSession | null, fallback: CartItem[]) {
+  const saved = readScopedArray(CART_STORAGE_KEY, session, fallback);
+  if (session) return saved;
+  return saved.map((item) => {
+    const product = PRODUCTS.find((candidate) => candidate.id === item.productId);
+    if (!product?.oldPrice) return item;
+    const variant = product.variants.find((candidate) => candidate.id === item.variantId);
+    if (item.unitPrice > product.price + (variant?.priceDelta ?? 0)) return item;
+    return { ...item, unitPrice: product.oldPrice + (variant?.priceDelta ?? 0) };
+  });
+}
+
 export default function App() {
+  const marketplace = useMarketplaceDemo();
+  const storefrontSections = useStorefrontSections();
+  const [databaseCatalog, setDatabaseCatalog] = useState<Product[] | null>(null);
+  const [databaseSections, setDatabaseSections] = useState<StorefrontSection[] | null>(null);
   const [userSession, setUserSession] = useState<UserSession | null>(() => readClientSession());
   const [locale, setLocale] = useState<Locale>(() => {
     try {
@@ -130,9 +151,27 @@ export default function App() {
   });
 
   const [activeScreen, setActiveScreen] = useState<AppScreen>('home');
+  const [activeStoreName, setActiveStoreName] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<CategorySlug>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product>(PRODUCTS[0]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void Promise.all([
+      fetch('/api/catalog/products?limit=100', { signal: controller.signal }).then(async (response) => response.ok ? response.json() : null),
+      fetch('/api/storefront/sections', { signal: controller.signal }).then(async (response) => response.ok ? response.json() : null),
+    ]).then(([catalogPayload, sectionPayload]) => {
+      if (Array.isArray(catalogPayload?.products)) setDatabaseCatalog(catalogPayload.products.map((product: ServerProduct) => mapServerProduct(product)));
+      if (Array.isArray(sectionPayload?.sections)) {
+        setDatabaseSections(sectionPayload.sections.map((section: StorefrontSection & { products?: ServerProduct[] }) => ({
+          ...section,
+          productIds: (section.products ?? []).map((product) => product.id),
+        })));
+      }
+    }).catch(() => undefined);
+    return () => controller.abort();
+  }, []);
   const [cartOpen, setCartOpen] = useState(false);
   const [categoryDrawerOpen, setCategoryDrawerOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -144,7 +183,7 @@ export default function App() {
   const [queuedChatPrompt, setQueuedChatPrompt] = useState<string | null>(null);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
-    return readScopedArray(CART_STORAGE_KEY, userSession, userSession ? [] : DEFAULT_CART);
+    return cartForCustomer(userSession, userSession ? [] : DEFAULT_CART);
   });
   const [cartSessionId] = useState(() => {
     try {
@@ -218,8 +257,14 @@ export default function App() {
 
   const handleClientSessionChange = (nextSession: UserSession | null) => {
     const nextOrders = readScopedArray(ORDERS_STORAGE_KEY, nextSession, nextSession ? [] : INITIAL_ORDERS);
+    try {
+      if (nextSession) sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(nextSession));
+      else sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    } catch {
+      // Session state remains available in memory if storage is unavailable.
+    }
     setUserSession(nextSession);
-    setCart(readScopedArray(CART_STORAGE_KEY, nextSession, nextSession ? [] : DEFAULT_CART));
+    setCart(cartForCustomer(nextSession, nextSession ? [] : DEFAULT_CART));
     setWishlistIds(readScopedArray(WISHLIST_STORAGE_KEY, nextSession, nextSession ? [] : ['iphone-13-pro-sm', 'fridge-ocean-130']));
     setOrders(nextOrders);
     setActiveOrderId(nextOrders[0]?.id ?? null);
@@ -275,6 +320,42 @@ export default function App() {
       return { ...current, carts: [snapshot, ...carts] };
     });
   }, [cart, cartSessionId, userSession]);
+
+  useEffect(() => {
+    let visitorToken = '';
+    try {
+      visitorToken = localStorage.getItem('lorena_visitor_token') ?? '';
+      if (!visitorToken) {
+        visitorToken = crypto.randomUUID();
+        localStorage.setItem('lorena_visitor_token', visitorToken);
+      }
+    } catch {
+      return;
+    }
+    const visitPath = `/${activeScreen}`;
+    const startedAt = Date.now();
+    let closed = false;
+    const openedVisit = fetch('/api/visits', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ visitorToken, path: visitPath }),
+    }).then((response) => response.ok ? response.json() : null).catch(() => null);
+    const closeVisit = () => {
+      if (closed) return;
+      closed = true;
+      void openedVisit.then((visit) => visit?.visitId ? fetch('/api/visits', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({ visitorToken, path: visitPath, visitId: visit.visitId, durationSec: Math.floor((Date.now() - startedAt) / 1000) }),
+        }) : undefined).catch(() => undefined);
+    };
+    window.addEventListener('pagehide', closeVisit);
+    return () => {
+      window.removeEventListener('pagehide', closeVisit);
+      closeVisit();
+    };
+  }, [activeScreen]);
 
   useEffect(() => {
     try {
@@ -486,7 +567,7 @@ export default function App() {
     pushToHistory(product.id);
     const variant =
       product.variants.find((v) => v.id === variantId) ?? product.variants[0];
-    const unitPrice = product.price + variant.priceDelta;
+    const unitPrice = getCustomerUnitPrice(product, Boolean(userSession)) + variant.priceDelta;
 
     setCart((prev) => {
       const existingIndex = prev.findIndex(
@@ -559,10 +640,44 @@ export default function App() {
 
   const handleCompleteOrder = (order: OrderRecord) => {
     setOrders((prev) => [order, ...prev]);
+    if (userSession) {
+      setUserSession({
+        ...userSession,
+        fullName: order.customer.fullName,
+        phone: order.customer.phone,
+        deliveryAddress: {
+          region: order.customer.region,
+          city: order.customer.city,
+          quarter: order.customer.quarter,
+          landmark: order.customer.landmark,
+        },
+      });
+    }
     setActiveOrderId(order.id);
     setCart([]);
     setAppliedPromoCode(null);
     navigateTo('invoice');
+  };
+
+  const handleCheckoutComplete = async (order: OrderRecord) => {
+    if (databaseCatalog === null) { handleCompleteOrder(order); return; }
+    const response = await fetch('/api/orders', {
+      method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        items: order.items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
+        paymentMethod: order.paymentMethod === 'cod' ? 'CASH_COD' : order.paymentMethod === 'mtn_momo' ? 'MTN_MOMO' : 'ORANGE_MONEY',
+        deliveryAddress: `${order.customer.quarter}, ${order.customer.landmark}`,
+        deliveryCity: order.customer.city,
+        deliveryQuarter: order.customer.quarter,
+        customerPhone: order.customer.phone,
+        promoCode: appliedPromoCode || undefined,
+        idempotencyKey: crypto.randomUUID(),
+      }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.order) throw new Error(payload.error || 'La commande n’a pas pu être enregistrée. Connectez-vous puis réessayez.');
+    const saved = payload.order;
+    handleCompleteOrder({ ...order, id: saved.number, createdAt: saved.createdAt, subtotal: saved.subtotalXaf, discountAmount: saved.discountXaf || undefined, deliveryFee: saved.deliveryFeeXaf, total: saved.totalXaf, paymentVerified: false, paymentReference: saved.payments?.[0]?.providerRef || 'PAIEMENT EN ATTENTE' });
   };
 
   const handleUpdateOrderStage = (
@@ -652,6 +767,22 @@ export default function App() {
     setAuthModalOpen(true);
   };
 
+  const handleApplyPromoCode = (promoCode: string | null) => {
+    if (!promoCode) {
+      setAppliedPromoCode(null);
+      return;
+    }
+    if (!userSession) {
+      handleOpenAuth('register');
+      return;
+    }
+    setAppliedPromoCode(promoCode);
+  };
+
+  const handleUpdateDeliveryAddress = (address: NonNullable<UserSession['deliveryAddress']>) => {
+    setUserSession((current) => current ? { ...current, deliveryAddress: address } : current);
+  };
+
   const triggerRestockAlert = (product: Product, email: string) => {
     if (restockTimerRef.current !== null) {
       window.clearTimeout(restockTimerRef.current);
@@ -732,6 +863,10 @@ export default function App() {
   };
 
   const handleApplyPromoToCart = (promoCode: string) => {
+    if (!userSession) {
+      handleOpenAuth('register');
+      return;
+    }
     setAppliedPromoCode(promoCode);
     navigateTo('cart');
   };
@@ -741,6 +876,15 @@ export default function App() {
   const comparedProducts = compareIds
     .map((id) => PRODUCTS.find((p) => p.id === id))
     .filter((p): p is Product => Boolean(p));
+  const customerProducts = databaseCatalog ?? [
+    ...PRODUCTS.map((product) => {
+      const shared = marketplace.products.find((item) => item.id === product.id || item.sku === product.sku);
+      return shared ? toStoreProduct(shared) : product;
+    }),
+    ...marketplace.products
+      .filter((shared) => !PRODUCTS.some((product) => product.id === shared.id || product.sku === shared.sku))
+      .map(toStoreProduct),
+  ];
 
   return (
     <div className="min-h-screen flex flex-col lorena-ice-canvas text-[#000000]">
@@ -766,7 +910,10 @@ export default function App() {
         onSearchSubmit={handleSearchSubmit}
         onSelectCategory={handleSelectCategory}
         onSelectProduct={handleSelectProduct}
-        onNavigate={navigateTo}
+        onNavigate={(screen) => {
+          if (screen === 'stores') setActiveStoreName(null);
+          navigateTo(screen);
+        }}
         onOpenCart={() => setCartOpen(true)}
         onOpenCategoryDrawer={() => setCategoryDrawerOpen(true)}
         onOpenAuth={handleOpenAuth}
@@ -789,6 +936,25 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onSelectCategory={(slug) => handleSelectCategory(slug)}
             onClearHistory={() => setHistoryIds([])}
+            merchandisingSections={databaseSections ?? storefrontSections}
+            merchandisingProducts={customerProducts}
+          />
+        )}
+
+        {activeScreen === 'stores' && (
+          <SellerStoresScreen
+            locale={locale}
+            initialStoreName={activeStoreName}
+            wishlistIds={wishlistIds}
+            compareIds={compareIds}
+            waitlistIds={waitlistIds}
+            recentlyAddedId={recentlyAddedId}
+            onSelectProduct={handleSelectProduct}
+            onQuickAdd={handleQuickAdd}
+            onToggleWishlist={handleToggleWishlist}
+            onToggleCompare={handleToggleCompare}
+            onNotifyMe={setWaitlistProduct}
+            onBackHome={() => navigateTo('home')}
           />
         )}
 
@@ -816,7 +982,7 @@ export default function App() {
         {activeScreen === 'product' && (
           <ProductDetailScreen
             key={selectedProduct.id}
-            product={selectedProduct}
+            product={productPriceForCustomer(selectedProduct, Boolean(userSession))}
             locale={locale}
             isWishlisted={wishlistIds.includes(selectedProduct.id)}
             wishlistIds={wishlistIds}
@@ -841,6 +1007,10 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onAddReview={handleAddReview}
             onMarkReviewHelpful={handleMarkReviewHelpful}
+            onViewStore={(storeName) => {
+              setActiveStoreName(storeName);
+              navigateTo('stores');
+            }}
           />
         )}
 
@@ -876,7 +1046,7 @@ export default function App() {
             compareIds={compareIds}
             waitlistIds={waitlistIds}
             recentlyAddedId={recentlyAddedId}
-            onApplyPromoCode={setAppliedPromoCode}
+            onApplyPromoCode={handleApplyPromoCode}
             onUpdateQuantity={handleUpdateQuantity}
             onRemoveItem={handleRemoveItem}
             onProceedToCheckout={() => navigateTo('checkout')}
@@ -897,7 +1067,7 @@ export default function App() {
             userSession={userSession}
             onBackToCart={() => navigateTo('cart')}
             onBackToCatalog={() => navigateTo('home')}
-            onCompleteOrder={handleCompleteOrder}
+            onCompleteOrder={handleCheckoutComplete}
           />
         )}
 
@@ -930,6 +1100,7 @@ export default function App() {
             mode={activeScreen}
             locale={locale}
             wishlistIds={wishlistIds}
+            products={customerProducts}
             compareIds={compareIds}
             waitlistIds={waitlistIds}
             orders={orders}
@@ -952,6 +1123,8 @@ export default function App() {
               navigateTo('invoice');
             }}
             onOpenRewards={() => navigateTo('rewards')}
+            onOpenWishlist={() => navigateTo('wishlist')}
+            onUpdateDeliveryAddress={handleUpdateDeliveryAddress}
             onOpenAuth={handleOpenAuth}
             onLogout={() => handleClientSessionChange(null)}
           />
